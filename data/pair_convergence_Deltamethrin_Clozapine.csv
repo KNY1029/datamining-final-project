@@ -1,0 +1,495 @@
+GeneSymbol,Deltamethrin_ixn_count,Clozapine_ixn_count,Clozapine_actions,In_GSE153017_Neuro,In_GSE251778_MDD,In_LINCSCP_22231_Sterol
+AARS1,1,1,increases^expression,NO,NO,NO
+ABCB1,6,5,decreases^activity | decreases^reaction|increases^expression | affects^abundance|affects^response to,NO,NO,NO
+ABCB1B,1,3,decreases^reaction|increases^activity,NO,NO,NO
+ABCC4,1,1,decreases^activity,NO,NO,NO
+ABCE1,1,1,increases^expression,NO,NO,NO
+ABCG1,1,1,increases^expression,NO,NO,NO
+ABCG2,7,1,decreases^reaction|increases^transport,NO,NO,NO
+ABLIM2,1,1,increases^expression,NO,NO,NO
+ACOT2,1,1,increases^expression,NO,NO,NO
+ACOT7,1,1,decreases^expression,NO,NO,NO
+ACOX1,1,2,affects^cotreatment|increases^expression | affects^cotreatment|increases^activity,NO,NO,NO
+ACTR3,1,1,decreases^expression,NO,NO,NO
+ACTR5,1,1,affects^cotreatment|increases^expression,NO,NO,NO
+ADAMTS12,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+ADCY5,1,2,affects^response to substance|decreases^reaction | affects^response to substance,NO,NO,NO
+ADH5,1,1,affects^cotreatment|increases^expression,NO,NO,NO
+ADORA2A,1,1,decreases^expression,NO,NO,NO
+AGT,1,2,decreases^reaction|increases^reaction|increases^secretion | increases^reaction|increases^secretion,NO,NO,NO
+AIMP1,1,1,increases^expression,NO,NO,NO
+AK1,2,1,decreases^expression,NO,NO,NO
+AKT1,3,4,increases^phosphorylation | decreases^expression | increases^expression,NO,NO,NO
+ALB,2,6,affects^binding|decreases^reaction | affects^binding|affects^reduction|affects^response to substance,NO,NO,NO
+ALDH1A1,1,1,increases^expression,NO,NO,NO
+ALDOC,1,2,decreases^expression | increases^expression,NO,NO,NO
+ALYREF,1,1,decreases^expression,NO,NO,NO
+ANXA1,2,1,decreases^expression,NO,NO,NO
+ANXA5,2,1,decreases^expression,NO,NO,NO
+ANXA6,2,1,decreases^expression,NO,NO,NO
+APOD,1,2,increases^expression,NO,NO,NO
+APP,3,1,increases^expression,NO,NO,NO
+ARC,1,1,decreases^expression,NO,NO,NO
+ARL8A,1,1,decreases^expression,NO,NO,NO
+ARPC4,1,1,affects^expression,NO,NO,NO
+ASAH1,1,1,increases^expression,NO,NO,NO
+ASNS,1,2,increases^expression,NO,NO,NO
+ATAD3A,1,1,decreases^expression,NO,NO,NO
+ATP2A3,2,1,increases^expression,NO,NO,NO
+ATP5F1B,1,1,decreases^expression,NO,NO,NO
+ATP5PB,1,1,increases^expression,NO,NO,NO
+ATP6V1A,1,1,decreases^expression,NO,NO,NO
+ATP6V1B1,1,1,decreases^expression,NO,NO,NO
+ATP6V1B2,1,2,decreases^expression,NO,NO,NO
+ATXN10,1,1,increases^expression,NO,NO,NO
+AXIN2,1,1,decreases^expression,NO,NO,NO
+BAX,14,4,decreases^reaction|increases^expression | decreases^expression | increases^expression,NO,NO,NO
+BAZ1B,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+BCL2,16,2,increases^expression,NO,NO,NO
+BDNF,24,3,decreases^expression | increases^expression,NO,NO,NO
+BIK,1,2,decreases^reaction|increases^expression | increases^expression,NO,NO,NO
+CACNA1A,1,2,decreases^expression,NO,NO,NO
+CALM2,1,1,increases^expression,NO,NO,NO
+CALR,1,1,decreases^expression,NO,NO,NO
+CALU,1,1,decreases^expression,NO,NO,NO
+CAMK2A,1,4,decreases^expression | increases^expression,NO,NO,NO
+CAMK2B,2,1,decreases^expression,NO,NO,NO
+CAMK2D,1,1,decreases^expression,NO,NO,NO
+CAMK4,1,2,decreases^expression | increases^expression,NO,NO,NO
+CAMKK1,2,1,decreases^expression,NO,NO,NO
+CAMKK2,1,1,decreases^expression,NO,NO,NO
+CASP1,1,1,increases^activity,NO,NO,NO
+CASP3,29,3,increases^activity | increases^activity|increases^reaction,NO,NO,NO
+CASP7,1,2,increases^activity | increases^activity|increases^reaction,NO,NO,NO
+CAT,9,2,decreases^reaction|increases^activity,NO,NO,NO
+CCAR1,1,1,increases^expression,NO,NO,NO
+CCDC47,1,2,affects^cotreatment|increases^expression | increases^expression,NO,NO,NO
+CCK,1,3,decreases^expression|decreases^reaction | increases^expression,NO,NO,NO
+CCKBR,1,1,increases^expression,NO,NO,NO
+CCND1,1,1,decreases^expression,NO,NO,NO
+CCND3,1,1,increases^expression,NO,NO,NO
+CCNL1,1,1,increases^expression,NO,NO,NO
+CCT7,1,1,decreases^expression,NO,NO,NO
+CD276,1,1,decreases^expression,NO,NO,NO
+CD63,1,1,increases^expression,NO,NO,NO
+CDK5,1,1,increases^expression,NO,NO,NO
+CDK5R1,1,1,increases^expression,NO,NO,NO
+CEBPA,2,4,decreases^reaction|increases^expression | increases^expression,NO,NO,NO
+CHD4,1,1,decreases^expression,NO,NO,NO
+CHGA,1,3,decreases^expression | increases^expression,NO,NO,NO
+CHL1,1,1,decreases^expression,NO,NO,NO
+CHORDC1,1,1,increases^expression,NO,NO,NO
+CHRM1,1,4,decreases^expression|decreases^reaction | affects^binding | increases^expression,NO,NO,NO
+CKAP4,1,1,increases^expression,NO,NO,NO
+CLIC1,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+CLIC4,1,1,increases^expression,NO,NO,NO
+CLOCK,1,1,affects^response to substance,NO,NO,NO
+CLTA,1,1,decreases^expression,NO,NO,NO
+CLTB,1,1,decreases^expression,NO,NO,NO
+CNP,1,3,decreases^expression | increases^expression,NO,NO,NO
+COIL,1,1,increases^expression,NO,NO,NO
+COL5A2,1,1,affects^cotreatment|increases^expression,NO,NO,NO
+COMT,1,3,increases^response to substance | decreases^activity|increases^abundance|increases^reaction | affect,NO,NO,NO
+CORO1B,1,1,decreases^expression,NO,NO,NO
+CPT2,1,2,affects^cotreatment|increases^expression | affects^cotreatment|increases^activity,NO,NO,NO
+CREB1,2,2,decreases^reaction|increases^phosphorylation | decreases^phosphorylation,NO,NO,NO
+CRH,1,1,decreases^expression,NO,NO,NO
+CSF3,1,3,decreases^reaction|increases^expression,NO,NO,NO
+CSNK2A1,1,1,decreases^expression,NO,NO,NO
+CST3,1,1,increases^expression,NO,NO,NO
+CSTF1,1,1,decreases^expression,NO,NO,NO
+CTSK,2,1,increases^expression,NO,NO,NO
+CTTN,1,1,increases^expression,NO,NO,NO
+CUL2,1,1,increases^expression,NO,NO,NO
+CXCL1,2,4,increases^secretion | decreases^reaction|increases^secretion | decreases^expression | decreases^secr,NO,NO,NO
+CXCL5,1,1,decreases^expression,NO,NO,NO
+CYB5R1,2,1,increases^expression,NO,NO,NO
+CYP1A1,6,9,decreases^reaction|increases^chemical synthesis|increases^metabolic processing | increases^abundance,NO,NO,NO
+CYP1A2,2,18,affects^cotreatment|affects^response to substance | decreases^reaction|increases^activity | increase,NO,NO,NO
+CYP1B1,1,8,decreases^reaction|increases^chemical synthesis|increases^metabolic processing | increases^abundance,NO,NO,NO
+CYP2C19,1,8,decreases^reaction|increases^chemical synthesis|increases^metabolic processing | increases^abundance,NO,NO,NO
+CYP2C8,1,1,increases^metabolic processing,NO,NO,NO
+CYP2C9,1,3,increases^metabolic processing | decreases^activity|increases^response to substance | affects^cotrea,NO,NO,NO
+CYP2D6,1,4,increases^metabolic processing | affects^metabolic processing | affects^cotreatment|affects^response,NO,NO,NO
+CYP3A4,5,7,affects^cotreatment|affects^response to substance | increases^expression|increases^reaction | affect,NO,NO,NO
+DAB1,1,1,increases^expression,NO,NO,NO
+DAB2,1,1,increases^expression,NO,NO,NO
+DCAF6,1,1,decreases^expression,NO,NO,NO
+DCLK1,1,2,increases^expression,NO,NO,NO
+DDC,1,2,increases^activity|increases^expression | increases^expression,NO,NO,NO
+DDX46,2,1,increases^expression,NO,NO,NO
+DEPP1,1,1,increases^expression,NO,NO,NO
+DGCR6,1,1,decreases^expression,NO,NO,NO
+DGKA,1,1,decreases^expression,NO,NO,NO
+DHCR24,2,1,increases^expression,NO,NO,NO
+DHX30,1,1,increases^expression,NO,NO,NO
+DHX38,1,1,decreases^expression,NO,NO,NO
+DLAT,1,2,decreases^expression | increases^expression,NO,NO,NO
+DLG2,2,1,increases^expression,NO,NO,NO
+DLST,2,1,decreases^expression,NO,NO,NO
+DNAJA3,2,1,affects^cotreatment|increases^expression,NO,NO,NO
+DNAJB11,1,1,increases^expression,NO,NO,NO
+DPF1,1,1,affects^expression,NO,NO,NO
+DPP3,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+DPYSL3,1,1,decreases^expression,NO,NO,NO
+DPYSL4,1,1,decreases^expression,NO,NO,NO
+DR1,1,1,decreases^expression,NO,NO,NO
+DRD1,4,7,decreases^expression | affects^binding | affects^response to substance,NO,NO,NO
+DRD2,3,24,affects^reaction|increases^expression | affects^cotreatment|decreases^expression | decreases^reactio,NO,NO,NO
+DRD4,1,5,affects^binding | decreases^reaction|increases^activity | affects^response to substance,NO,NO,NO
+DTNBP1,1,2,increases^response to substance | affects^response to substance,NO,NO,NO
+DVL3,1,2,affects^reaction|increases^expression | increases^expression,NO,NO,NO
+EEF1A2,1,1,increases^expression,NO,NO,NO
+EEF1D,1,1,decreases^expression,NO,NO,NO
+EGR1,2,2,decreases^expression,NO,NO,NO
+EGR2,1,2,affects^expression | decreases^expression,NO,NO,NO
+EGR3,1,1,affects^response to substance,NO,NO,NO
+EIF3C,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+EIF3M,1,1,affects^cotreatment|increases^expression,NO,NO,NO
+EIF4A3,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+EIF5B,1,1,increases^expression,NO,NO,NO
+ENO3,1,1,increases^expression,NO,NO,NO
+ERAP1,1,1,decreases^expression,NO,NO,NO
+ERBB2,1,1,affects^phosphorylation,NO,NO,NO
+ERBB4,1,1,increases^expression|increases^phosphorylation,NO,NO,NO
+ERH,1,1,increases^expression,NO,NO,NO
+EWSR1,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+FARSA,1,1,increases^expression,NO,NO,NO
+FARSB,1,1,increases^expression,NO,NO,NO
+FAS,2,1,affects^cotreatment|decreases^expression,NO,NO,NO
+FASN,1,1,increases^expression,NO,NO,YES
+FDPS,1,1,increases^expression,NO,NO,NO
+FEN1,1,1,increases^expression,NO,NO,NO
+FGF2,1,1,increases^expression,NO,NO,NO
+FGL1,1,1,increases^expression,NO,NO,NO
+FHOD1,1,1,decreases^expression,NO,NO,NO
+FLOT2,1,1,increases^expression,NO,NO,NO
+FMO1,1,1,increases^metabolic processing,NO,NO,NO
+FNDC4,1,1,increases^expression,NO,NO,NO
+FOS,2,8,affects^reaction|increases^expression | decreases^expression | increases^expression|increases^reacti,NO,NO,NO
+FOSL2,1,1,increases^expression,NO,NO,NO
+FSTL1,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+FUBP1,1,1,increases^expression,NO,NO,NO
+GABARAPL2,1,1,increases^expression,NO,NO,NO
+GABBR1,1,1,decreases^expression,NO,NO,NO
+GABRA1,1,1,increases^expression,NO,NO,NO
+GABRB3,1,1,increases^expression,NO,NO,NO
+GAD1,1,5,affects^binding|increases^reaction | decreases^methylation|increases^reaction | decreases^methylatio,NO,NO,NO
+GART,1,1,increases^expression,NO,NO,NO
+GATM,1,1,increases^expression,NO,NO,NO
+GDF15,2,1,increases^expression,NO,NO,NO
+GFAP,1,3,affects^expression | decreases^expression | increases^expression,NO,NO,NO
+GHITM,1,1,increases^expression,NO,NO,NO
+GJA1,1,1,increases^expression,NO,NO,NO
+GLRX3,1,1,increases^expression,NO,NO,NO
+GLUL,1,1,decreases^expression,NO,NO,NO
+GNA12,1,2,decreases^expression | increases^expression,NO,NO,NO
+GNAI1,1,1,decreases^expression,NO,NO,NO
+GNB3,1,4,increases^expression | increases^response to substance | decreases^response to substance | affects^r,NO,NO,NO
+GOLGB1,1,1,increases^expression,NO,NO,NO
+GOT2,1,2,increases^expression | affects^cotreatment|increases^expression,NO,NO,NO
+GPD2,1,1,decreases^expression,NO,NO,NO
+GPT,9,1,affects^cotreatment|increases^secretion,NO,NO,NO
+GPX1,1,1,increases^expression,NO,NO,NO
+GRIA1,1,1,decreases^expression,NO,NO,NO
+GRIA2,1,1,increases^expression,NO,NO,NO
+GRIA3,1,1,increases^expression,NO,NO,NO
+GRIK5,1,2,affects^expression | decreases^expression,NO,NO,NO
+GRIN1,1,3,decreases^expression | increases^expression,NO,NO,NO
+GRIN2A,1,1,decreases^expression,NO,NO,NO
+GRIN2B,1,1,decreases^expression,NO,NO,NO
+GRIN2C,1,1,decreases^expression,NO,NO,NO
+GSK3A,1,2,affects^reaction|increases^expression | increases^expression,NO,NO,NO
+GSTM1,4,3,decreases^activity | increases^expression | increases^glutathionylation,NO,NO,NO
+GSTM2,1,1,decreases^expression,NO,NO,NO
+GSTP1,2,5,affects^metabolic processing | decreases^activity | affects^binding | increases^glutathionylation,NO,NO,NO
+HADHB,1,1,increases^expression,NO,NO,NO
+HAT1,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+HIGD1A,1,1,increases^expression,NO,NO,NO
+HMGB2,1,1,increases^expression,NO,NO,NO
+HMGCR,5,4,increases^abundance|increases^activity | increases^activity | increases^expression,NO,NO,YES
+HMGCS1,4,1,increases^expression,NO,NO,YES
+HMOX1,21,1,increases^expression,NO,NO,NO
+HNRNPD,1,1,decreases^expression,NO,NO,NO
+HNRNPH2,1,1,decreases^expression,NO,NO,NO
+HOMER1,1,2,decreases^reaction|increases^expression | increases^expression,NO,NO,NO
+HPCAL4,1,1,affects^expression,NO,NO,NO
+HPN,1,1,increases^expression,NO,NO,NO
+HRH1,1,2,affects^binding,NO,NO,NO
+HSPA9,1,1,decreases^expression,NO,NO,NO
+HTR1A,1,2,affects^activity|affects^binding | affects^binding,NO,NO,NO
+HTR1D,1,1,decreases^expression,NO,NO,NO
+HTR3A,1,3,affects^binding|decreases^activity | affects^response to substance,NO,NO,NO
+HTR6,2,4,affects^binding|decreases^activity | affects^binding | affects^cotreatment|increases^expression,NO,NO,NO
+HTR7,1,3,affects^binding|decreases^activity|decreases^reaction | affects^binding | affects^binding|decreases^,NO,NO,NO
+ID2,1,1,increases^expression,NO,NO,NO
+IFNG,1,2,affects^expression | decreases^expression,NO,NO,NO
+IFNGR1,1,1,increases^expression,NO,NO,NO
+IGF1,2,1,decreases^expression,NO,NO,NO
+IL10,1,1,decreases^expression,NO,NO,NO
+IL1B,11,2,increases^secretion | decreases^reaction|increases^secretion,NO,NO,NO
+ILKAP,1,1,decreases^expression,NO,NO,NO
+INHA,1,1,decreases^expression,NO,NO,NO
+IRAK3,1,1,increases^expression,NO,NO,NO
+JAK2,1,3,affects^binding|decreases^activity|increases^expression|increases^phosphorylation | affects^binding|,NO,NO,NO
+JSRP1,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+KCNH2,1,1,decreases^reaction|increases^transport,NO,NO,NO
+KCNIP3,1,2,decreases^expression | increases^expression,NO,NO,NO
+KCNK2,1,1,decreases^expression,NO,NO,NO
+KDR,6,1,increases^expression,NO,NO,NO
+KHDRBS1,1,1,decreases^expression,NO,NO,NO
+KIF13B,1,1,increases^expression,NO,NO,NO
+KIF5C,1,1,decreases^expression,NO,NO,NO
+KIZ,2,1,affects^cotreatment|decreases^expression,NO,NO,NO
+KMT2A,1,4,affects^binding|increases^reaction | decreases^expression | increases^expression,NO,NO,NO
+KREMEN1,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+LAMP1,1,1,increases^expression,NO,NO,NO
+LAMTOR3,1,1,increases^expression,NO,NO,NO
+LARP7,1,1,increases^expression,NO,NO,NO
+LDHB,1,1,increases^expression,NO,NO,NO
+LEMD2,1,1,affects^cotreatment|increases^expression,NO,NO,NO
+LGALS8,1,1,increases^expression,NO,NO,NO
+LIPA,1,1,increases^expression,NO,NO,NO
+LPL,2,3,decreases^expression | increases^expression,NO,NO,NO
+LRP10,1,1,increases^expression,NO,NO,NO
+LRPPRC,1,1,increases^expression,NO,NO,NO
+MAL,1,1,decreases^expression,NO,NO,NO
+MAP1A,1,2,decreases^expression | increases^expression,NO,NO,NO
+MAP1LC3B,2,2,affects^cotreatment|increases^lipidation | increases^lipidation,NO,NO,NO
+MAP2K1,4,1,decreases^expression,NO,NO,NO
+MAP2K2,1,2,decreases^expression | increases^expression,NO,NO,NO
+MAP3K1,2,1,increases^expression,NO,NO,NO
+MAPK1,7,3,decreases^expression | decreases^reaction|increases^phosphorylation | decreases^phosphorylation,NO,NO,NO
+MAPK14,2,1,affects^expression,NO,NO,NO
+MAPK3,7,2,decreases^reaction|increases^phosphorylation | decreases^phosphorylation,NO,NO,NO
+MAPK8IP1,1,1,increases^expression,NO,NO,NO
+MAPK9,1,1,affects^expression,NO,NO,NO
+MAT2A,1,1,decreases^expression,NO,NO,NO
+MAT2B,1,1,decreases^expression,NO,NO,NO
+MBP,1,2,increases^expression,NO,NO,NO
+MDC1,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+MDH1,1,1,decreases^expression,NO,NO,NO
+MFN2,1,2,decreases^expression | decreases^expression|decreases^reaction,NO,NO,NO
+MMP14,1,1,increases^expression,NO,NO,NO
+MMP7,1,1,decreases^expression,NO,NO,NO
+MR1,1,1,affects^expression,NO,NO,NO
+MTHFR,2,2,affects^response to substance,NO,NO,NO
+MYADM,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+MYBBP1A,1,1,increases^expression,NO,NO,NO
+MYH10,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+MYH3,1,1,increases^expression,NO,NO,NO
+MYL1,1,1,increases^expression,NO,NO,NO
+NAP1L4,1,1,increases^expression,NO,NO,NO
+NCAPG,1,1,increases^expression,NO,NO,NO
+NCAPH,1,1,decreases^expression,NO,NO,NO
+NCBP1,1,1,decreases^expression,NO,NO,NO
+NDUFV2,1,1,increases^expression,NO,NO,NO
+NECTIN2,1,1,decreases^expression,NO,NO,NO
+NEDD4,1,1,decreases^expression,NO,NO,NO
+NES,1,1,decreases^expression,NO,NO,NO
+NFE2L2,20,2,affects^localization | affects^response to substance,NO,NO,NO
+NFKB1,1,1,decreases^expression,NO,NO,NO
+NGFR,1,3,decreases^expression,NO,NO,NO
+NIFK,1,1,decreases^expression,NO,NO,NO
+NOC2L,1,1,increases^expression,NO,NO,NO
+NOP53,1,1,affects^expression,NO,NO,NO
+NOTCH2,1,1,increases^expression,NO,NO,NO
+NPTN,1,1,increases^expression,NO,NO,NO
+NPTX2,1,1,decreases^expression,NO,NO,NO
+NPY,1,1,decreases^expression,NO,NO,NO
+NQO1,6,2,increases^activity|increases^expression | increases^expression,NO,NO,NO
+NQO2,1,5,increases^expression | decreases^reaction|increases^reduction | increases^reduction | increases^acti,NO,NO,NO
+NR1I2,6,2,increases^expression|increases^reaction | decreases^reaction|increases^expression|increases^reaction,NO,NO,NO
+NR3C1,1,1,decreases^reaction|increases^activity,NO,NO,NO
+NR4A2,2,1,increases^expression,NO,NO,NO
+NRG1,1,3,affects^response to substance | affects^expression | increases^expression,NO,NO,NO
+NSF,1,1,decreases^expression,NO,NO,NO
+NTS,1,1,increases^expression,NO,NO,NO
+NUCLEOLIN,1,1,increases^expression,NO,NO,NO
+NUMA1,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+NUP160,1,1,increases^expression,NO,NO,NO
+NUP50,1,1,increases^expression,NO,NO,NO
+NUP54,1,1,decreases^expression,NO,NO,NO
+NUPR1,1,1,increases^expression,NO,NO,NO
+PANK3,1,1,affects^cotreatment|increases^expression,NO,NO,NO
+PCBP1,1,1,increases^expression,NO,NO,NO
+PCNP,1,1,increases^expression,NO,NO,NO
+PCNT,1,1,decreases^expression,NO,NO,NO
+PDCD11,1,1,increases^expression,NO,NO,NO
+PDE10A,2,3,increases^expression,NO,NO,NO
+PDE4A,1,1,decreases^expression,NO,NO,NO
+PDE4B,3,3,decreases^expression | increases^expression,NO,NO,NO
+PDIA3,1,1,decreases^expression,NO,NO,NO
+PDIA4,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+PDLIM5,1,1,decreases^expression,NO,NO,NO
+PFDN5,1,1,increases^expression,NO,NO,NO
+PFKP,1,1,increases^expression,NO,NO,NO
+PHACTR1,2,1,increases^expression,NO,NO,NO
+PHF14,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+PKIB,1,1,decreases^expression,NO,NO,NO
+PKM,1,1,increases^expression,NO,NO,NO
+PLCB1,1,1,increases^expression,NO,NO,NO
+PON3,1,1,increases^expression,NO,NO,NO
+PPA1,1,1,increases^expression,NO,NO,NO
+PPARG,4,4,decreases^reaction|increases^expression | increases^expression,NO,NO,NO
+PPM1A,1,1,decreases^expression,NO,NO,NO
+PPM1B,1,1,decreases^expression,NO,NO,NO
+PPP1CB,1,1,decreases^expression,NO,NO,NO
+PPP1CC,1,1,decreases^expression,NO,NO,NO
+PPP1R1A,1,1,decreases^expression,NO,NO,NO
+PPP1R2,1,1,decreases^expression,NO,NO,NO
+PPP1R9B,1,1,increases^expression,NO,NO,NO
+PPP2CA,1,1,decreases^expression,NO,NO,NO
+PPP2CB,1,1,decreases^expression,NO,NO,NO
+PPP2R1A,1,1,increases^expression,NO,NO,NO
+PPP3CA,1,4,affects^binding|decreases^activity|increases^expression | decreases^expression | increases^expressio,NO,NO,NO
+PPP5C,1,1,affects^expression,NO,NO,NO
+PRKACA,1,1,increases^expression,NO,NO,NO
+PRKACB,1,3,decreases^expression | increases^expression,NO,NO,NO
+PRKAR2A,1,4,affects^binding|decreases^reaction | affects^cotreatment|decreases^expression | decreases^expression,NO,NO,NO
+PRKAR2B,1,3,affects^binding|decreases^reaction | decreases^expression,NO,NO,NO
+PRKCB,1,2,affects^expression | increases^expression,NO,NO,NO
+PRKCE,1,1,increases^expression,NO,NO,NO
+PRKCZ,1,1,increases^expression,NO,NO,NO
+PRL,1,4,increases^secretion | increases^expression | affects^cotreatment|increases^secretion | affects^cotre,NO,NO,NO
+PRMT1,1,1,decreases^expression,NO,NO,NO
+PROC,1,1,increases^expression,NO,NO,NO
+PRPF38B,1,1,decreases^expression,NO,NO,NO
+PRRC2A,1,1,decreases^expression,NO,NO,NO
+PSMC3,1,1,increases^expression,NO,NO,NO
+PSMC5,1,1,increases^expression,NO,NO,NO
+PSMD14,1,1,increases^expression,NO,NO,NO
+PSMD7,1,1,increases^expression,NO,NO,NO
+PTCD3,1,1,increases^expression,NO,NO,NO
+PTK2,1,1,increases^expression,NO,NO,NO
+PTMA,1,1,increases^expression,NO,NO,NO
+PVALB,1,3,affects^expression | decreases^expression|decreases^reaction | decreases^expression,NO,NO,NO
+PWP2,1,1,increases^expression,NO,NO,NO
+PYCR1,1,1,increases^expression,NO,NO,NO
+QDPR,1,1,decreases^expression,NO,NO,NO
+RAB12,1,1,decreases^expression,NO,NO,NO
+RAC1,1,1,affects^cotreatment|increases^expression,NO,NO,NO
+RALYL,1,1,increases^expression,NO,NO,NO
+RAN,1,1,decreases^expression,NO,NO,NO
+RAP1GDS1,1,1,increases^expression,NO,NO,NO
+RAPGEF4,1,1,decreases^expression,NO,NO,NO
+RASGRF1,1,1,affects^expression,NO,NO,NO
+RBBP4,1,1,decreases^expression,NO,NO,NO
+RELA,4,1,decreases^expression,NO,NO,NO
+RFC5,1,1,increases^expression,NO,NO,NO
+RGS4,2,2,increases^expression,NO,NO,NO
+RGS7,1,3,affects^binding|decreases^activity|increases^expression|increases^phosphorylation | affects^binding|,NO,NO,NO
+RHOB,1,1,increases^expression,NO,NO,NO
+RIC8A,1,1,decreases^expression,NO,NO,NO
+RNF13,1,1,increases^expression,NO,NO,NO
+RORB,1,1,decreases^expression,NO,NO,NO
+RPA1,1,1,decreases^expression,NO,NO,NO
+RPL19,1,1,increases^expression,NO,NO,NO
+RPL5,1,1,increases^expression,NO,NO,NO
+RPLP2,1,1,increases^expression,NO,NO,NO
+RPN2,1,1,decreases^expression,NO,NO,NO
+RPS3,1,1,decreases^expression,NO,NO,NO
+RRBP1,1,1,decreases^expression,NO,NO,NO
+RTCB,1,1,increases^expression,NO,NO,NO
+RTN4,1,1,increases^expression,NO,NO,NO
+RXRG,1,1,decreases^expression,NO,NO,NO
+S100A9,1,1,decreases^expression,NO,NO,NO
+SAFB,1,1,increases^expression,NO,NO,NO
+SATB2,1,1,increases^expression,NO,NO,NO
+SC5D,1,1,increases^expression,NO,NO,NO
+SDCBP,1,2,decreases^expression | increases^expression,NO,NO,NO
+SERINC1,1,1,increases^expression,NO,NO,NO
+SERPINE2,1,2,increases^expression,NO,NO,NO
+SET,1,1,affects^cotreatment|increases^expression,NO,NO,NO
+SF3B3,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+SFPQ,1,1,decreases^expression,NO,NO,NO
+SFXN1,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+SGK1,1,2,increases^expression,NO,NO,NO
+SIRT2,1,1,increases^expression,NO,NO,NO
+SKP1,1,1,decreases^expression,NO,NO,NO
+SLC18A2,1,2,increases^expression,NO,NO,NO
+SLC1A1,1,1,decreases^expression,NO,NO,NO
+SLC22A5,1,1,decreases^reaction|increases^uptake,NO,NO,NO
+SLC25A13,1,1,increases^expression,NO,NO,NO
+SLC25A24,1,1,increases^expression,NO,NO,NO
+SLC2A3,1,1,decreases^expression,NO,NO,NO
+SLC3A2,1,1,increases^expression,NO,NO,NO
+SLC6A3,5,1,affects^response to substance,NO,NO,NO
+SLC6A4,1,3,decreases^response to substance|decreases^uptake | increases^expression | affects^response to substa,NO,NO,NO
+SMARCB1,1,1,decreases^expression,NO,NO,NO
+SMC2,1,1,decreases^expression,NO,NO,NO
+SMC3,2,1,affects^cotreatment|decreases^expression,NO,NO,NO
+SNAP25,1,2,increases^expression | affects^response to substance,NO,NO,NO
+SNRNP200,1,1,increases^expression,NO,NO,NO
+SNRPD2,1,1,increases^expression,NO,NO,NO
+SNX1,1,1,decreases^expression,NO,NO,NO
+SNX6,1,1,increases^expression,NO,NO,NO
+SOD1,7,4,decreases^expression|decreases^reaction | decreases^expression | decreases^reaction|increases^expres,NO,NO,NO
+SOD2,2,1,decreases^expression,NO,NO,NO
+SOD3,2,1,increases^expression,NO,NO,NO
+SQSTM1,6,1,increases^expression,NO,NO,NO
+SREBF1,1,5,decreases^reaction|increases^expression | increases^expression,NO,NO,NO
+SREBF2,1,3,decreases^activity|decreases^reaction | increases^activity|increases^cleavage | increases^expression,NO,NO,NO
+SRRM2,1,1,decreases^expression,NO,NO,NO
+SRSF5,1,2,affects^cotreatment|increases^expression | increases^expression,NO,NO,NO
+SRSF7,1,1,decreases^expression,NO,NO,NO
+SST,1,2,decreases^expression|decreases^reaction,NO,NO,NO
+STIM1,1,1,decreases^expression,NO,NO,NO
+STIP1,1,1,decreases^expression,NO,NO,NO
+STRN4,1,1,increases^expression,NO,NO,NO
+STX1A,1,1,increases^expression,NO,NO,NO
+STX1B,1,1,increases^expression,NO,NO,NO
+STXBP1,1,1,affects^expression,NO,NO,NO
+SUCLA2,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+SUCLG1,1,1,decreases^expression,NO,NO,NO
+SYN2,1,2,decreases^expression | increases^expression,NO,NO,NO
+SYNCRIP,1,1,decreases^expression,NO,NO,NO
+SYT4,1,1,increases^expression,NO,NO,NO
+SYT5,1,1,decreases^expression,NO,NO,NO
+TAC1,1,2,decreases^expression,NO,NO,NO
+TATDN1,2,1,increases^expression,NO,NO,NO
+TBCB,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+TBL3,1,1,increases^expression,NO,NO,NO
+TGOLN2,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+TH,9,8,increases^activity|increases^metabolic processing|increases^reaction | increases^expression | decrea,NO,NO,NO
+THRA,1,2,decreases^expression | increases^expression,NO,NO,NO
+THRAP3,1,1,decreases^expression,NO,NO,NO
+THRB,1,1,decreases^expression,NO,NO,NO
+TLN2,1,1,decreases^expression,NO,NO,NO
+TM9SF2,1,1,decreases^expression,NO,NO,NO
+TMED10,1,1,decreases^expression,NO,NO,NO
+TMPO,1,1,decreases^expression,NO,NO,NO
+TNF,14,4,increases^secretion | decreases^reaction|increases^secretion | increases^expression | affects^respon,NO,NO,NO
+TNFSF15,1,1,decreases^expression,NO,NO,NO
+TOP1MT,1,1,increases^expression,NO,NO,NO
+TP53,10,2,decreases^reaction|increases^expression | increases^expression,NO,NO,NO
+TPI1,1,1,increases^expression,NO,NO,NO
+TPM2,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+TPM3,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+TPM4,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+TPR,1,1,decreases^expression,NO,NO,NO
+TRA2B,1,1,decreases^expression,NO,NO,NO
+TRIM28,1,1,decreases^expression,NO,NO,NO
+TTBK1,1,1,increases^expression,NO,NO,NO
+TUBB4B,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+TUBB6,1,1,decreases^expression,NO,NO,NO
+UAP1L1,1,1,increases^expression,NO,NO,NO
+UBA2,1,1,affects^cotreatment|increases^expression,NO,NO,NO
+UBA52,4,1,increases^expression,NO,NO,NO
+UBTF,1,1,decreases^expression,NO,NO,NO
+UNC13A,1,1,decreases^expression,NO,NO,NO
+USP5,1,1,increases^expression,NO,NO,NO
+UTP18,1,1,increases^expression,NO,NO,NO
+VAMP1,1,1,increases^expression,NO,NO,NO
+VAMP2,1,1,increases^expression,NO,NO,NO
+VAPA,1,1,increases^expression,NO,NO,NO
+VCL,1,1,increases^expression,NO,NO,NO
+VDAC1,2,1,decreases^expression,NO,NO,NO
+VSNL1,1,1,decreases^expression,NO,NO,NO
+WARS1,1,1,affects^cotreatment|decreases^expression,NO,NO,NO
+WBP1L,1,1,decreases^expression,NO,NO,NO
+WDR12,1,1,decreases^expression,NO,NO,NO
+WIPI1,1,1,increases^expression,NO,NO,NO
+YWHAB,1,1,decreases^expression,NO,NO,NO
+YWHAQ,1,1,increases^expression,NO,NO,NO
+ZC3HAV1,1,1,decreases^expression,NO,NO,NO

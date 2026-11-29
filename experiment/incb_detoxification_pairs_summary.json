@@ -1,0 +1,64 @@
+[
+  {
+    "pair_name": "INCB Pair 1",
+    "toxic_agent": "Fentanyl",
+    "antidote": "Naloxone",
+    "target_receptor_system": "Mu-Opioid Receptor (OPRM1)",
+    "toxic_agent_gene_count": 114,
+    "antidote_gene_count": 86,
+    "shared_target_count": 17,
+    "key_reversal_targets": [
+      "ABCB1",
+      "BDNF",
+      "CALCA",
+      "CCL2",
+      "CRH",
+      "FOS",
+      "IL1A",
+      "IL1B",
+      "IL2",
+      "MAPK1"
+    ]
+  },
+  {
+    "pair_name": "INCB Pair 2",
+    "toxic_agent": "Diazepam",
+    "antidote": "Flumazenil",
+    "target_receptor_system": "GABA-A Receptor Complex (GABRA1-5)",
+    "toxic_agent_gene_count": 85,
+    "antidote_gene_count": 9,
+    "shared_target_count": 9,
+    "key_reversal_targets": [
+      "GABRA1",
+      "GABRA4",
+      "GABRA6",
+      "GABRB1",
+      "GABRB2",
+      "GABRB3",
+      "GABRG2",
+      "SLC22A2",
+      "TSPO"
+    ]
+  },
+  {
+    "pair_name": "INCB Pair 3",
+    "toxic_agent": "Morphine",
+    "antidote": "Naloxone",
+    "target_receptor_system": "Mu/Kappa Opioid Receptors (OPRM1/OPRK1)",
+    "toxic_agent_gene_count": 491,
+    "antidote_gene_count": 86,
+    "shared_target_count": 53,
+    "key_reversal_targets": [
+      "ABCB1",
+      "ABCB1A",
+      "ABCG2",
+      "AGT",
+      "AKT1",
+      "AVP",
+      "BAX",
+      "BCL2",
+      "BDNF",
+      "CALCA"
+    ]
+  }
+]

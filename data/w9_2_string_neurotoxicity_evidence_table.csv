@@ -1,0 +1,20 @@
+target_pair,biological_context,category,combined_score,physical_subnetwork_score,experimental_score,fusion_score,database_score,textmining_score,coexpression_score,string_id_A,string_id_B
+GABRB2–GABRA1,AOP 10 MIE: Ionotropic GABA-A Receptor Pentamer (Alpha1-Beta2),Neurotoxicity Track,0.999,0.986,0.986,0.0,0.9,0.531,0.5,9606.ENSP00000274547,9606.ENSP00000393097
+SHH–PTCH1,GSE153017 Cortical Hub: Sonic Hedgehog Primary Receptor Complex,Neurotoxicity Track,0.999,0.999,0.999,0.0,0.9,0.976,0.058,9606.ENSP00000297261,9606.ENSP00000332353
+NTRK2–BDNF,Neurotrophin Survival Signaling: BDNF to TrkB Receptor (Physical PPI),Neurotoxicity Track,0.999,0.952,0.952,0.0,0.9,0.981,0.058,9606.ENSP00000277120,9606.ENSP00000414303
+GABRA1–GABRG2,AOP 10 MIE: Benzodiazepine Allosteric Pocket (Alpha1-Gamma2),Neurotoxicity Track,0.999,0.999,0.999,0.0,0.9,0.543,0.469,9606.ENSP00000393097,9606.ENSP00000410732
+SCN1A–SCN2A,AOP 442 MIE 1353: VGSC Alpha Subunit Heterodimer/Co-localization,Neurotoxicity Track,0.999,0.8,0.8,0.0,0.9,0.594,0.941,9606.ENSP00000303540,9606.ENSP00000490107
+SCN1A–SCN9A,AOP 442: Peripheral Nociceptive & Central VGSC Coupling,Neurotoxicity Track,0.998,0.8,0.8,0.0,0.9,0.29,0.916,9606.ENSP00000303540,9606.ENSP00000386306
+SLC6A3–DRD2,Presynaptic Dopamine Transporter (DAT) & D2 Autoreceptor,Neurotoxicity Track,0.998,0.602,0.602,0.0,0.9,0.958,0.046,9606.ENSP00000270349,9606.ENSP00000354859
+SCN1A–SCN4A,AOP 442: CNS vs. Skeletal Muscle VGSC Cross-Talk,Neurotoxicity Track,0.997,0.8,0.8,0.0,0.9,0.067,0.864,9606.ENSP00000303540,9606.ENSP00000396320
+SMO–SHH,GSE153017 Cortical Hub: Smoothened G-Protein Coupled Transducer,Neurotoxicity Track,0.996,0.824,0.824,0.0,0.4,0.969,0.0,9606.ENSP00000249373,9606.ENSP00000297261
+GABRA1–GABRA2,AOP 10: Subunit Heterogeneity across Cortical Interneurons,Neurotoxicity Track,0.99,0.0,0.0,0.0,0.9,0.393,0.86,9606.ENSP00000393097,9606.ENSP00000427603
+ACHE–CHAT,AOP 16 MIE 12: Acetylcholine Turnover Hub (AChE + ChAT),Neurotoxicity Track,0.987,0.0,0.0,0.0,0.9,0.882,0.0,9606.ENSP00000303211,9606.ENSP00000337103
+POR–CYP3A4,Class Demo: Hepatic CYP450 Electron Transfer,Hepatic CYP Demo,0.979,0.456,0.456,0.899,0.0,0.649,0.075,9606.ENSP00000419970,9606.ENSP00000498939
+DRD2–DRD1,Dopamine D1-D2 Receptor Heteromer / Antagonist Competition,Neurotoxicity Track,0.942,0.095,0.095,0.0,0.9,0.326,0.166,9606.ENSP00000354859,9606.ENSP00000377353
+ANK3–SCN2A,AOP 442 KE 1983: Axonal Action Potential Generation Complex,Neurotoxicity Track,0.883,0.125,0.125,0.0,0.5,0.74,0.096,9606.ENSP00000280772,9606.ENSP00000490107
+ANK3–SCN1A,AOP 442 KE 1983: Axon Initial Segment (AIS) Anchoring (Ankyrin-G),Neurotoxicity Track,0.846,0.125,0.125,0.0,0.5,0.662,0.085,9606.ENSP00000280772,9606.ENSP00000303540
+SCN1A–FGF12,AOP 442 KE 1977: Intracellular FGF Modulation of Na+ Inactivation,Neurotoxicity Track,0.781,0.669,0.669,0.0,0.0,0.3,0.134,9606.ENSP00000303540,9606.ENSP00000413496
+SHH–BDNF,GSE153017 to Synaptic Plasticity Functional Association,Neurotoxicity Track,0.745,0.0,0.0,0.0,0.0,0.745,0.0,9606.ENSP00000297261,9606.ENSP00000414303
+ACHE–CHRM1,AOP 16 KE: Muscarinic M1 Receptor Hyperactivation,Neurotoxicity Track,0.521,0.0,0.0,0.0,0.0,0.464,0.143,9606.ENSP00000303211,9606.ENSP00000306490
+DRD2–AKT1,D2 Receptor Post-Synaptic Arrestin-Akt Signaling Cascade,Neurotoxicity Track,0.508,0.0,0.0,0.0,0.0,0.492,0.072,9606.ENSP00000354859,9606.ENSP00000451828

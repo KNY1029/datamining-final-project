@@ -1,0 +1,18 @@
+GeneSymbol,GeneID,GeneName,Fentanyl_Actions,Naloxone_Actions,Pharmacological_Mechanism
+ABCB1,5243,ATP binding cassette subfamily B member 1,increases^response to substance | increases^transport | decreases^reaction|incre,increases^expression,Signaling / Transcription
+BDNF,627,brain derived neurotrophic factor,affects^expression,decreases^reaction|increases^expression,Signaling / Transcription
+CALCA,796,calcitonin related polypeptide alpha,decreases^reaction|increases^secretion,decreases^reaction|increases^secretion | affects^activity,Signaling / Transcription
+CCL2,6347,C-C motif chemokine ligand 2,increases^expression,decreases^reaction|increases^expression,Signaling / Transcription
+CRH,1392,corticotropin releasing hormone,affects^expression | increases^expression,increases^expression|increases^reaction | decreases^expression,Signaling / Transcription
+FOS,2353,"Fos proto-oncogene, AP-1 transcription factor subunit",increases^expression,increases^expression | increases^expression|increases^reaction | affects^cotreat,Signaling / Transcription
+IL1A,3552,interleukin 1 alpha,increases^expression,decreases^expression|decreases^reaction,Signaling / Transcription
+IL1B,3553,interleukin 1 beta,increases^expression,increases^response to substance,Signaling / Transcription
+IL2,3558,interleukin 2,decreases^expression,decreases^reaction|decreases^response to substance | decreases^response to subst,Signaling / Transcription
+MAPK1,5594,mitogen-activated protein kinase 1,increases^phosphorylation,decreases^reaction|increases^phosphorylation | increases^activity|increases^phos,Signaling / Transcription
+MAPK3,5595,mitogen-activated protein kinase 3,increases^phosphorylation,decreases^reaction|increases^phosphorylation | increases^activity|increases^phos,Signaling / Transcription
+MMP9,4318,matrix metallopeptidase 9,decreases^expression,affects^cotreatment|increases^activity | affects^cotreatment|decreases^activity|,Signaling / Transcription
+OPRD1,4985,opioid receptor delta 1,affects^binding,affects^binding,Opioid Receptor Family
+OPRK1,4986,opioid receptor kappa 1,affects^binding,affects^binding|decreases^activity | affects^binding,Opioid Receptor Family
+OPRM1,4988,opioid receptor mu 1,affects^binding | increases^activity | affects^binding|increases^activity | incr,decreases^reaction|increases^phosphorylation | affects^binding|decreases^activit,Primary Mu-Opioid Receptor (Antagonist Reversal)
+POMC,5443,proopiomelanocortin,affects^cotreatment|decreases^expression | decreases^expression,increases^expression|increases^response to substance | affects^binding|increases,Signaling / Transcription
+REN,5972,renin,affects^cotreatment|decreases^expression,increases^activity,Signaling / Transcription

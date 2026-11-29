@@ -1,0 +1,54 @@
+GeneSymbol,Morphine_ixns,Morphine_actions,Naloxone_ixns,Naloxone_actions
+ABCB1,1,affects^metabolic processing,1,increases^expression
+ABCB1A,1,affects^cotreatment|increases^expression,1,affects^cotreatment|increases^expression
+ABCG2,1,affects^cotreatment|increases^expression,1,affects^cotreatment|increases^expression
+AGT,2,decreases^reaction|increases^expression,6,increases^expression|increases^reaction | decreases^reaction|increases^expressio
+AKT1,4,increases^expression | decreases^reaction|increases^expression | decreases^expre,1,decreases^reaction|increases^expression
+AVP,2,decreases^reaction|increases^expression,3,decreases^secretion | decreases^reaction|increases^expression
+BAX,15,increases^expression|increases^phosphorylation|increases^stability | increases^e,1,decreases^reaction|increases^expression
+BCL2,11,decreases^expression|decreases^reaction | affects^cotreatment|decreases^expressi,2,increases^expression | decreases^expression|decreases^reaction
+BDNF,24,increases^expression|increases^reaction | increases^expression | affects^binding,1,decreases^reaction|increases^expression
+CALCA,6,increases^expression | affects^reaction|increases^expression | affects^response ,3,decreases^reaction|increases^secretion | affects^activity
+CASP3,21,decreases^reaction|increases^cleavage | decreases^reaction|increases^activity | ,2,decreases^reaction|increases^activity | decreases^reaction|increases^expression
+CAT,1,decreases^reaction|increases^abundance,1,increases^expression
+CCK,1,decreases^expression,1,decreases^activity|decreases^reaction
+CCL2,1,increases^secretion,1,decreases^reaction|increases^expression
+CCL5,3,decreases^expression | decreases^expression|decreases^reaction,1,decreases^expression|decreases^reaction
+CRH,2,increases^expression,2,increases^expression|increases^reaction | decreases^expression
+CRHR1,7,affects^abundance|affects^binding|decreases^activity|decreases^reaction | affect,6,affects^abundance|affects^binding|decreases^activity|decreases^reaction | affect
+DDB2,2,increases^expression | decreases^reaction|increases^expression,1,decreases^reaction|increases^expression
+DRD4,1,increases^expression,1,affects^binding|decreases^activity|decreases^reaction|increases^abundance
+FGF2,3,decreases^secretion | decreases^reaction|decreases^secretion | affects^reaction|,1,decreases^reaction|decreases^secretion
+FOS,24,increases^expression|increases^reaction | affects^cotreatment|decreases^reaction,9,increases^expression|increases^reaction | affects^cotreatment|decreases^reaction
+GSK3B,5,increases^phosphorylation | decreases^reaction|increases^phosphorylation | incre,1,decreases^reaction|increases^expression
+HSPA1A,3,increases^expression | decreases^reaction|increases^expression,1,decreases^reaction|increases^expression
+HSPA5,3,increases^expression | decreases^reaction|increases^expression,1,increases^expression
+ICAM1,3,decreases^expression | decreases^expression|decreases^reaction,1,decreases^expression|decreases^reaction
+IL1A,7,decreases^expression | decreases^expression|decreases^reaction,2,decreases^expression|decreases^reaction
+IL1B,15,increases^expression|increases^reaction | increases^secretion | increases^expres,1,increases^response to substance
+IL2,3,decreases^expression | decreases^expression|decreases^reaction,2,decreases^response to substance | decreases^reaction|decreases^response to subst
+IL6,13,increases^expression | increases^secretion | decreases^reaction|increases^expres,1,decreases^reaction|increases^expression
+KLF7,3,increases^expression | decreases^reaction|increases^expression,1,decreases^reaction|increases^expression
+LHB,1,decreases^expression,4,affects^expression | affects^expression|affects^secretion | increases^expression
+MAPK1,25,increases^phosphorylation | decreases^reaction|increases^phosphorylation | incre,5,increases^phosphorylation | decreases^reaction|increases^phosphorylation | incre
+MAPK3,23,increases^phosphorylation | decreases^reaction|increases^phosphorylation | affec,5,increases^phosphorylation | decreases^reaction|increases^phosphorylation | incre
+MME,3,decreases^reaction|increases^activity | increases^activity,1,decreases^reaction|increases^activity
+MMP9,7,affects^cotreatment|increases^activity | affects^reaction|increases^phosphorylat,2,affects^cotreatment|increases^activity | affects^cotreatment|decreases^activity|
+NOS1,5,increases^expression | increases^activity | decreases^expression | decreases^rea,1,affects^cotreatment|decreases^activity|decreases^reaction|increases^activity
+OPRD1,10,decreases^reaction|increases^phosphorylation | increases^expression | decreases^,1,affects^binding
+OPRK1,5,affects^activity | increases^expression | increases^activity | affects^binding |,3,affects^binding|decreases^activity | affects^binding
+OPRM1,64,decreases^reaction|increases^phosphorylation | affects^reaction|decreases^secret,17,affects^binding|affects^cotreatment|affects^localization|decreases^activity | af
+OXT,7,decreases^reaction|increases^abundance | decreases^response to substance | affec,3,decreases^reaction|increases^abundance | decreases^reaction|decreases^response t
+PLAT,6,increases^expression | affects^reaction|increases^expression | affects^response ,2,affects^reaction|increases^expression
+POMC,11,affects^cotreatment|decreases^reaction|increases^secretion | affects^response to,13,decreases^reaction|increases^abundance | affects^cotreatment|decreases^reaction|
+PRL,1,increases^secretion,2,affects^expression | decreases^expression
+SELL,3,decreases^expression | decreases^expression|decreases^reaction,1,decreases^expression|decreases^reaction
+SMPD1,3,affects^abundance|affects^reaction | increases^expression | decreases^reaction|i,1,decreases^reaction|increases^expression
+TAC1,5,increases^expression | increases^reaction|increases^secretion | decreases^reacti,1,decreases^reaction|increases^expression
+TH,9,increases^phosphorylation | affects^cotreatment|increases^phosphorylation | incr,5,affects^cotreatment|decreases^reaction|increases^phosphorylation | increases^pho
+TLR4,8,affects^response to substance | increases^expression | increases^activity | affe,2,affects^binding|affects^reaction
+TNF,26,increases^expression | decreases^reaction|increases^degradation | decreases^reac,3,decreases^expression | decreases^reaction|increases^expression
+TP53,11,increases^expression|increases^phosphorylation|increases^stability | decreases^r,4,decreases^expression | decreases^reaction|increases^phosphorylation | decreases^
+UGT2B7,3,increases^glucuronidation | affects^metabolic processing,2,increases^glucuronidation | affects^metabolic processing
+UGT2B9*2,1,increases^glucuronidation,1,increases^glucuronidation
+VIP,1,decreases^response to substance,1,decreases^response to substance

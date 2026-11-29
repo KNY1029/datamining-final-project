@@ -1,0 +1,390 @@
+{
+  "lincs_coverage": [
+    {
+      "category": "Insecticide (Workbook 14 ingredients)",
+      "compound": "Permethrin, Deltamethrin, Prallethrin, PBO, etc. (All 14)",
+      "lincs_l1000": 0,
+      "cmap": 0,
+      "drugmatrix": 0,
+      "status": "Coverage Gap (0 signatures != no effect)"
+    },
+    {
+      "category": "Antipsychotic",
+      "compound": "Haloperidol",
+      "lincs_l1000": 15,
+      "cmap": 3,
+      "drugmatrix": 10,
+      "status": "Covered (Exemplar: LINCSCP_22231 in HepG2)"
+    },
+    {
+      "category": "Antipsychotic",
+      "compound": "Clozapine",
+      "lincs_l1000": 37,
+      "cmap": 0,
+      "drugmatrix": 5,
+      "status": "Covered"
+    },
+    {
+      "category": "Antipsychotic",
+      "compound": "Chlorpromazine",
+      "lincs_l1000": 32,
+      "cmap": 3,
+      "drugmatrix": 11,
+      "status": "Covered"
+    },
+    {
+      "category": "Antipsychotic",
+      "compound": "Risperidone",
+      "lincs_l1000": 37,
+      "cmap": 0,
+      "drugmatrix": 7,
+      "status": "Covered"
+    },
+    {
+      "category": "Antidepressant",
+      "compound": "Fluoxetine",
+      "lincs_l1000": 33,
+      "cmap": 1,
+      "drugmatrix": 15,
+      "status": "Covered"
+    },
+    {
+      "category": "Sedative (INCB Green List)",
+      "compound": "Diazepam",
+      "lincs_l1000": 11,
+      "cmap": 0,
+      "drugmatrix": 12,
+      "status": "Covered"
+    },
+    {
+      "category": "Narcotic (INCB Yellow/Green List)",
+      "compound": "Morphine, Cocaine, Methamphetamine",
+      "lincs_l1000": 0,
+      "cmap": 0,
+      "drugmatrix": 0,
+      "status": "Coverage Gap in L1000 (Requires CTD/PubChem)"
+    },
+    {
+      "category": "Anesthetic",
+      "compound": "Ketamine",
+      "lincs_l1000": 0,
+      "cmap": 0,
+      "drugmatrix": 3,
+      "status": "Partial (DrugMatrix only)"
+    }
+  ],
+  "lincs_evidence_rows": [
+    {
+      "signature_id": "LINCSCP_22231",
+      "perturbation": "Haloperidol",
+      "concentration": "10 uM",
+      "cell_line": "HepG2 (human hepatocellular carcinoma / liver)",
+      "time": "6 h",
+      "assay": "LINCS L1000 (978 measured landmark genes)",
+      "sig_genes_p_lt_0_01": "14 genes (9 up, 5 down); key up: HMGCR, HMGCS1, FDFT1, ACAT2 (cholesterol biosynthesis); down includes PAK6 (p=0.0099)",
+      "unmeasured_targets_in_978": "CYP3A4, CYP2D6, CYP1A1, DRD2, HTR2A, SCN1A, POR (Not among 978 landmark genes)",
+      "enrichr_top_reactome_2024": "Cholesterol Biosynthesis (4/9 hits, Adj. p = 7.9e-9); Activation of Gene Expression by SREBP (4/9 hits, Adj. p = 2.6e-8)",
+      "enrichr_top_wikipathways_2024": "Mevalonate Arm of Cholesterol Biosynthesis (4/9 hits, Adj. p = 5.1e-10)",
+      "enrichr_top_gobp_2025": "Cholesterol Biosynthetic Process (3/9 hits, Adj. p = 4.5e-6)",
+      "connected_knockdowns": "270 connected CGS knockdown signatures (4 of top 5 in HepG2, |concordance| <= 0.24)",
+      "inference_limit": "Observed in HepG2 liver cancer cells at 6h; does not directly prove brain neurotoxicity or mixture synergy without A vs B vs A+B testing."
+    }
+  ],
+  "insecticide_drug_pairs": [
+    {
+      "pair_id": "Pair ID-1 (W10 Primary)",
+      "insecticide": "Deltamethrin",
+      "drug": "Haloperidol",
+      "mechanism_hypothesis": "Type II Pyrethroid + Antipsychotic (Hepatic CYP3A4/CYP2D6 & Lipid/DRD2 Axis)",
+      "insecticide_gene_count": 9330,
+      "drug_gene_count": 1388,
+      "shared_gene_count": 601,
+      "shared_metabolic_count": 12,
+      "shared_metabolic_genes": [
+        "ABCB1",
+        "ABCC1",
+        "ABCG2",
+        "ACAT1",
+        "CYP2D6",
+        "CYP3A4",
+        "GSTM1",
+        "GSTM2",
+        "GSTP1",
+        "HMGCR",
+        "HMGCS1",
+        "UGT8A"
+      ],
+      "shared_neural_count": 22,
+      "shared_neural_genes": [
+        "ACHE",
+        "BDNF",
+        "CACNA1A",
+        "CACNA1G",
+        "COMTD1",
+        "DRD1",
+        "DRD2",
+        "DRD4",
+        "GABRA1",
+        "GABRB1",
+        "GABRB3",
+        "GRIN1"
+      ],
+      "shared_stress_count": 27,
+      "shared_stress_genes": [
+        "ACAT1",
+        "AKT1",
+        "BAX",
+        "BCL2",
+        "BCL2L1",
+        "CASP3",
+        "CASP7",
+        "CASP9",
+        "CAT",
+        "FOS",
+        "FOSL2",
+        "HMOX1"
+      ],
+      "gse153017_neurotox_convergence_count": 1,
+      "gse153017_neurotox_genes": [
+        "UBE2C"
+      ],
+      "gse251778_psychiatric_convergence_count": 0,
+      "gse251778_psychiatric_genes": [],
+      "lincs_cholesterol_axis_overlap": [
+        "FASN",
+        "HMGCR",
+        "HMGCS1",
+        "MSMO1"
+      ]
+    },
+    {
+      "pair_id": "Pair ID-2 (PBO + Antipsychotic)",
+      "insecticide": "Piperonyl butoxide",
+      "drug": "Haloperidol",
+      "mechanism_hypothesis": "CYP Suicide Inhibitor + Antipsychotic (CYP3A4/CYP2D6 Clearance Blockade)",
+      "insecticide_gene_count": 470,
+      "drug_gene_count": 1388,
+      "shared_gene_count": 46,
+      "shared_metabolic_count": 2,
+      "shared_metabolic_genes": [
+        "GSTM1",
+        "GSTP1"
+      ],
+      "shared_neural_count": 3,
+      "shared_neural_genes": [
+        "ACHE",
+        "GRIN2C",
+        "TH"
+      ],
+      "shared_stress_count": 6,
+      "shared_stress_genes": [
+        "BAX",
+        "CASP3",
+        "FOS",
+        "HMOX1",
+        "IL1B",
+        "IL6"
+      ],
+      "gse153017_neurotox_convergence_count": 0,
+      "gse153017_neurotox_genes": [],
+      "gse251778_psychiatric_convergence_count": 0,
+      "gse251778_psychiatric_genes": [],
+      "lincs_cholesterol_axis_overlap": []
+    },
+    {
+      "pair_id": "Pair ID-3 (Pyrethroid + INCB Sedative)",
+      "insecticide": "Deltamethrin",
+      "drug": "Diazepam",
+      "mechanism_hypothesis": "Type II Pyrethroid + Benzodiazepine (CYP2C19/CYP3A4 & GABA-A Complex)",
+      "insecticide_gene_count": 9330,
+      "drug_gene_count": 85,
+      "shared_gene_count": 54,
+      "shared_metabolic_count": 4,
+      "shared_metabolic_genes": [
+        "CYP2B1",
+        "CYP2B2",
+        "CYP2C19",
+        "CYP3A4"
+      ],
+      "shared_neural_count": 10,
+      "shared_neural_genes": [
+        "BDNF",
+        "GABBR1",
+        "GABRA1",
+        "GABRA2",
+        "GABRA4",
+        "GABRA5",
+        "GABRB1",
+        "GABRB3",
+        "GRIN2A",
+        "SLC6A11"
+      ],
+      "shared_stress_count": 10,
+      "shared_stress_genes": [
+        "BAX",
+        "CAT",
+        "FOS",
+        "HMOX1",
+        "MAPK1",
+        "MAPK14",
+        "MAPK3",
+        "MAPK8",
+        "NFKB1",
+        "SOD2"
+      ],
+      "gse153017_neurotox_convergence_count": 0,
+      "gse153017_neurotox_genes": [],
+      "gse251778_psychiatric_convergence_count": 0,
+      "gse251778_psychiatric_genes": [],
+      "lincs_cholesterol_axis_overlap": []
+    },
+    {
+      "pair_id": "Pair ID-4 (PBO + INCB Sedative)",
+      "insecticide": "Piperonyl butoxide",
+      "drug": "Diazepam",
+      "mechanism_hypothesis": "CYP Suicide Inhibitor + Benzodiazepine (Metabolic Clearance Blockade)",
+      "insecticide_gene_count": 470,
+      "drug_gene_count": 85,
+      "shared_gene_count": 13,
+      "shared_metabolic_count": 3,
+      "shared_metabolic_genes": [
+        "CYP2B1",
+        "CYP2B10",
+        "CYP2B2"
+      ],
+      "shared_neural_count": 0,
+      "shared_neural_genes": [],
+      "shared_stress_count": 3,
+      "shared_stress_genes": [
+        "BAX",
+        "FOS",
+        "HMOX1"
+      ],
+      "gse153017_neurotox_convergence_count": 0,
+      "gse153017_neurotox_genes": [],
+      "gse251778_psychiatric_convergence_count": 0,
+      "gse251778_psychiatric_genes": [],
+      "lincs_cholesterol_axis_overlap": []
+    },
+    {
+      "pair_id": "Pair ID-5 (Pyrethroid + Antidepressant)",
+      "insecticide": "Permethrin",
+      "drug": "Fluoxetine",
+      "mechanism_hypothesis": "Type I Pyrethroid + SSRI Antidepressant (Mutual CYP2C19/CYP2D6/CYP3A4 Inhibition)",
+      "insecticide_gene_count": 2264,
+      "drug_gene_count": 497,
+      "shared_gene_count": 108,
+      "shared_metabolic_count": 9,
+      "shared_metabolic_genes": [
+        "ABCC4",
+        "CYP11A1",
+        "CYP19A1A",
+        "CYP2C19",
+        "CYP2C6",
+        "CYP3A4",
+        "CYP3A5",
+        "HMGCR",
+        "HMGCS1"
+      ],
+      "shared_neural_count": 8,
+      "shared_neural_genes": [
+        "ACHE",
+        "BDNF",
+        "CACNA1G",
+        "HTR4",
+        "SLC6A2",
+        "SLC6A3",
+        "TH",
+        "THRB"
+      ],
+      "shared_stress_count": 18,
+      "shared_stress_genes": [
+        "BAX",
+        "BCL2",
+        "CASP3",
+        "CASP9",
+        "CAT",
+        "FOS",
+        "FOSB",
+        "HMOX1",
+        "IL10",
+        "IL1B",
+        "IL6",
+        "MAPK1"
+      ],
+      "gse153017_neurotox_convergence_count": 1,
+      "gse153017_neurotox_genes": [
+        "TPH2"
+      ],
+      "gse251778_psychiatric_convergence_count": 0,
+      "gse251778_psychiatric_genes": [],
+      "lincs_cholesterol_axis_overlap": [
+        "HMGCR",
+        "HMGCS1"
+      ]
+    },
+    {
+      "pair_id": "Pair ID-6 (Pyrethroid + Antipsychotic 2)",
+      "insecticide": "Deltamethrin",
+      "drug": "Clozapine",
+      "mechanism_hypothesis": "Type II Pyrethroid + Atypical Antipsychotic (CYP1A2/CYP3A4 & Neuroinflammation)",
+      "insecticide_gene_count": 9330,
+      "drug_gene_count": 796,
+      "shared_gene_count": 494,
+      "shared_metabolic_count": 19,
+      "shared_metabolic_genes": [
+        "ABCB1",
+        "ABCB1B",
+        "ABCC4",
+        "ABCG1",
+        "ABCG2",
+        "ALDH1A1",
+        "CYP1A1",
+        "CYP1A2",
+        "CYP1B1",
+        "CYP2C19",
+        "CYP2C8",
+        "CYP2C9"
+      ],
+      "shared_neural_count": 26,
+      "shared_neural_genes": [
+        "BDNF",
+        "CACNA1A",
+        "COMT",
+        "DRD1",
+        "DRD2",
+        "DRD4",
+        "GABARAPL2",
+        "GABBR1",
+        "GABRA1",
+        "GABRB3",
+        "GRIN1",
+        "GRIN2A"
+      ],
+      "shared_stress_count": 24,
+      "shared_stress_genes": [
+        "AKT1",
+        "BAX",
+        "BCL2",
+        "CASP1",
+        "CASP3",
+        "CASP7",
+        "CAT",
+        "FOS",
+        "FOSL2",
+        "HMOX1",
+        "IL10",
+        "IL1B"
+      ],
+      "gse153017_neurotox_convergence_count": 0,
+      "gse153017_neurotox_genes": [],
+      "gse251778_psychiatric_convergence_count": 0,
+      "gse251778_psychiatric_genes": [],
+      "lincs_cholesterol_axis_overlap": [
+        "FASN",
+        "HMGCR",
+        "HMGCS1"
+      ]
+    }
+  ]
+}

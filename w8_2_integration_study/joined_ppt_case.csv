@@ -1,0 +1,8 @@
+GeneID,GeneSymbol,AID,AssayType,Endpoint,Outcome,AssaySpecies,Chemical_prallethrin,Chemical_permethrin,Interaction,Organism,PubMedIDs
+1557,CYP2C19,1671197,Reporter antagonist,Potency,Active,Unknown,Prallethrin,Permethrin,CYP2C19 protein increases metabolism of Permethrin,Homo sapiens,24548679
+1557,CYP2C19,2284395,Reporter antagonist,AC50,Active,Unknown,Prallethrin,Permethrin,CYP2C19 protein increases metabolism of Permethrin,Homo sapiens,24548679
+1576,CYP3A4,1671201,Reporter antagonist,Potency,Active,Unknown,Prallethrin,Permethrin,CYP3A4 protein increases metabolism of Permethrin,Homo sapiens,24548679
+1576,CYP3A4,2284096,Reporter antagonist,AC50,Active,Unknown,Prallethrin,Permethrin,CYP3A4 protein increases metabolism of Permethrin,Homo sapiens,24548679
+1576,CYP3A4,2283680,Gene expression 6h,AC50,Active,Unknown,Prallethrin,Permethrin,CYP3A4 protein increases metabolism of Permethrin,Homo sapiens,24548679
+1576,CYP3A4,2283689,Gene expression 24h,AC50,Active,Unknown,Prallethrin,Permethrin,CYP3A4 protein increases metabolism of Permethrin,Homo sapiens,24548679
+1576,CYP3A4,2283698,Gene expression 48h,AC50,Active,Unknown,Prallethrin,Permethrin,CYP3A4 protein increases metabolism of Permethrin,Homo sapiens,24548679

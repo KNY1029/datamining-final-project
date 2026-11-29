@@ -1,0 +1,45 @@
+# Environment variables and private API keys (NEVER commit to GitHub)
+.env
+*.env
+.env.*
+!.env.example
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Large raw database dumps (keep on local PC only; curated outputs are in data/)
+w8_geo_lab/
+E-MTAB-513.tsv
+E-MTAB-513.sdrf.txt
+*.tar.gz
+*.gz
+*.zip
+
+# Lecture slides, translated slides, and course handouts (keep local)
+원본_ppt/
+번역본/
+*.pptx
+*.pdf
+w12-1-*.html
+translate_*.py
+
+# Old archives, test backups, and scratch figures
+_archive_old_viz/
+_backup_test_scripts/
+final_project_example/
+w4-2-my-visualizations/
+w8_geo_exploration_report.docx
+figure1_target_assays_filtered.png
+figure2_aop_evidence_filtered.png
+figure3_ctd_toxicogenomics_filtered.png
+figure4_systemic_expression_context.png
+figure5_direct_vs_network_comparison.png
+2026-09-21-1044-aopwiki-ctd-neurotoxicity.txt
+test_*.py
+~$*.docx
+~$*.xlsx
+~$*.pptx

@@ -1,0 +1,50 @@
+{
+  "studies_analyzed": [
+    "GSE153017 (Rat Striatum Mn RNA-seq)",
+    "GSE251778 (Human Blood MDD RNA-seq)",
+    "GSE208338 (Human DLPFC Brain Array)"
+  ],
+  "gse153017_summary": {
+    "total_tested": 16460,
+    "significant_up_log2fc_gt_1": 61,
+    "significant_down_log2fc_lt_minus_1": 30,
+    "top_markers": [
+      "Crym",
+      "Scml4",
+      "Smoc2",
+      "Cpne6",
+      "Enkur",
+      "UNMAPPED",
+      "Glt8d2",
+      "Cfap91",
+      "Cdca7",
+      "Slc6a5",
+      "Mcm10",
+      "Drc1",
+      "Troap",
+      "Rgs14",
+      "Prss56"
+    ]
+  },
+  "gse251778_summary": {
+    "total_tested": 24938,
+    "mdd_sample_count": 80,
+    "control_sample_count": 89,
+    "top_markers": [
+      "GPR18",
+      "PEX12",
+      "RPRD1B",
+      "BLOC1S3",
+      "CSRNP1",
+      "MED18",
+      "GIMAP4",
+      "EIF1AD",
+      "KBTBD6",
+      "FANCF",
+      "SNIP1",
+      "TSPYL1",
+      "TP53RK",
+      "ZNF830"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+category,compound,lincs_l1000,cmap,drugmatrix,status
+Insecticide (Workbook 14 ingredients),"Permethrin, Deltamethrin, Prallethrin, PBO, etc. (All 14)",0,0,0,Coverage Gap (0 signatures != no effect)
+Antipsychotic,Haloperidol,15,3,10,Covered (Exemplar: LINCSCP_22231 in HepG2)
+Antipsychotic,Clozapine,37,0,5,Covered
+Antipsychotic,Chlorpromazine,32,3,11,Covered
+Antipsychotic,Risperidone,37,0,7,Covered
+Antidepressant,Fluoxetine,33,1,15,Covered
+Sedative (INCB Green List),Diazepam,11,0,12,Covered
+Narcotic (INCB Yellow/Green List),"Morphine, Cocaine, Methamphetamine",0,0,0,Coverage Gap in L1000 (Requires CTD/PubChem)
+Anesthetic,Ketamine,0,0,3,Partial (DrugMatrix only)

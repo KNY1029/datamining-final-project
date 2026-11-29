@@ -1,0 +1,73 @@
+{
+  "step1_ppt_case": {
+    "chemical_pair": [
+      "Prallethrin",
+      "Permethrin"
+    ],
+    "joined_rows": 7,
+    "target_gene_ids": [
+      1557,
+      1576
+    ],
+    "target_symbols": [
+      "CYP2C19",
+      "CYP3A4"
+    ],
+    "hypothesis": "Prallethrin reporter/expression assay active (antagonist) + Permethrin metabolism by CYP2C19/CYP3A4 -> Potential clearance inhibition / metabolic synergy"
+  },
+  "step2_classroom_case": {
+    "case_id": "C-024",
+    "chemical_pair": [
+      "Deltamethrin (Active)",
+      "Piperonyl butoxide (PBO, Synergist)"
+    ],
+    "total_shared_genes": 290,
+    "key_shared_metabolic_genes": [
+      "ABCB6",
+      "ABCC2",
+      "ABCC4",
+      "ACHE",
+      "CYP17A1",
+      "CYP1A",
+      "CYP1A1",
+      "CYP1A2",
+      "CYP1B1",
+      "CYP2B1",
+      "CYP2B2",
+      "CYP7B1"
+    ],
+    "gse153017_convergence": [
+      "AQP9",
+      "SHH",
+      "AURKB"
+    ],
+    "hypothesis": "PBO blocks multiple CYP/ABC clearance routes, delaying Deltamethrin elimination and amplifying SCN/AChE neurotoxicity"
+  },
+  "step3_incb_case": {
+    "chemical_pair": [
+      "Fentanyl (Yellow List Schedule I, CID 3345)",
+      "Naloxone (Antidote, CID 5284596)"
+    ],
+    "total_shared_genes": 17,
+    "shared_targets": [
+      "ABCB1",
+      "BDNF",
+      "CALCA",
+      "CCL2",
+      "CRH",
+      "FOS",
+      "IL1A",
+      "IL1B",
+      "IL2",
+      "MAPK1",
+      "MAPK3",
+      "MMP9",
+      "OPRD1",
+      "OPRK1",
+      "OPRM1",
+      "POMC",
+      "REN"
+    ],
+    "hypothesis": "Naloxone competitively displaces Fentanyl from OPRM1 (Mu-opioid receptor), reversing respiratory depression and downstream dopamine/cAMP neurotoxicity"
+  }
+}

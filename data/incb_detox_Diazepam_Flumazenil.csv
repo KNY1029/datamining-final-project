@@ -1,0 +1,10 @@
+GeneSymbol,Diazepam_ixns,Diazepam_actions,Flumazenil_ixns,Flumazenil_actions
+GABRA1,11,affects^binding|increases^activity|increases^reaction | affects^activity | affec,3,affects^binding|increases^activity|increases^reaction | affects^binding|decrease
+GABRA4,4,increases^expression | decreases^reaction|increases^expression,2,decreases^reaction|increases^expression
+GABRA6,3,increases^expression | decreases^response to substance,3,affects^binding|increases^activity | affects^binding|increases^activity|increase
+GABRB1,3,affects^binding|increases^activity | affects^binding|increases^activity|increase,1,affects^binding|increases^activity|increases^reaction
+GABRB2,6,affects^binding|increases^activity | affects^binding|increases^activity|increase,1,affects^binding|decreases^reaction|increases^activity|increases^reaction
+GABRB3,3,affects^binding|increases^activity | increases^expression,3,affects^binding|increases^activity | affects^binding|increases^activity|increase
+GABRG2,16,affects^binding|increases^activity|increases^reaction | affects^response to subs,4,affects^binding|increases^activity | affects^binding|increases^activity|increase
+SLC22A2,1,decreases^reaction|increases^uptake,1,decreases^reaction|increases^uptake
+TSPO,1,affects^response to substance,2,affects^binding|decreases^activity | affects^binding|decreases^activity|decrease

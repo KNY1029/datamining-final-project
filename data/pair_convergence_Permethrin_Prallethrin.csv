@@ -1,0 +1,14 @@
+GeneSymbol,Permethrin_ixn_count,Permethrin_actions,Prallethrin_ixn_count,Prallethrin_actions,In_GSE153017_Neuro,In_GSE251778_MDD
+XBP1,1,affects^cotreatment|decreases^methylation,1,increases^activity,NO,NO
+PPARG,6,affects^cotreatment|decreases^expression | affects^binding|increases^activity | affects^cotreatment|decreases^expression|decreases^reaction,4,affects^binding|increases^activity | increases^expression,NO,NO
+NR1I2,6,increases^activity | affects^binding|increases^activity | increases^activity|increases^expression,2,affects^binding|increases^activity,NO,NO
+ESR2,1,affects^binding|increases^activity,1,affects^binding|increases^activity,NO,NO
+INS,5,affects^cotreatment|increases^phosphorylation | affects^cotreatment|decreases^reaction|increases^phosphorylation,3,affects^cotreatment|increases^expression|increases^reaction | affects^cotreatment|decreases^reaction|increases^expression,NO,NO
+AR.L,1,affects^binding|affects^cotreatment|decreases^reaction|increases^activity,1,affects^binding|affects^cotreatment|decreases^reaction|increases^activity,NO,NO
+ESR1.L,1,affects^binding|increases^activity,1,affects^binding|decreases^activity,NO,NO
+AR,5,affects^binding|affects^cotreatment|decreases^reaction|increases^activity | decreases^activity|increases^activity | affects^cotreatment|decreases^expression,4,affects^binding|affects^cotreatment|decreases^reaction|increases^activity,NO,NO
+ESR2B,1,affects^binding|increases^activity,1,affects^binding|increases^activity,NO,NO
+FABP4,1,increases^expression,1,affects^cotreatment|increases^expression|increases^reaction,NO,NO
+ESR2A,1,affects^binding|increases^activity,1,affects^binding|decreases^activity,NO,NO
+ACHE,11,increases^activity | decreases^activity | affects^cotreatment|decreases^activity,1,affects^activity,NO,NO
+ESR1,16,affects^binding|increases^activity | decreases^expression | affects^cotreatment|decreases^expression,4,affects^binding|decreases^activity,NO,NO

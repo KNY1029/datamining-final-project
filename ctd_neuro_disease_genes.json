@@ -1,0 +1,3923 @@
+{
+  "CLU": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute",
+      "DNT_Cognition"
+    ],
+    "count": 3,
+    "diseases": [
+      "Cognitive Disorders",
+      "Alzheimer Disease",
+      "Seizures"
+    ]
+  },
+  "DRD2": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute",
+      "DNT_Cognition"
+    ],
+    "count": 3,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity",
+      "Parkinson Disease",
+      "Seizures"
+    ]
+  },
+  "NECTIN2": {
+    "axes": [
+      "Neurodegeneration",
+      "DNT_Cognition"
+    ],
+    "count": 3,
+    "diseases": [
+      "Cognitive Disorders",
+      "Alzheimer Disease",
+      "Parkinson Disease"
+    ]
+  },
+  "BCHE": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 3,
+    "diseases": [
+      "Alzheimer Disease",
+      "Neurotoxicity Syndromes",
+      "Seizures"
+    ]
+  },
+  "ACHE": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 3,
+    "diseases": [
+      "Alzheimer Disease",
+      "Tremor",
+      "Seizures"
+    ]
+  },
+  "BDNF": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 3,
+    "diseases": [
+      "Alzheimer Disease",
+      "Seizures",
+      "Parkinson Disease"
+    ]
+  },
+  "INS": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 3,
+    "diseases": [
+      "Alzheimer Disease",
+      "Seizures",
+      "Parkinson Disease"
+    ]
+  },
+  "SOD2": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 3,
+    "diseases": [
+      "Alzheimer Disease",
+      "Seizures",
+      "Parkinson Disease"
+    ]
+  },
+  "CYP2D6": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 3,
+    "diseases": [
+      "Alzheimer Disease",
+      "Tremor",
+      "Parkinson Disease"
+    ]
+  },
+  "APP": {
+    "axes": [
+      "Neurodegeneration",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Cognitive Disorders",
+      "Alzheimer Disease"
+    ]
+  },
+  "BIN1": {
+    "axes": [
+      "Neurodegeneration",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Cognitive Disorders",
+      "Alzheimer Disease"
+    ]
+  },
+  "CR1": {
+    "axes": [
+      "Neurodegeneration",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Cognitive Disorders",
+      "Alzheimer Disease"
+    ]
+  },
+  "PICALM": {
+    "axes": [
+      "Neurodegeneration",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Cognitive Disorders",
+      "Alzheimer Disease"
+    ]
+  },
+  "CDKL5": {
+    "axes": [
+      "Excitotoxicity_Acute",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Seizures",
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "FOXG1": {
+    "axes": [
+      "Excitotoxicity_Acute",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Seizures",
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "IGF1": {
+    "axes": [
+      "Neurodegeneration",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "KCNQ2": {
+    "axes": [
+      "Excitotoxicity_Acute",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Seizures",
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "MECP2": {
+    "axes": [
+      "Excitotoxicity_Acute",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Seizures",
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SCN8A": {
+    "axes": [
+      "Excitotoxicity_Acute",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Tremor",
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SLC6A1": {
+    "axes": [
+      "Excitotoxicity_Acute",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Seizures",
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "TCF4": {
+    "axes": [
+      "Excitotoxicity_Acute",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Seizures",
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "CHRNA4": {
+    "axes": [
+      "Excitotoxicity_Acute",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity",
+      "Seizures"
+    ]
+  },
+  "CHRNB2": {
+    "axes": [
+      "Neurodegeneration",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "CNR1": {
+    "axes": [
+      "Excitotoxicity_Acute",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity",
+      "Seizures"
+    ]
+  },
+  "SLC6A3": {
+    "axes": [
+      "Neurodegeneration",
+      "DNT_Cognition"
+    ],
+    "count": 2,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity",
+      "Parkinson Disease"
+    ]
+  },
+  "ABCB1": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Neurotoxicity Syndromes",
+      "Parkinson Disease"
+    ]
+  },
+  "CASP3": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "NQO1": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Neurotoxicity Syndromes",
+      "Parkinson Disease"
+    ]
+  },
+  "APOE": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Seizures"
+    ]
+  },
+  "CHRNA7": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Seizures"
+    ]
+  },
+  "CRH": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Seizures"
+    ]
+  },
+  "DRD1": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Seizures",
+      "Parkinson Disease"
+    ]
+  },
+  "IL1B": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Seizures"
+    ]
+  },
+  "IL6": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Seizures",
+      "Parkinson Disease"
+    ]
+  },
+  "NGF": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Seizures",
+      "Parkinson Disease"
+    ]
+  },
+  "NOS1": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Seizures",
+      "Parkinson Disease"
+    ]
+  },
+  "NPY": {
+    "axes": [
+      "Neurodegeneration",
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Seizures"
+    ]
+  },
+  "ADCYAP1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Neurotoxicity Syndromes",
+      "Seizures"
+    ]
+  },
+  "ADRA1B": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Neurotoxicity Syndromes",
+      "Seizures"
+    ]
+  },
+  "CCK": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Neurotoxicity Syndromes",
+      "Seizures"
+    ]
+  },
+  "FOS": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Neurotoxicity Syndromes",
+      "Seizures"
+    ]
+  },
+  "PRKCD": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Neurotoxicity Syndromes",
+      "Seizures"
+    ]
+  },
+  "ADORA2A": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Tremor",
+      "Seizures"
+    ]
+  },
+  "ATP7A": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Tremor",
+      "Seizures"
+    ]
+  },
+  "HTR1A": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Tremor",
+      "Seizures"
+    ]
+  },
+  "TRH": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 2,
+    "diseases": [
+      "Tremor",
+      "Seizures"
+    ]
+  },
+  "HFE": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Parkinson Disease"
+    ]
+  },
+  "HLA-DRB5": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Parkinson Disease"
+    ]
+  },
+  "HMOX1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Parkinson Disease"
+    ]
+  },
+  "IGF1R": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Parkinson Disease"
+    ]
+  },
+  "IGF2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Parkinson Disease"
+    ]
+  },
+  "IGF2R": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Parkinson Disease"
+    ]
+  },
+  "INSR": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Parkinson Disease"
+    ]
+  },
+  "MAOB": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Parkinson Disease"
+    ]
+  },
+  "MAPT": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Parkinson Disease"
+    ]
+  },
+  "MTHFR": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Parkinson Disease"
+    ]
+  },
+  "TNF": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 2,
+    "diseases": [
+      "Alzheimer Disease",
+      "Parkinson Disease"
+    ]
+  },
+  "CACNA1C": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Cognitive Disorders"
+    ]
+  },
+  "MIR140": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Cognitive Disorders"
+    ]
+  },
+  "SORL1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Cognitive Disorders"
+    ]
+  },
+  "TAFA2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Cognitive Disorders"
+    ]
+  },
+  "ADCY5": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "ADNP": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "ALG13": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "ANK2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "ANKRD11": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "ARID1B": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "ASH1L": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "ASXL3": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "CACNA2D3": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "CASK": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "CDC42BPB": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "CERT1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "CHD2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "CTNNB1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "CUL3": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "DDX3X": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "DLG4": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "DLGAP1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "DNM1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "DOCK8": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "DSCAM": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "DYRK1A": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "EEF1A2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "FOXP1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "GABRB2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "GABRB3": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "GIGYF2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "GNAO1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "GRIN2B": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "HIVEP3": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "HNRNPU": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "ILF2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "IQSEC2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "ITPR1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "KATNAL2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "KCNH1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "KMT2A": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "KMT2C": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "KMT2E": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "KMT5B": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "LMX1B": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "MED13L": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "MEF2C": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "MYT1L": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "NCKAP1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "NEXMIF": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "PARD3B": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "PAX5": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "PHF2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "PLXNB1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "POGZ": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "PPM1D": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "PPP2R5D": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "PTEN": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "PTK7": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "PTPN11": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "PURA": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "RIMS1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SCN1A": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SCN2A": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SETBP1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SETD2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SETD5": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SMC1A": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SMC3": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SNAP25": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SPAST": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SRCAP": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SRGAP3": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "STXBP1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "SYNGAP1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "TANC2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "TBL1XR1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "TBR1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "TCF7L2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "TNRC6B": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "TRIO": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "TRIP12": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "WAC": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "WDFY3": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "WDR45": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "ZC3H4": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "ZNF292": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurodevelopmental Disorders"
+    ]
+  },
+  "ADGRL3": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "AS3MT": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "CALY": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "CIC": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "COMT": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "DRD4": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "DRD5": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "FGD1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "GIT1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "GRM1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "GRM5": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "GRM7": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "GRM8": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "PTPRD": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "STS": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "TACR1": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "TPH2": {
+    "axes": [
+      "DNT_Cognition"
+    ],
+    "count": 1,
+    "diseases": [
+      "Attention Deficit Disorder with Hyperactivity"
+    ]
+  },
+  "ADD3": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "ALOX5AP": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "BCL2L1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "CD3D": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "CRISPLD2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "CYP3A5": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "EGLN1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "FTH1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "GABRR2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "GPD1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "LAT": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "MTOR": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "NFE2L2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "NLRP3": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "P2RX1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "PLAT": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "PON1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "PTGES3": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "RNASE6": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "SNHG12": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "SRSF5": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "ST8SIA1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "TGM1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "TIMP3": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Neurotoxicity Syndromes"
+    ]
+  },
+  "ABAT": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "ABCB1A": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "ABCC2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "ACAT1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "AGT": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "ALAD": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "ALPL": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "APEX1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "CAT": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "CHAT": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "CHRM1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "CHRNA3": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "CHRNA5": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "CHRNB4": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "CNNM2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "CYP11A1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "DRD3": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "EAS": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "FAAH": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "FGF2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "GABRA1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "GABRA5": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "GAD2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "GAMT": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "GHRL": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "GNB3": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "GRIK1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "HCN1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "HTR1B": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "IDH2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "IFNB1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "IMPA1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "INS1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "JUS": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "KCNA2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "KCNJ11": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "LEP": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "LETM1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "MIB1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "MPDZ": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "MT3": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "NGFR": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "NOS2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "NRP2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "OPRK1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "OPRM1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "OXT": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "PAM": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "PARA": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "PDYN": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "PIGM": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "PLPPR1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "PNKP": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "POLG": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "POMC": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "PTGS2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "PVALB": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "RBFOX1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "RDL": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "REST": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "SENP2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "SIGMAR1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "SLC12A5": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "SLC17A7": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "SLC1A1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "SLC2A1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "SLC30A1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "SLC6A2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "SLC8A1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "SLC8A3": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "SST": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "SSTR2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "SYN2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "TBCD": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "TSC1": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "TSC2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Seizures"
+    ]
+  },
+  "ADRB2": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Tremor"
+    ]
+  },
+  "CHRM4": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Tremor"
+    ]
+  },
+  "REL": {
+    "axes": [
+      "Excitotoxicity_Acute"
+    ],
+    "count": 1,
+    "diseases": [
+      "Tremor"
+    ]
+  },
+  "ADARB2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "AIF1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "ALDH2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "ATP13A2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "ATPSYNBETA": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "BAG5": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "BST1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "CEACAM6": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "CHP": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "CNTNAP2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "CNX99A": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "COL19A1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "CP": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "CPR": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "CPR64AA": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "CPR66D": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "CYP2E1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "DDC": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "DDIT4": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "DEFA4": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "DNM1L": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "DRAXIN": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "EDN1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "ENO2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "FAX": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "FBP1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "FCER2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "FGB": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "GAK": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "GBA1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "GDNF": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "GFAP": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "GPDH1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "GSTA4": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "GSTM1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "GSTP1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "HBG1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "HGF": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "HLA-DRA": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "HSC70-3": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "HSPA1A": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "HSPA9": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "KCNJ4": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "KST": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "LRRK2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "MAG": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "MAOA": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "MAP2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "MAP3K5": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "MIR181C": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "MLP60A": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "MTA1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "NCAPG2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "NEAT1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "OBP99B": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "PARK16": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "PARK7": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "PINK1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "PPARGC1A": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "PRKN": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "PRM": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "RAB32": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "RDGA": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "RETININ": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "RPL14": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "RPL23A": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "RPL6": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "RPS8": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "RTNL1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "SLC18A2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "SLC2A14": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "SLC30A10": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "SLC38A2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "SNCA": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "SOD1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "TALDO1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "TCL1B": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "TH": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "TMEM230": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "TRPM2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "UP": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "VPS35": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Parkinson Disease"
+    ]
+  },
+  "A2M": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "ABCA7": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "ABI3": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "ACE": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "ADAM10": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "ADAMTS1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "AMFR": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "APH1B": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "APOC1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "ARC": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "ATP5F1A": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "ATP7": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "BACE1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "BAX": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "BCL2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "CALM1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "CASS4": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "CCDC6": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "CD2AP": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "CD33": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "CST3": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "CTR1B": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "CTR1C": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "CYP46A1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "DHCR24": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "DPYSL2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "EIF2S1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "ENO1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "EPHA1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "ESR1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "F2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "GAPDHS": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "GSK3B": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "IDE": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "INPP5D": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "IQCK": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "MIR100": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "MIR124A-3": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "MIR146A": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "MIR296": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "MIR3622B": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "MIR375": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "MIR4467": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "MIR505": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "MIR708": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "MIR766": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "MPO": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "MS4A4A": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "NCK2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "NCSTN": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "NOS3": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "PCDH11X": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "PGRMC1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "PILRA": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "PLAU": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "PLCG2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "PPARG": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "PRNP": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "PSEN1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "PSEN2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "PTK2B": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "PYY": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "RELN": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "SLC2A4": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "SLC30A4": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "SLC30A6": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "SNAR-I": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "SPRED2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "TF": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "TFAM": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "TOMM40": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "TPI1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "TPP1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "TREM2": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "TSPAN14": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "VEGFA": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "VSNL1": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  },
+  "WWOX": {
+    "axes": [
+      "Neurodegeneration"
+    ],
+    "count": 1,
+    "diseases": [
+      "Alzheimer Disease"
+    ]
+  }
+}

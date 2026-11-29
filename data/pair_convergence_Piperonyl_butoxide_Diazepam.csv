@@ -1,0 +1,14 @@
+GeneSymbol,Piperonyl butoxide_ixn_count,Diazepam_ixn_count,Diazepam_actions,In_GSE153017_Neuro,In_GSE251778_MDD,In_LINCSCP_22231_Sterol
+BAX,1,1,affects^cotreatment|affects^expression|affects^reaction,NO,NO,NO
+CYP2B1,3,1,increases^expression,NO,NO,NO
+CYP2B10,2,1,increases^expression,NO,NO,NO
+CYP2B2,2,1,increases^expression,NO,NO,NO
+FOS,1,6,decreases^reaction|increases^expression | affects^cotreatment|affects^reaction|increases^expression,NO,NO,NO
+GSR,2,1,increases^activity,NO,NO,NO
+HMOX1,2,1,decreases^expression|decreases^reaction,NO,NO,NO
+JUN,2,3,affects^cotreatment|affects^phosphorylation|affects^reaction | decreases^reaction|increases^expressi,NO,NO,NO
+NR1I2,2,2,increases^expression|increases^reaction | decreases^reaction|increases^expression|increases^reaction,NO,NO,NO
+ODC1,1,2,decreases^reaction|increases^expression | decreases^reaction|increases^activity,NO,NO,NO
+SLC2A1,1,1,decreases^reaction|increases^transport,NO,NO,NO
+TAT,1,1,affects^cotreatment|decreases^reaction|increases^expression,NO,NO,NO
+VEGFA,1,1,decreases^reaction|increases^expression,NO,NO,NO

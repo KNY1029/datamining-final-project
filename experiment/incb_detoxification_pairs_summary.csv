@@ -1,0 +1,4 @@
+pair_name,toxic_agent,antidote,target_receptor_system,toxic_agent_gene_count,antidote_gene_count,shared_target_count,key_reversal_targets
+INCB Pair 1,Fentanyl,Naloxone,Mu-Opioid Receptor (OPRM1),114,86,17,"['ABCB1', 'BDNF', 'CALCA', 'CCL2', 'CRH', 'FOS', 'IL1A', 'IL1B', 'IL2', 'MAPK1']"
+INCB Pair 2,Diazepam,Flumazenil,GABA-A Receptor Complex (GABRA1-5),85,9,9,"['GABRA1', 'GABRA4', 'GABRA6', 'GABRB1', 'GABRB2', 'GABRB3', 'GABRG2', 'SLC22A2', 'TSPO']"
+INCB Pair 3,Morphine,Naloxone,Mu/Kappa Opioid Receptors (OPRM1/OPRK1),491,86,53,"['ABCB1', 'ABCB1A', 'ABCG2', 'AGT', 'AKT1', 'AVP', 'BAX', 'BCL2', 'BDNF', 'CALCA']"

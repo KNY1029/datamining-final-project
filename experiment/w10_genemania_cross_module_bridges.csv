@@ -1,0 +1,105 @@
+gene_a,gene_b,module_a,module_b,is_cross_module,combined_score,coexpression_score,physical_interaction_score,pathway_db_score,genemania_edge_categories,primary_genemania_category,kept_after_curation
+HMGCR,INSIG1,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.999,0.289,0.999,0.0,Co-expression | Physical Interaction,Physical Interaction,True
+HMGCR,SREBF2,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.992,0.214,0.5,0.75,Co-expression | Physical Interaction | Pathway,Physical Interaction,True
+POR,CYP3A4,Added ER Bridge Hub,Added CYP/Efflux Target,True,0.979,0.075,0.456,0.0,Co-expression | Physical Interaction,Physical Interaction,True
+SQLE,SREBF2,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.961,0.25,0.633,0.5,Co-expression | Physical Interaction | Pathway,Physical Interaction,True
+HMGCS1,SREBF2,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.955,0.232,0.069,0.5,Co-expression | Physical Interaction | Pathway,Co-expression,True
+CYP51A1,POR,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.934,0.236,0.072,0.0,Co-expression | Physical Interaction,Co-expression,True
+SREBF2,FDFT1,Added ER Bridge Hub,LINCS Sterol (Measured),True,0.924,0.231,0.45,0.5,Co-expression | Physical Interaction | Pathway,Physical Interaction,True
+CYP51A1,SREBF2,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.913,0.171,0.046,0.75,Co-expression | Physical Interaction | Pathway,Co-expression,True
+CYP51A1,CYB5A,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.894,0.321,0.637,0.0,Co-expression | Physical Interaction,Physical Interaction,True
+CYP2C19,POR,Added CYP/Efflux Target,Added ER Bridge Hub,True,0.889,0.0,0.802,0.0,Physical Interaction,Physical Interaction,True
+DHCR7,SREBF2,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.847,0.297,0.0,0.5,Co-expression | Pathway,Co-expression,True
+HMGCS1,INSIG1,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.846,0.575,0.0,0.0,Co-expression,Co-expression,True
+CYB5A,CYP3A4,Added ER Bridge Hub,Added CYP/Efflux Target,True,0.839,0.087,0.474,0.0,Co-expression | Physical Interaction,Physical Interaction,True
+CYB5A,CYP2D6,Added ER Bridge Hub,Added CYP/Efflux Target,True,0.765,0.093,0.474,0.0,Co-expression | Physical Interaction,Physical Interaction,True
+SQLE,INSIG1,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.763,0.387,0.0,0.0,Co-expression,Co-expression,True
+CYP51A1,INSIG1,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.728,0.45,0.0,0.0,Co-expression,Co-expression,True
+POR,CYP2D6,Added ER Bridge Hub,Added CYP/Efflux Target,True,0.712,0.059,0.456,0.0,Co-expression | Physical Interaction,Physical Interaction,True
+INSIG1,DHCR7,Added ER Bridge Hub,LINCS Sterol (Measured),True,0.674,0.28,0.074,0.0,Co-expression | Physical Interaction,Co-expression,True
+INSIG1,FDFT1,Added ER Bridge Hub,LINCS Sterol (Measured),True,0.664,0.282,0.0,0.0,Co-expression,Co-expression,True
+HMGCR,CYP3A4,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.628,0.0,0.0,0.0,Functional Association,Functional Association,True
+SLC6A4,CYP2D6,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.62,0.0,0.0,0.0,Functional Association,Functional Association,False
+SQLE,CYB5A,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.585,0.227,0.074,0.0,Co-expression | Physical Interaction,Co-expression,True
+SQLE,POR,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.585,0.121,0.0,0.0,Co-expression,Co-expression,True
+CYP1A1,POR,Added CYP/Efflux Target,Added ER Bridge Hub,True,0.581,0.0,0.0,0.0,Functional Association,Functional Association,False
+CYB5A,CYP1A1,Added ER Bridge Hub,Added CYP/Efflux Target,True,0.578,0.0,0.073,0.0,Physical Interaction,Physical Interaction,False
+CYB5A,CYP2C19,Added ER Bridge Hub,Added CYP/Efflux Target,True,0.571,0.093,0.073,0.0,Co-expression | Physical Interaction,Co-expression,True
+DRD2,CYP2D6,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.567,0.0,0.0,0.0,Functional Association,Functional Association,True
+SLC6A4,CYP2C19,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.549,0.0,0.0,0.0,Functional Association,Functional Association,False
+SHH,DHCR7,Added Neural/GEO Target,LINCS Sterol (Measured),True,0.541,0.0,0.0,0.0,Functional Association,Functional Association,True
+CYP51A1,CYP2C19,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.538,0.0,0.0,0.0,Shared Protein Domain (CYP450),Shared Protein Domain (CYP450),True
+SHH,ABCB1,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.515,0.0,0.0,0.0,Functional Association,Functional Association,True
+SREBF2,ACAT2,Added ER Bridge Hub,LINCS Sterol (Measured),True,0.496,0.173,0.0,0.0,Co-expression,Co-expression,True
+HMGCR,POR,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.468,0.112,0.0,0.0,Co-expression,Co-expression,True
+INSIG1,ACAT2,Added ER Bridge Hub,LINCS Sterol (Measured),True,0.453,0.298,0.0,0.0,Co-expression,Co-expression,True
+HMGCR,ABCB1,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.44,0.044,0.068,0.0,Co-expression | Physical Interaction,Co-expression,True
+HMGCR,BDNF,LINCS Sterol (Measured),Added Neural/GEO Target,True,0.429,0.0,0.0,0.0,Functional Association,Functional Association,False
+SLC6A4,ABCB1,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.426,0.0,0.0,0.0,Functional Association,Functional Association,False
+HMGCS1,POR,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.426,0.303,0.0,0.0,Co-expression,Co-expression,False
+POR,FDFT1,Added ER Bridge Hub,LINCS Sterol (Measured),True,0.423,0.139,0.0,0.0,Co-expression,Co-expression,False
+ACHE,CYP2D6,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.417,0.092,0.0,0.0,Co-expression,Co-expression,False
+SLC6A4,CYP3A4,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.413,0.063,0.0,0.0,Co-expression,Co-expression,False
+HMGCR,CYB5A,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.412,0.061,0.071,0.0,Co-expression | Physical Interaction,Co-expression,False
+DHCR7,CYP3A4,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.412,0.044,0.076,0.164,Co-expression | Physical Interaction | Pathway,Pathway,True
+DHCR7,POR,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.399,0.199,0.0,0.0,Co-expression,Co-expression,False
+HMGCR,CYP2C19,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.389,0.0,0.0,0.0,Functional Association,Functional Association,False
+DRD2,CYP3A4,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.385,0.0,0.0,0.0,Functional Association,Functional Association,False
+DRD2,ABCB1,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.385,0.0,0.0,0.0,Functional Association,Functional Association,False
+ACHE,CYP3A4,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.38,0.0,0.0,0.0,Functional Association,Functional Association,False
+CYB5A,FDFT1,Added ER Bridge Hub,LINCS Sterol (Measured),True,0.375,0.112,0.0,0.0,Co-expression,Co-expression,False
+CYB5A,DHCR7,Added ER Bridge Hub,LINCS Sterol (Measured),True,0.368,0.112,0.104,0.0,Co-expression | Physical Interaction,Co-expression,False
+HMGCR,CYP2D6,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.366,0.0,0.0,0.0,Functional Association,Functional Association,False
+CYP51A1,CYP1A1,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.364,0.0,0.0,0.0,Shared Protein Domain (CYP450),Shared Protein Domain (CYP450),False
+CYP51A1,CYP3A4,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.361,0.058,0.0,0.0,Co-expression | Shared Protein Domain (CYP450),Shared Protein Domain (CYP450),False
+DRD2,CYP2C19,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.348,0.0,0.0,0.0,Functional Association,Functional Association,False
+SQLE,CYP3A4,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.345,0.092,0.099,0.092,Co-expression | Physical Interaction | Pathway,Co-expression,False
+BDNF,CYP2D6,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.337,0.057,0.0,0.0,Co-expression,Co-expression,False
+SQLE,CYP1A1,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.337,0.092,0.099,0.092,Co-expression | Physical Interaction | Pathway,Co-expression,False
+HMGCS1,CYB5A,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.333,0.177,0.0,0.0,Co-expression,Co-expression,False
+HMGCR,ACHE,LINCS Sterol (Measured),Added Neural/GEO Target,True,0.332,0.0,0.0,0.0,Functional Association,Functional Association,False
+HMGCR,SHH,LINCS Sterol (Measured),Added Neural/GEO Target,True,0.318,0.0,0.102,0.0,Physical Interaction,Physical Interaction,False
+AQP9,CYB5A,Added Neural/GEO Target,Added ER Bridge Hub,True,0.315,0.0,0.29,0.0,Physical Interaction,Physical Interaction,False
+HMGCS1,CYP1A1,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.307,0.079,0.069,0.0,Co-expression | Physical Interaction,Co-expression,False
+HMGCR,CYP1A1,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.294,0.0,0.0,0.0,Functional Association,Functional Association,False
+CYP51A1,CYP2D6,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.287,0.0,0.0,0.0,Shared Protein Domain (CYP450),Shared Protein Domain (CYP450),False
+BDNF,ABCB1,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.276,0.0,0.0,0.0,Functional Association,Functional Association,False
+ACHE,CYP2C19,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.269,0.08,0.0,0.0,Co-expression,Co-expression,False
+ACHE,CYP1A1,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.263,0.047,0.0,0.0,Co-expression,Co-expression,False
+CYP2C19,BDNF,Added CYP/Efflux Target,Added Neural/GEO Target,True,0.261,0.057,0.0,0.0,Co-expression,Co-expression,False
+SLC6A4,CYP1A1,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.26,0.0,0.0,0.0,Functional Association,Functional Association,False
+POR,ABCB1,Added ER Bridge Hub,Added CYP/Efflux Target,True,0.259,0.0,0.065,0.0,Physical Interaction,Physical Interaction,False
+CYP51A1,ABCB1,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.25,0.057,0.046,0.0,Co-expression | Physical Interaction,Co-expression,False
+HMGCS1,CYP3A4,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.243,0.0,0.1,0.0,Physical Interaction,Physical Interaction,False
+SREBF2,CYP3A4,Added ER Bridge Hub,Added CYP/Efflux Target,True,0.243,0.0,0.064,0.0,Physical Interaction,Physical Interaction,False
+ACHE,ABCB1,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.238,0.047,0.0,0.0,Co-expression,Co-expression,False
+BDNF,CYP3A4,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.236,0.0,0.0,0.0,Functional Association,Functional Association,False
+FDFT1,CYP3A4,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.233,0.0,0.087,0.0,Physical Interaction,Physical Interaction,False
+DHCR7,CYP1A1,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.229,0.059,0.076,0.164,Co-expression | Physical Interaction | Pathway,Pathway,False
+DHCR7,CYP2D6,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.229,0.059,0.076,0.164,Co-expression | Physical Interaction | Pathway,Pathway,True
+DHCR7,CYP2C19,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.229,0.059,0.076,0.164,Co-expression | Physical Interaction | Pathway,Pathway,True
+ACHE,POR,Added Neural/GEO Target,Added ER Bridge Hub,True,0.228,0.065,0.0,0.0,Co-expression,Co-expression,False
+SQLE,CYP2C19,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.22,0.092,0.099,0.092,Co-expression | Physical Interaction | Pathway,Co-expression,False
+SQLE,CYP2D6,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.216,0.092,0.099,0.092,Co-expression | Physical Interaction | Pathway,Co-expression,False
+SREBF2,ABCB1,Added ER Bridge Hub,Added CYP/Efflux Target,True,0.211,0.063,0.0,0.0,Co-expression,Co-expression,False
+CYP1A1,BDNF,Added CYP/Efflux Target,Added Neural/GEO Target,True,0.209,0.057,0.0,0.0,Co-expression,Co-expression,False
+AURKB,ABCB1,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.204,0.0,0.0,0.0,Functional Association,Functional Association,False
+SREBF2,BDNF,Added ER Bridge Hub,Added Neural/GEO Target,True,0.198,0.0,0.0,0.0,Functional Association,Functional Association,False
+ACAT2,POR,LINCS Sterol (Measured),Added ER Bridge Hub,True,0.196,0.109,0.0,0.0,Co-expression,Co-expression,False
+HMGCS1,ABCB1,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.187,0.064,0.0,0.0,Co-expression,Co-expression,False
+CYP51A1,AQP9,LINCS Sterol (Measured),Added Neural/GEO Target,True,0.185,0.0,0.045,0.0,Physical Interaction,Physical Interaction,False
+DRD2,CYP1A1,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.184,0.047,0.0,0.0,Co-expression,Co-expression,False
+AURKB,HMGCS1,Added Neural/GEO Target,LINCS Sterol (Measured),True,0.178,0.0,0.0,0.0,Functional Association,Functional Association,False
+SHH,SREBF2,Added Neural/GEO Target,Added ER Bridge Hub,True,0.178,0.0,0.0,0.0,Functional Association,Functional Association,False
+HMGCR,DRD2,LINCS Sterol (Measured),Added Neural/GEO Target,True,0.177,0.0,0.0,0.0,Functional Association,Functional Association,False
+GABRA1,ABCB1,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.177,0.0,0.0,0.0,Functional Association,Functional Association,False
+SHH,CYP3A4,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.177,0.075,0.046,0.0,Co-expression | Physical Interaction,Co-expression,False
+GABRA2,ABCB1,Added Neural/GEO Target,Added CYP/Efflux Target,True,0.176,0.075,0.0,0.0,Co-expression,Co-expression,False
+AQP9,SQLE,Added Neural/GEO Target,LINCS Sterol (Measured),True,0.174,0.056,0.0,0.0,Co-expression,Co-expression,False
+AQP9,HMGCS1,Added Neural/GEO Target,LINCS Sterol (Measured),True,0.174,0.057,0.063,0.0,Co-expression | Physical Interaction,Co-expression,False
+AQP9,FDFT1,Added Neural/GEO Target,LINCS Sterol (Measured),True,0.173,0.072,0.0,0.0,Co-expression,Co-expression,False
+INSIG1,CYP3A4,Added ER Bridge Hub,Added CYP/Efflux Target,True,0.17,0.055,0.0,0.0,Co-expression,Co-expression,False
+CYB5A,ACAT2,Added ER Bridge Hub,LINCS Sterol (Measured),True,0.167,0.082,0.0,0.0,Co-expression,Co-expression,False
+CYB5A,ABCB1,Added ER Bridge Hub,Added CYP/Efflux Target,True,0.16,0.074,0.063,0.0,Co-expression | Physical Interaction,Co-expression,False
+DHCR7,ABCB1,LINCS Sterol (Measured),Added CYP/Efflux Target,True,0.159,0.0,0.067,0.0,Physical Interaction,Physical Interaction,False
+SREBF2,CYP1A1,Added ER Bridge Hub,Added CYP/Efflux Target,True,0.153,0.0,0.044,0.0,Physical Interaction,Physical Interaction,False

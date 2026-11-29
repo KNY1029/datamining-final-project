@@ -1,0 +1,18 @@
+GeneSymbol,Fentanyl_ixns,Fentanyl_actions,Naloxone_ixns,Naloxone_actions
+ABCB1,3,increases^response to substance | increases^transport | decreases^reaction|incre,1,increases^expression
+BDNF,1,affects^expression,1,decreases^reaction|increases^expression
+CALCA,2,decreases^reaction|increases^secretion,3,decreases^reaction|increases^secretion | affects^activity
+CCL2,1,increases^expression,1,decreases^reaction|increases^expression
+CRH,2,affects^expression | increases^expression,2,increases^expression|increases^reaction | decreases^expression
+FOS,1,increases^expression,9,increases^expression|increases^reaction | affects^cotreatment|decreases^reaction
+IL1A,1,increases^expression,2,decreases^expression|decreases^reaction
+IL1B,2,increases^expression,1,increases^response to substance
+IL2,1,decreases^expression,2,decreases^response to substance | decreases^reaction|decreases^response to subst
+MAPK1,1,increases^phosphorylation,5,increases^phosphorylation | decreases^reaction|increases^phosphorylation | incre
+MAPK3,1,increases^phosphorylation,5,increases^phosphorylation | decreases^reaction|increases^phosphorylation | incre
+MMP9,1,decreases^expression,2,affects^cotreatment|increases^activity | affects^cotreatment|decreases^activity|
+OPRD1,1,affects^binding,1,affects^binding
+OPRK1,1,affects^binding,3,affects^binding|decreases^activity | affects^binding
+OPRM1,9,increases^phosphorylation | decreases^reaction|increases^activity | increases^ac,17,affects^binding|affects^cotreatment|affects^localization|decreases^activity | af
+POMC,2,affects^cotreatment|decreases^expression | decreases^expression,13,decreases^reaction|increases^abundance | affects^cotreatment|decreases^reaction|
+REN,1,affects^cotreatment|decreases^expression,1,increases^activity

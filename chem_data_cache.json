@@ -1,0 +1,590 @@
+{
+  "Bifenthrin___82657-04-3": {
+    "name": "Bifenthrin",
+    "cas": "82657-04-3",
+    "cid": 6442842,
+    "inchikey": "OMFRMAHOUUJSGP-IRHGGOMRSA-N",
+    "smiles": "CC1=C(C=CC=C1C2=CC=CC=C2)COC(=O)C3C(C3(C)C)C=C(C(F)(F)F)Cl",
+    "chembl_id": "CHEMBL2227975",
+    "status": "IDENTIFIED"
+  },
+  "Cyphenothrin___39515-40-7": {
+    "name": "Cyphenothrin",
+    "cas": "39515-40-7",
+    "cid": 38283,
+    "inchikey": "FJDPATXIBIBRIM-UHFFFAOYSA-N",
+    "smiles": "CC(=CC1C(C1(C)C)C(=O)OC(C#N)C2=CC(=CC=C2)OC3=CC=CC=C3)C",
+    "chembl_id": "CHEMBL3182113",
+    "status": "IDENTIFIED"
+  },
+  "d-Phenothrin___26002-80-2": {
+    "name": "d-Phenothrin",
+    "cas": "26002-80-2",
+    "cid": 4767,
+    "inchikey": "SBNFWQZLDJGRLK-UHFFFAOYSA-N",
+    "smiles": "CC(=CC1C(C1(C)C)C(=O)OCC2=CC(=CC=C2)OC3=CC=CC=C3)C",
+    "chembl_id": "CHEMBL1322884",
+    "status": "IDENTIFIED"
+  },
+  "Deltamethrin___52918-63-5": {
+    "name": "Deltamethrin",
+    "cas": "52918-63-5",
+    "cid": 40585,
+    "inchikey": "OWZREIFADZCYQD-NSHGMRRFSA-N",
+    "smiles": "CC1(C(C1C(=O)OC(C#N)C2=CC(=CC=C2)OC3=CC=CC=C3)C=C(Br)Br)C",
+    "chembl_id": "CHEMBL1593566",
+    "status": "IDENTIFIED"
+  },
+  "Etofenprox___80844-07-1": {
+    "name": "Etofenprox",
+    "cas": "80844-07-1",
+    "cid": 71245,
+    "inchikey": "YREQHYQNNWYQCJ-UHFFFAOYSA-N",
+    "smiles": "CCOC1=CC=C(C=C1)C(C)(C)COCC2=CC(=CC=C2)OC3=CC=CC=C3",
+    "chembl_id": "CHEMBL2105573",
+    "status": "IDENTIFIED"
+  },
+  "Imiprothrin___72963-72-5": {
+    "role": "Additive",
+    "name": "Imiprothrin",
+    "cas": "72963-72-5",
+    "cid": 123622,
+    "inchikey": "VPRAQYXPZIFIOH-UHFFFAOYSA-N",
+    "smiles": "CC(=CC1C(C1(C)C)C(=O)OCN2C(=O)CN(C2=O)CC#C)C",
+    "chembl_id": "CHEMBL1437391",
+    "status": "IDENTIFIED"
+  },
+  "Lambda-cyhalothrin___91465-08-6": {
+    "role": "Active",
+    "name": "Lambda-cyhalothrin",
+    "cas": "91465-08-6",
+    "cid": 6440557,
+    "inchikey": "ZXQYGBMAQZUVMI-RDDWSQKMSA-N",
+    "smiles": "CC1(C(C1C(=O)OC(C#N)C2=CC(=CC=C2)OC3=CC=CC=C3)C=C(C(F)(F)F)Cl)C",
+    "chembl_id": "CHEMBL2251732",
+    "status": "IDENTIFIED"
+  },
+  "Methofluthrin___240494-70-6": {
+    "role": "Active",
+    "name": "Methofluthrin",
+    "cas": "240494-70-6",
+    "cid": 5282227,
+    "inchikey": "KVIZNNVXXNFLMU-AATRIKPKSA-N",
+    "smiles": "CC=CC1C(C1(C)C)C(=O)OCC2=C(C(=C(C(=C2F)F)COC)F)F",
+    "chembl_id": "CHEMBL3561952",
+    "status": "IDENTIFIED"
+  },
+  "Metofluthrin___240494-70-6": {
+    "role": "Active",
+    "name": "Metofluthrin",
+    "cas": "240494-70-6",
+    "cid": 5282227,
+    "inchikey": "KVIZNNVXXNFLMU-AATRIKPKSA-N",
+    "smiles": "CC=CC1C(C1(C)C)C(=O)OCC2=C(C(=C(C(=C2F)F)COC)F)F",
+    "chembl_id": "CHEMBL3561952",
+    "status": "IDENTIFIED"
+  },
+  "Permethrin___52645-53-1": {
+    "role": "Additive",
+    "name": "Permethrin",
+    "cas": "52645-53-1",
+    "cid": 40326,
+    "inchikey": "RLLPVAHGXHCWKJ-UHFFFAOYSA-N",
+    "smiles": "CC1(C(C1C(=O)OCC2=CC(=CC=C2)OC3=CC=CC=C3)C=C(Cl)Cl)C",
+    "chembl_id": "CHEMBL1525",
+    "status": "IDENTIFIED"
+  },
+  "Prallethrin___23031-36-9": {
+    "role": "Additive",
+    "name": "Prallethrin",
+    "cas": "23031-36-9",
+    "cid": 9839306,
+    "inchikey": "SMKRKQBMYOFFMU-UHFFFAOYSA-N",
+    "smiles": "CC1=C(C(=O)CC1OC(=O)C2C(C2(C)C)C=C(C)C)CC#C",
+    "chembl_id": "CHEMBL1876311",
+    "status": "IDENTIFIED"
+  },
+  "Pyrethrins___8003-34-7": {
+    "role": "Active",
+    "name": "Pyrethrins",
+    "cas": "8003-34-7",
+    "cid": 60202781,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "CHEMBL2270705",
+    "status": "IDENTIFIED"
+  },
+  "Transfluthrin___118712-89-3": {
+    "role": "Active",
+    "name": "Transfluthrin",
+    "cas": "118712-89-3",
+    "cid": 656612,
+    "inchikey": "DDVNRFNDOPPVQJ-HQJQHLMTSA-N",
+    "smiles": "CC1(C(C1C(=O)OCC2=C(C(=CC(=C2F)F)F)F)C=C(Cl)Cl)C",
+    "chembl_id": "CHEMBL3184657",
+    "status": "IDENTIFIED"
+  },
+  "Zeta-Cypermethrin___52315-07-8": {
+    "role": "Additive",
+    "name": "Zeta-Cypermethrin",
+    "cas": "52315-07-8",
+    "cid": 2912,
+    "inchikey": "KAATUXNTWXVJKI-UHFFFAOYSA-N",
+    "smiles": "CC1(C(C1C(=O)OC(C#N)C2=CC(=CC=C2)OC3=CC=CC=C3)C=C(Cl)Cl)C",
+    "chembl_id": "CHEMBL373204",
+    "status": "IDENTIFIED"
+  },
+  "α-Cypermethrin___67375-30-8": {
+    "role": "Active",
+    "name": "α-Cypermethrin",
+    "cas": "67375-30-8",
+    "cid": 93357,
+    "inchikey": "KAATUXNTWXVJKI-NSHGMRRFSA-N",
+    "smiles": "CC1(C(C1C(=O)OC(C#N)C2=CC(=CC=C2)OC3=CC=CC=C3)C=C(Cl)Cl)C",
+    "chembl_id": "CHEMBL373204",
+    "status": "IDENTIFIED"
+  },
+  "Ethoxylated castor oil___61791-12-6": {
+    "role": "Additive",
+    "name": "Ethoxylated castor oil",
+    "cas": "61791-12-6",
+    "cid": null,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "CHEMBL2074614",
+    "status": "IDENTIFIED"
+  },
+  "Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate___52623-95-7": {
+    "role": "Additive",
+    "name": "Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",
+    "cas": "52623-95-7",
+    "cid": null,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "ID?",
+    "status": "ID?"
+  },
+  "α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)___9002-92-0": {
+    "role": "Additive",
+    "name": "α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",
+    "cas": "9002-92-0",
+    "cid": 24750,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "CHEMBL6067961",
+    "status": "IDENTIFIED"
+  },
+  "Polyethylene glycolmono (tristyrylphenyl) ether___99734-09-5": {
+    "role": "Additive",
+    "name": "Polyethylene glycolmono (tristyrylphenyl) ether",
+    "cas": "99734-09-5",
+    "cid": null,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "ID?",
+    "status": "ID?"
+  },
+  "Bis(2-ethylhexyl) maleate___142-16-5": {
+    "role": "Additive",
+    "name": "Bis(2-ethylhexyl) maleate",
+    "cas": "142-16-5",
+    "cid": 5365125,
+    "inchikey": "ROPXFXOUUANXRR-YPKPFQOOSA-N",
+    "smiles": "CCCCC(CC)COC(=O)C=CC(=O)OCC(CC)CCCC",
+    "chembl_id": "CHEMBL1881816",
+    "status": "IDENTIFIED"
+  },
+  "Calcium dodecylbenzenesulfonate___26264-06-2": {
+    "role": "Additive",
+    "name": "Calcium dodecylbenzenesulfonate",
+    "cas": "26264-06-2",
+    "cid": 156614057,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "CHEMBL173428",
+    "status": "IDENTIFIED"
+  },
+  "Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether___9036-19-5": {
+    "role": "Additive",
+    "name": "Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",
+    "cas": "9036-19-5",
+    "cid": null,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "CHEMBL2104613",
+    "status": "IDENTIFIED"
+  },
+  "Sodium dodecyl sulfate___151-21-3": {
+    "role": "Additive",
+    "name": "Sodium dodecyl sulfate",
+    "cas": "151-21-3",
+    "cid": 3423265,
+    "inchikey": "DBMJMQXJHONAFJ-UHFFFAOYSA-M",
+    "smiles": "CCCCCCCCCCCCOS(=O)(=O)[O-].[Na+]",
+    "chembl_id": "CHEMBL23393",
+    "status": "IDENTIFIED"
+  },
+  "Piperonyl butoxide (PBO)___51-03-6": {
+    "role": "Additive",
+    "name": "Piperonyl butoxide (PBO)",
+    "cas": "51-03-6",
+    "cid": 5794,
+    "inchikey": "FIPWRIJSWJWJAI-UHFFFAOYSA-N",
+    "smiles": "CCCCOCCOCCOCC1=CC2=C(C=C1CCC)OCO2",
+    "chembl_id": "CHEMBL1201131",
+    "status": "IDENTIFIED"
+  },
+  "Polyoxyethylene octylphenylether___9002-93-1": {
+    "role": "Additive",
+    "name": "Polyoxyethylene octylphenylether",
+    "cas": "9002-93-1",
+    "cid": null,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "CHEMBL2104613",
+    "status": "IDENTIFIED"
+  },
+  "Zeta cypermethrin___52315-07-8": {
+    "role": "Additive",
+    "name": "Zeta cypermethrin",
+    "cas": "52315-07-8",
+    "cid": 2912,
+    "inchikey": "KAATUXNTWXVJKI-UHFFFAOYSA-N",
+    "smiles": "CC1(C(C1C(=O)OC(C#N)C2=CC(=CC=C2)OC3=CC=CC=C3)C=C(Cl)Cl)C",
+    "chembl_id": "CHEMBL373204",
+    "status": "IDENTIFIED"
+  },
+  "PBO___18693": {
+    "role": "Additive",
+    "name": "PBO",
+    "cas": "18693",
+    "cid": 5794,
+    "inchikey": "FIPWRIJSWJWJAI-UHFFFAOYSA-N",
+    "smiles": "CCCCOCCOCCOCC1=CC2=C(C=C1CCC)OCO2",
+    "chembl_id": "CHEMBL1201131",
+    "status": "IDENTIFIED"
+  },
+  "Benzenesulfonic acid, mono-C7-17-alkyl derivs., calcium salts___68953-91-3": {
+    "role": "Additive",
+    "name": "Benzenesulfonic acid, mono-C7-17-alkyl derivs., calcium salts",
+    "cas": "68953-91-3",
+    "cid": null,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "ID?",
+    "status": "ID?"
+  },
+  "Ethoxylated propoxylated alcohols (C=8-18)___69013-18-9": {
+    "role": "Additive",
+    "name": "Ethoxylated propoxylated alcohols (C=8-18)",
+    "cas": "69013-18-9",
+    "cid": null,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "ID?",
+    "status": "ID?"
+  },
+  "Ethylene oxide/Propylene oxide copolymer (Polyalkylene oxide block copolymer)___원본 식별번호 오류: 확인 필요": {
+    "role": "Additive",
+    "name": "Ethylene oxide/Propylene oxide copolymer (Polyalkylene oxide block copolymer)",
+    "cas": "원본 식별번호 오류: 확인 필요",
+    "cid": null,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "CHEMBL3137355",
+    "status": "IDENTIFIED"
+  },
+  "Polyoxyethylene sorbitan monooleate___9005-65-6": {
+    "role": "Additive",
+    "name": "Polyoxyethylene sorbitan monooleate",
+    "cas": "9005-65-6",
+    "cid": null,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "CHEMBL1697847",
+    "status": "IDENTIFIED"
+  },
+  "Polyoxyethylene Sorbitan Trioleate___9005-70-3": {
+    "role": "Additive",
+    "name": "Polyoxyethylene Sorbitan Trioleate",
+    "cas": "9005-70-3",
+    "cid": null,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "CHEMBL2107937",
+    "status": "IDENTIFIED"
+  },
+  "Polyethylene glycol monostearate___9004-99-3": {
+    "role": "Additive",
+    "name": "Polyethylene glycol monostearate",
+    "cas": "9004-99-3",
+    "cid": 24762,
+    "inchikey": "RFVNOJDQRGSOEL-UHFFFAOYSA-N",
+    "smiles": "CCCCCCCCCCCCCCCCCC(=O)OCCO",
+    "chembl_id": "CHEMBL2355383",
+    "status": "IDENTIFIED"
+  },
+  "Sorbitan monooleate___1338-43-8": {
+    "role": "Additive",
+    "name": "Sorbitan monooleate",
+    "cas": "1338-43-8",
+    "cid": 9920342,
+    "inchikey": "NWGKJDSIEKMTRX-AAZCQSIUSA-N",
+    "smiles": "CCCCCCCCC=CCCCCCCCC(=O)OCC(C1C(C(CO1)O)O)O",
+    "chembl_id": "CHEMBL1894187",
+    "status": "IDENTIFIED"
+  },
+  "α-Hydro-ω-hydroxypoly(oxy-1,2-ethanediyl)___25322-68-3": {
+    "role": "Additive",
+    "name": "α-Hydro-ω-hydroxypoly(oxy-1,2-ethanediyl)",
+    "cas": "25322-68-3",
+    "cid": 24749,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "CHEMBL1201478",
+    "status": "IDENTIFIED"
+  },
+  "페퍼민트오일___8006-90-4": {
+    "role": "Additive",
+    "name": "페퍼민트오일",
+    "cas": "8006-90-4",
+    "cid": 101826970,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "CHEMBL2108758",
+    "status": "IDENTIFIED"
+  },
+  "(Z)-9-octadecenoic acid___112-80-1": {
+    "role": "Additive",
+    "name": "(Z)-9-octadecenoic acid",
+    "cas": "112-80-1",
+    "cid": 445639,
+    "inchikey": "ZQPPMHVWECSIRJ-KTKRTIGZSA-N",
+    "smiles": "CCCCCCCCC=CCCCCCCCC(=O)O",
+    "chembl_id": "CHEMBL8659",
+    "status": "IDENTIFIED"
+  },
+  "(Z)-α-9-Octadecenyl-ω-hydroxypoly(oxy-1,2-ethanediyl)___9004-98-2": {
+    "role": "Additive",
+    "name": "(Z)-α-9-Octadecenyl-ω-hydroxypoly(oxy-1,2-ethanediyl)",
+    "cas": "9004-98-2",
+    "cid": null,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "CHEMBL2108781",
+    "status": "IDENTIFIED"
+  },
+  "Alcohols, C12-14, ethoxylated___68439-50-9": {
+    "role": "Additive",
+    "name": "Alcohols, C12-14, ethoxylated",
+    "cas": "68439-50-9",
+    "cid": null,
+    "inchikey": null,
+    "smiles": null,
+    "chembl_id": "ID?",
+    "status": "ID?"
+  },
+  "assays___CHEMBL2227975": {
+    "All records": "101",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL3182113": {
+    "All records": "0",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL1322884": {
+    "All records": "14",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL1593566": {
+    "All records": "160",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "*"
+  },
+  "assays___CHEMBL2105573": {
+    "All records": "51",
+    "AChE": "0",
+    "Na+ current": "*",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL1437391": {
+    "All records": "10",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL2251732": {
+    "All records": "53",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL3561952": {
+    "All records": "10",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL1525": {
+    "All records": "180",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL1876311": {
+    "All records": "4",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL2270705": {
+    "All records": "33",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL3184657": {
+    "All records": "0",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL373204": {
+    "All records": "137",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL2074614": {
+    "All records": "1",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL6067961": {
+    "All records": "0",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL1881816": {
+    "All records": "6",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL173428": {
+    "All records": "4",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL2104613": {
+    "All records": "1",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL23393": {
+    "All records": "132",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL1201131": {
+    "All records": "54",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "4",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL3137355": {
+    "All records": "0",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL1697847": {
+    "All records": "1",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL2107937": {
+    "All records": "0",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL2355383": {
+    "All records": "1",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL1894187": {
+    "All records": "3",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL1201478": {
+    "All records": "3",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL2108758": {
+    "All records": "0",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL8659": {
+    "All records": "345",
+    "AChE": "1",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  },
+  "assays___CHEMBL2108781": {
+    "All records": "0",
+    "AChE": "0",
+    "Na+ current": "0",
+    "CYP3A4": "0",
+    "Neurite": "0"
+  }
+}

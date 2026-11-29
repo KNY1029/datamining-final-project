@@ -1,0 +1,179 @@
+[
+  {
+    "pair_id": "Pair 1 (C-024)",
+    "chem1": "Deltamethrin",
+    "chem2": "Piperonyl butoxide",
+    "mechanism_type": "Pyrethroid + Metabolic Synergist",
+    "chem1_total_genes": 9330,
+    "chem2_total_genes": 470,
+    "shared_chemical_genes_count": 290,
+    "shared_metabolic_count": 14,
+    "shared_metabolic_examples": [
+      "CYP1A",
+      "CYP1B1",
+      "ALDH1A1",
+      "CYP17A1",
+      "GSTM4",
+      "CYP2B2",
+      "CYP7B1",
+      "CYP1A1"
+    ],
+    "shared_neural_count": 4,
+    "shared_neural_examples": [
+      "SCN4A",
+      "GRIN2C",
+      "ACHE",
+      "HTR6"
+    ],
+    "shared_stress_count": 2,
+    "shared_stress_examples": [
+      "HMOX1",
+      "CASP3"
+    ],
+    "convergence_gse153017_count": 3,
+    "convergence_gse153017_genes": [
+      "SHH",
+      "AQP9",
+      "AURKB"
+    ],
+    "convergence_gse251778_count": 0,
+    "convergence_gse251778_genes": []
+  },
+  {
+    "pair_id": "Pair 2 (Benchmark)",
+    "chem1": "Permethrin",
+    "chem2": "Prallethrin",
+    "mechanism_type": "Type I + Type I Pyrethroid Competition",
+    "chem1_total_genes": 2264,
+    "chem2_total_genes": 15,
+    "shared_chemical_genes_count": 13,
+    "shared_metabolic_count": 0,
+    "shared_metabolic_examples": [],
+    "shared_neural_count": 1,
+    "shared_neural_examples": [
+      "ACHE"
+    ],
+    "shared_stress_count": 0,
+    "shared_stress_examples": [],
+    "convergence_gse153017_count": 0,
+    "convergence_gse153017_genes": [],
+    "convergence_gse251778_count": 0,
+    "convergence_gse251778_genes": []
+  },
+  {
+    "pair_id": "Pair 3 (OP-PYR Dual)",
+    "chem1": "Chlorpyrifos",
+    "chem2": "Deltamethrin",
+    "mechanism_type": "Organophosphate + Type II Pyrethroid Dual Target",
+    "chem1_total_genes": 6655,
+    "chem2_total_genes": 9330,
+    "shared_chemical_genes_count": 3644,
+    "shared_metabolic_count": 41,
+    "shared_metabolic_examples": [
+      "CYP17A1",
+      "GSTM4",
+      "CYP3A4",
+      "ALDH3B1",
+      "GSTM6",
+      "ABCC2",
+      "CYP2C9",
+      "CYP1A"
+    ],
+    "shared_neural_count": 54,
+    "shared_neural_examples": [
+      "CACNG3",
+      "TDRD7",
+      "GAB2",
+      "SCNN1A",
+      "HTR6",
+      "SCN10A",
+      "HTR7",
+      "HTR3B"
+    ],
+    "shared_stress_count": 34,
+    "shared_stress_examples": [
+      "CASP1",
+      "BCLAF1",
+      "MAPK14",
+      "CASP8",
+      "BCL6",
+      "TP53",
+      "BCL2A1D",
+      "LPCAT1"
+    ],
+    "convergence_gse153017_count": 19,
+    "convergence_gse153017_genes": [
+      "VWA3A",
+      "TICRR",
+      "CDCA2",
+      "MCM10",
+      "DDIT4",
+      "PBK",
+      "FGF8",
+      "DDR2",
+      "MYBL2",
+      "SCML4",
+      "HRC",
+      "KIF2C",
+      "KIF23",
+      "TPH2",
+      "VWA5B1",
+      "DIO3",
+      "SHH",
+      "NOL4",
+      "NPY5R"
+    ],
+    "convergence_gse251778_count": 6,
+    "convergence_gse251778_genes": [
+      "PYGO2",
+      "LFNG",
+      "GIMAP4",
+      "CSRNP1",
+      "FANCF",
+      "NFKBIZ"
+    ]
+  },
+  {
+    "pair_id": "Pair 4 (OP-PYR Dual)",
+    "chem1": "Malathion",
+    "chem2": "Permethrin",
+    "mechanism_type": "Organophosphate + Type I Pyrethroid Dual Target",
+    "chem1_total_genes": 669,
+    "chem2_total_genes": 2264,
+    "shared_chemical_genes_count": 185,
+    "shared_metabolic_count": 10,
+    "shared_metabolic_examples": [
+      "CYP2A6",
+      "CYP3A5",
+      "CYP2B6",
+      "CYP3A4",
+      "CYP1A1",
+      "CYP19A1B",
+      "CYP1A2",
+      "CYP19A1A"
+    ],
+    "shared_neural_count": 3,
+    "shared_neural_examples": [
+      "ACHE",
+      "SCN9A",
+      "TDRD6"
+    ],
+    "shared_stress_count": 12,
+    "shared_stress_examples": [
+      "MAPK1",
+      "HMOX1",
+      "BCL2",
+      "CASP3",
+      "SOD2",
+      "AKT2",
+      "SOD1",
+      "MAPK3"
+    ],
+    "convergence_gse153017_count": 1,
+    "convergence_gse153017_genes": [
+      "EPS8L1"
+    ],
+    "convergence_gse251778_count": 0,
+    "convergence_gse251778_genes": []
+  }
+]
