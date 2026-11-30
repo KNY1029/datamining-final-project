@@ -121,6 +121,7 @@ PPT 파일 내부에 텍스트 상자로 직접 적어두셨던 메모들입니�
 - **W2-1 (`w2-1-Pyrethroid_Database_Lab_Quick_Start`)**: 살충제 AChE 결합 및 자몽주스 같은 CYP 대사 억제 원리, PBO의 CYP 억제력 확인, ChEMBL 검색 시 CAS → Full name → 구조 매칭 순으로 시도.
 - **W2-2 (`w2-2-Assay_Values_to_Test_Priority`)**: "이거랑 이거 사서 실험하세요 3쌍" 의사결정 보고, 사람 안전성 목적이므로 사람(Human) IC50 기준, 주성분(Active)과 첨가물(Additive) 구분, log scale 시각화.
 - **W3-1 (`w3-1-Protein_Structure_Databases`)**: 자료가 없을 때 사전 보고서 작성법, UniProt 약어/풀네임 검색, PDB 도킹 시 해상도(Resolution 수치 작은 것, 예: `4M0E`) 중요성.
+- **W4-1 (`w4-1-aopwiki-ctd.pptx`)**: 원본 PPT 내 별도 한글 메모 없음 (수업 핵심: `AOP-Wiki(신경 사건) → CTD(화학물질–유전자 기록) → LINCS(세포 반응)` 3단 증거 연결. ① AOP 442(`MIE 1353 VGSC binding → KE 1977 → KE 1983 → KE 2005 → KE 757/758 → AO 402 cognition ↓`)에서 `VGSC`는 패밀리이므로 특정 기록이 유전자를 명시하기 전까지 `SCN` isoform을 임의로 채우지 말 것, ② CTD 기록은 연구별로 행을 합치지 않고 `Chemical + Gene/Form(mRNA vs protein) + Action + Organism + PMID`를 보존하며, 발현 변화·활성 변화·직접 결합을 구분할 것, ③ PBO–CYP1A1(`Gallus gallus`, `PMID 23474502`)처럼 비인간 종 기록을 사람으로 임의 치환 금지, ④ 대사 효소 후보와 신경 표적 후보는 분리 기록하고 AOP와 연결되지 않으면 `relevance unresolved`로 명시할 것).
 - **W4-2 (`w4-2-visualization_with_coding_agent`)**: 곤충 데이터가 섞이지 않게 인간/포유류 구분, 3D/입체화학 InChIKey 매칭 실패 주의, "모른다(`ID?`)보다는 없다(`0`)가 낫다".
 - **W5-1 (`w5-1_Understand_databases`)**: 단일 유전자가 아니라 함께 반응하는 유전자 패턴(전사체 RNA)을 보는 이유, 대조군 vs 노출군 비교, 대체 경로(B) 존재 가능성.
 - **W6-1 (`w6-1-Expression_Atlas_to_Neurotoxicity_Context`)**: RNA-seq poly-A tail 절단 및 조립 원리, TPM(피자 조각 비율)은 샘플 내 비교이고 샘플 간 비교는 log2 Fold Change 사용, 기기 간 정규화(Normalization).
