@@ -30,10 +30,11 @@ description: Audit multi-database evidence in data/ and experiment/, verify prov
    - Psychiatric disease association (`CTD_DISEASE`, `GEO GSE251778` MDD, `ClinicalTrials.gov` psychiatric studies).
    - Inter-individual pharmacogenomic differences (`ClinPGx` `HLA-B*15:02` Level 1A, `SCN1A` Level 2B, `CYP2D6`/`CYP2C19` Level 3, plus pesticide `NO_MATCH` gap).
 
-# 4. Page Budget & Style Rules (Target 10-12 Pages, Hard Cap <= 20 Pages)
+# 4. Page Budget & Style Rules (Target 11-14 Pages, Hard Cap <= 20 Pages)
 - **Language**: English only for `report/report.docx` and `report/report.pdf`.
 - **Visual-first compression**: Place tables and `matplotlib` figures first; limit prose interpretation to **1-3 crisp sentences per paragraph**.
-- **Page budget**: Abstract/DB Summary (1-2p) | Linkage & Network (2p) | 4-Pair Results & Interaction Classification (3p) | Extra Credit: Psychiatric & ClinPGx + Tissue Context (2p) | Attempts/Mistakes & Limitations (1-2p) | References (1p).
+- **Required detail tables**: Include compound identity (`compounds_identity.csv`), representative human ChEMBL & iLINCS records, AOP 10/442 event chains, per-pair mechanistic cards (Pairs 1-4), and ClinPGx/ClinicalTrials extra-credit audit tables so no extracted DB evidence is omitted.
+- **Page budget**: Title/Abstract/DB Summary & Identity (2p) | Linkage, ChEMBL/iLINCS & AOP Chains (3p) | 4-Pair Results & Per-Pair Cards (3-4p) | Tissue Context, Extra Credit (Psychiatric & ClinPGx/Trials) & Literature (3p) | Attempts/Mistakes, Limitations & References (2p).
 - **No hype**: State only what the CSVs and verified literature support. Never claim proven clinical synergy without mixture assay data.
 
 # 5. Output & Reproducibility Loop
