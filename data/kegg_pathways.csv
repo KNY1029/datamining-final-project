@@ -1,0 +1,804 @@
+﻿db_name,record_id,pathway_id,pathway_name,pathway_group,gene_symbol,ncbi_gene_id,species,condition_or_context,evidence_status,source_url,retrieved
+KEGG,hsa00980|hsa:10720,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT2B11,10720,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:10941,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT2A1,10941,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:119391,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTO2,119391,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:124,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,ADH1A,124,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:125,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,ADH1B,125,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:126,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,ADH1C,126,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:127,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,ADH4,127,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:128,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,ADH5,128,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:130,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,ADH6,130,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:131,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,ADH7,131,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1543,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP1A1,1543,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1544,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP1A2,1544,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1545,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP1B1,1545,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1548,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP2A6,1548,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1549,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP2A7,1549,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1553,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP2A13,1553,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1555,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP2B6,1555,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1559,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP2C9,1559,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1564,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP2D7,1564,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1565,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP2D6,1565,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1571,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP2E1,1571,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1572,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP2F1,1572,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1576,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP3A4,1576,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1577,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP3A5,1577,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:1645,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,AKR1C1,1645,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:2052,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,EPHX1,2052,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:218,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,ALDH3A1,218,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:221,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,ALDH3B1,221,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:221357,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTA5,221357,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:222,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,ALDH3B2,222,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:22977,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,AKR7A3,22977,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:246181,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,AKR7L,246181,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:25774,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTT4,25774,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:27294,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,DHDH,27294,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:27306,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,HPGDS,27306,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:2938,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTA1,2938,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:2939,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTA2,2939,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:2940,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTA3,2940,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:2941,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTA4,2941,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:2944,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTM1,2944,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:2946,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTM2,2946,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:2947,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTM3,2947,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:2948,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTM4,2948,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:2949,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTM5,2949,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:2950,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTP1,2950,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:2952,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTT1,2952,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:2953,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTT2,2953,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:29785,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CYP2S1,29785,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:3290,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,HSD11B1,3290,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:373156,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTK1,373156,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:374875,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,HSD11B1L,374875,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:4257,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,MGST1,4257,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:4258,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,MGST2,4258,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:4259,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,MGST3,4259,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:54490,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT2B28,54490,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:54575,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT1A10,54575,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:54576,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT1A8,54576,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:54577,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT1A7,54577,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:54578,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT1A6,54578,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:54579,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT1A5,54579,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:54600,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT1A9,54600,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:54657,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT1A4,54657,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:54658,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT1A1,54658,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:54659,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT1A3,54659,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:574537,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT2A2,574537,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:653689,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTT2B,653689,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:6822,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,SULT2A1,6822,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:7363,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT2B4,7363,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:7364,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT2B7,7364,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:7365,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT2B10,7365,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:7366,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT2B15,7366,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:7367,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT2B17,7367,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:79799,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,UGT2A3,79799,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:8574,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,AKR7A2,8574,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:873,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CBR1,873,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:874,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,CBR3,874,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00980|hsa:9446,hsa00980,Metabolism of xenobiotics by cytochrome P450,Drug_Metabolism,GSTO1,9446,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00980,2026-12-17
+KEGG,hsa00982|hsa:10720,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT2B11,10720,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:10941,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT2A1,10941,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:119391,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTO2,119391,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:124,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,ADH1A,124,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:125,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,ADH1B,125,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:126,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,ADH1C,126,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:127,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,ADH4,127,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:128,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,ADH5,128,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:130,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,ADH6,130,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:131,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,ADH7,131,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:1544,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,CYP1A2,1544,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:1548,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,CYP2A6,1548,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:1549,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,CYP2A7,1549,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:1555,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,CYP2B6,1555,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:1557,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,CYP2C19,1557,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:1558,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,CYP2C8,1558,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:1559,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,CYP2C9,1559,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:1564,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,CYP2D7,1564,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:1565,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,CYP2D6,1565,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:1571,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,CYP2E1,1571,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:1576,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,CYP3A4,1576,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:1577,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,CYP3A5,1577,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:218,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,ALDH3A1,218,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:221,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,ALDH3B1,221,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:221357,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTA5,221357,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:222,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,ALDH3B2,222,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2326,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,FMO1,2326,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2327,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,FMO2,2327,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2328,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,FMO3,2328,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2329,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,FMO4,2329,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2330,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,FMO5,2330,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:25774,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTT4,25774,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:27306,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,HPGDS,27306,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2938,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTA1,2938,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2939,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTA2,2939,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2940,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTA3,2940,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2941,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTA4,2941,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2944,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTM1,2944,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2946,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTM2,2946,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2947,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTM3,2947,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2948,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTM4,2948,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2949,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTM5,2949,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2950,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTP1,2950,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2952,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTT1,2952,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:2953,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTT2,2953,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:316,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,AOX1,316,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:373156,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTK1,373156,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:4128,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,MAOA,4128,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:4129,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,MAOB,4129,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:4257,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,MGST1,4257,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:4258,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,MGST2,4258,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:4259,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,MGST3,4259,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:54490,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT2B28,54490,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:54575,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT1A10,54575,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:54576,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT1A8,54576,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:54577,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT1A7,54577,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:54578,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT1A6,54578,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:54579,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT1A5,54579,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:54600,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT1A9,54600,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:54657,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT1A4,54657,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:54658,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT1A1,54658,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:54659,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT1A3,54659,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:574537,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT2A2,574537,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:653689,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTT2B,653689,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:7363,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT2B4,7363,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:7364,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT2B7,7364,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:7365,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT2B10,7365,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:7366,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT2B15,7366,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:7367,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT2B17,7367,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:79799,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,UGT2A3,79799,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00982|hsa:9446,hsa00982,Drug metabolism - cytochrome P450,Drug_Metabolism,GSTO1,9446,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00982,2026-12-17
+KEGG,hsa00983|hsa:10,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,NAT2,10,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:10201,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,NME6,10201,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:1066,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,CES1,1066,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:10720,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT2B11,10720,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:10941,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT2A1,10941,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:119391,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTO2,119391,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:151531,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UPP2,151531,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:1548,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,CYP2A6,1548,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:1549,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,CYP2A7,1549,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:1571,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,CYP2E1,1571,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:1576,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,CYP3A4,1576,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:1806,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,DPYD,1806,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:1807,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,DPYS,1807,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:1854,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,DUT,1854,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:1890,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,TYMP,1890,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:221357,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTA5,221357,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:25774,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTT4,25774,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:2938,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTA1,2938,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:2939,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTA2,2939,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:2940,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTA3,2940,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:2941,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTA4,2941,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:2944,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTM1,2944,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:2946,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTM2,2946,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:2947,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTM3,2947,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:2948,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTM4,2948,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:2949,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTM5,2949,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:2950,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTP1,2950,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:2952,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTT1,2952,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:2953,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTT2,2953,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:2990,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GUSB,2990,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:29922,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,NME7,29922,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:3251,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,HPRT1,3251,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:3614,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,IMPDH1,3614,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:3615,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,IMPDH2,3615,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:3704,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,ITPA,3704,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:4257,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,MGST1,4257,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:4258,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,MGST2,4258,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:4259,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,MGST3,4259,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:4353,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,MPO,4353,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:4830,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,NME1,4830,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:4831,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,NME2,4831,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:4832,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,NME3,4832,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:4833,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,NME4,4833,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:50484,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,RRM2B,50484,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:51727,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,CMPK1,51727,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:51733,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UPB1,51733,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:54490,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT2B28,54490,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:54575,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT1A10,54575,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:54576,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT1A8,54576,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:54577,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT1A7,54577,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:54578,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT1A6,54578,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:54579,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT1A5,54579,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:54600,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT1A9,54600,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:54657,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT1A4,54657,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:54658,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT1A1,54658,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:54659,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT1A3,54659,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:54963,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UCKL1,54963,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:574537,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT2A2,574537,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:6240,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,RRM1,6240,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:6241,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,RRM2,6241,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:653689,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTT2B,653689,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:654364,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,NME1-NME2,654364,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:7083,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,TK1,7083,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:7084,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,TK2,7084,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:7172,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,TPMT,7172,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:7363,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT2B4,7363,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:7364,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT2B7,7364,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:7365,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT2B10,7365,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:7366,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT2B15,7366,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:7367,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT2B17,7367,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:7371,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UCK2,7371,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:7372,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UMPS,7372,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:7378,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UPP1,7378,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:7498,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,XDH,7498,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:79799,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UGT2A3,79799,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:81602,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,CDADC1,81602,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:83549,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,UCK1,83549,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:8824,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,CES2,8824,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:8833,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GMPS,8833,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:9,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,NAT1,9,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:9446,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,GSTO1,9446,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa00983|hsa:978,hsa00983,Drug metabolism - other enzymes,Drug_Metabolism,CDA,978,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa00983,2026-12-17
+KEGG,hsa04724|hsa:100137049,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PLA2G4B,100137049,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:10681,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNB5,10681,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:107,hsa04724,Glutamatergic synapse,Synaptic_Neuro,ADCY1,107,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:108,hsa04724,Glutamatergic synapse,Synaptic_Neuro,ADCY2,108,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:109,hsa04724,Glutamatergic synapse,Synaptic_Neuro,ADCY3,109,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:10991,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SLC38A3,10991,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:111,hsa04724,Glutamatergic synapse,Synaptic_Neuro,ADCY5,111,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:112,hsa04724,Glutamatergic synapse,Synaptic_Neuro,ADCY6,112,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:113,hsa04724,Glutamatergic synapse,Synaptic_Neuro,ADCY7,113,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:114,hsa04724,Glutamatergic synapse,Synaptic_Neuro,ADCY8,114,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:115,hsa04724,Glutamatergic synapse,Synaptic_Neuro,ADCY9,115,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:116443,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIN3A,116443,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:116444,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIN3B,116444,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:123745,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PLA2G4E,123745,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:156,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRK2,156,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:157,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRK3,157,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:1742,hsa04724,Glutamatergic synapse,Synaptic_Neuro,DLG4,1742,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:196883,hsa04724,Glutamatergic synapse,Synaptic_Neuro,ADCY4,196883,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:22941,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SHANK2,22941,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:23154,hsa04724,Glutamatergic synapse,Synaptic_Neuro,NCDN,23154,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:23236,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PLCB1,23236,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:246213,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SLC17A8,246213,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:255189,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PLA2G4F,255189,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:27165,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GLS2,27165,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2744,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GLS,2744,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2752,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GLUL,2752,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2770,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNAI1,2770,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2771,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNAI2,2771,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2773,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNAI3,2773,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2775,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNAO1,2775,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2776,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNAQ,2776,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2778,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNAS,2778,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2782,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNB1,2782,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2783,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNB2,2783,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2784,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNB3,2784,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2785,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNG3,2785,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2786,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNG4,2786,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2787,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNG5,2787,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2788,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNG7,2788,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2790,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNG10,2790,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2791,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNG11,2791,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2792,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNGT1,2792,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2793,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNGT2,2793,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:283748,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PLA2G4D,283748,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2890,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIA1,2890,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2891,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIA2,2891,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2892,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIA3,2892,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2893,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIA4,2893,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2897,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIK1,2897,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2898,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIK2,2898,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2899,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIK3,2899,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2900,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIK4,2900,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2901,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIK5,2901,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2902,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIN1,2902,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2903,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIN2A,2903,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2904,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIN2B,2904,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2905,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIN2C,2905,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2906,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRIN2D,2906,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2911,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRM1,2911,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2912,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRM2,2912,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2913,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRM3,2913,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2914,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRM4,2914,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2915,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRM5,2915,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2916,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRM6,2916,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2917,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRM7,2917,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:2918,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GRM8,2918,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:3708,hsa04724,Glutamatergic synapse,Synaptic_Neuro,ITPR1,3708,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:3709,hsa04724,Glutamatergic synapse,Synaptic_Neuro,ITPR2,3709,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:3710,hsa04724,Glutamatergic synapse,Synaptic_Neuro,ITPR3,3710,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:3760,hsa04724,Glutamatergic synapse,Synaptic_Neuro,KCNJ3,3760,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:50944,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SHANK1,50944,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:51764,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNG13,51764,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5321,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PLA2G4A,5321,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5330,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PLCB2,5330,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5331,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PLCB3,5331,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5332,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PLCB4,5332,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5337,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PLD1,5337,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5338,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PLD2,5338,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:54331,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNG2,54331,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:54407,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SLC38A2,54407,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5530,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PPP3CA,5530,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5532,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PPP3CB,5532,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5533,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PPP3CC,5533,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5534,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PPP3R1,5534,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5535,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PPP3R2,5535,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5566,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PRKACA,5566,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5567,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PRKACB,5567,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5568,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PRKACG,5568,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5578,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PRKCA,5578,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5579,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PRKCB,5579,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5582,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PRKCG,5582,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5594,hsa04724,Glutamatergic synapse,Synaptic_Neuro,MAPK1,5594,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:5595,hsa04724,Glutamatergic synapse,Synaptic_Neuro,MAPK3,5595,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:55970,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNG12,55970,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:57030,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SLC17A7,57030,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:57084,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SLC17A6,57084,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:59345,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNB4,59345,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:6505,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SLC1A1,6505,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:6506,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SLC1A2,6506,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:6507,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SLC1A3,6507,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:6511,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SLC1A6,6511,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:6512,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SLC1A7,6512,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:7220,hsa04724,Glutamatergic synapse,Synaptic_Neuro,TRPC1,7220,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:773,hsa04724,Glutamatergic synapse,Synaptic_Neuro,CACNA1A,773,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:775,hsa04724,Glutamatergic synapse,Synaptic_Neuro,CACNA1C,775,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:776,hsa04724,Glutamatergic synapse,Synaptic_Neuro,CACNA1D,776,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:81539,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SLC38A1,81539,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:85358,hsa04724,Glutamatergic synapse,Synaptic_Neuro,SHANK3,85358,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:8605,hsa04724,Glutamatergic synapse,Synaptic_Neuro,PLA2G4C,8605,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:8681,hsa04724,Glutamatergic synapse,Synaptic_Neuro,JMJD7-PLA2G4B,8681,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:9229,hsa04724,Glutamatergic synapse,Synaptic_Neuro,DLGAP1,9229,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:94235,hsa04724,Glutamatergic synapse,Synaptic_Neuro,GNG8,94235,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:9454,hsa04724,Glutamatergic synapse,Synaptic_Neuro,HOMER3,9454,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:9455,hsa04724,Glutamatergic synapse,Synaptic_Neuro,HOMER2,9455,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:9456,hsa04724,Glutamatergic synapse,Synaptic_Neuro,HOMER1,9456,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04724|hsa:9762,hsa04724,Glutamatergic synapse,Synaptic_Neuro,LZTS3,9762,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04724,2026-12-17
+KEGG,hsa04725|hsa:10000,hsa04725,Cholinergic synapse,Synaptic_Neuro,AKT3,10000,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:100134444,hsa04725,Cholinergic synapse,Synaptic_Neuro,KCNJ18,100134444,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:10488,hsa04725,Cholinergic synapse,Synaptic_Neuro,CREB3,10488,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:10681,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNB5,10681,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:107,hsa04725,Cholinergic synapse,Synaptic_Neuro,ADCY1,107,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:108,hsa04725,Cholinergic synapse,Synaptic_Neuro,ADCY2,108,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:109,hsa04725,Cholinergic synapse,Synaptic_Neuro,ADCY3,109,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:110117499,hsa04725,Cholinergic synapse,Synaptic_Neuro,P3R3URF-PIK3R3,110117499,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:1103,hsa04725,Cholinergic synapse,Synaptic_Neuro,CHAT,1103,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:111,hsa04725,Cholinergic synapse,Synaptic_Neuro,ADCY5,111,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:112,hsa04725,Cholinergic synapse,Synaptic_Neuro,ADCY6,112,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:1128,hsa04725,Cholinergic synapse,Synaptic_Neuro,CHRM1,1128,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:1129,hsa04725,Cholinergic synapse,Synaptic_Neuro,CHRM2,1129,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:113,hsa04725,Cholinergic synapse,Synaptic_Neuro,ADCY7,113,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:1131,hsa04725,Cholinergic synapse,Synaptic_Neuro,CHRM3,1131,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:1132,hsa04725,Cholinergic synapse,Synaptic_Neuro,CHRM4,1132,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:1133,hsa04725,Cholinergic synapse,Synaptic_Neuro,CHRM5,1133,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:1136,hsa04725,Cholinergic synapse,Synaptic_Neuro,CHRNA3,1136,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:1137,hsa04725,Cholinergic synapse,Synaptic_Neuro,CHRNA4,1137,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:1139,hsa04725,Cholinergic synapse,Synaptic_Neuro,CHRNA7,1139,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:114,hsa04725,Cholinergic synapse,Synaptic_Neuro,ADCY8,114,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:1141,hsa04725,Cholinergic synapse,Synaptic_Neuro,CHRNB2,1141,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:1143,hsa04725,Cholinergic synapse,Synaptic_Neuro,CHRNB4,1143,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:115,hsa04725,Cholinergic synapse,Synaptic_Neuro,ADCY9,115,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:1385,hsa04725,Cholinergic synapse,Synaptic_Neuro,CREB1,1385,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:146850,hsa04725,Cholinergic synapse,Synaptic_Neuro,PIK3R6,146850,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:148327,hsa04725,Cholinergic synapse,Synaptic_Neuro,CREB3L4,148327,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:196883,hsa04725,Cholinergic synapse,Synaptic_Neuro,ADCY4,196883,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:207,hsa04725,Cholinergic synapse,Synaptic_Neuro,AKT1,207,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:208,hsa04725,Cholinergic synapse,Synaptic_Neuro,AKT2,208,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:23236,hsa04725,Cholinergic synapse,Synaptic_Neuro,PLCB1,23236,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2353,hsa04725,Cholinergic synapse,Synaptic_Neuro,FOS,2353,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:23533,hsa04725,Cholinergic synapse,Synaptic_Neuro,PIK3R5,23533,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2534,hsa04725,Cholinergic synapse,Synaptic_Neuro,FYN,2534,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2767,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNA11,2767,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2770,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNAI1,2770,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2771,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNAI2,2771,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2773,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNAI3,2773,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2775,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNAO1,2775,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2776,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNAQ,2776,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2782,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNB1,2782,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2783,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNB2,2783,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2784,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNB3,2784,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2785,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNG3,2785,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2786,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNG4,2786,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2787,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNG5,2787,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2788,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNG7,2788,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2790,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNG10,2790,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2791,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNG11,2791,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2792,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNGT1,2792,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:2793,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNGT2,2793,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3265,hsa04725,Cholinergic synapse,Synaptic_Neuro,HRAS,3265,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3708,hsa04725,Cholinergic synapse,Synaptic_Neuro,ITPR1,3708,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3709,hsa04725,Cholinergic synapse,Synaptic_Neuro,ITPR2,3709,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3710,hsa04725,Cholinergic synapse,Synaptic_Neuro,ITPR3,3710,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3717,hsa04725,Cholinergic synapse,Synaptic_Neuro,JAK2,3717,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3759,hsa04725,Cholinergic synapse,Synaptic_Neuro,KCNJ2,3759,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3760,hsa04725,Cholinergic synapse,Synaptic_Neuro,KCNJ3,3760,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3761,hsa04725,Cholinergic synapse,Synaptic_Neuro,KCNJ4,3761,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3763,hsa04725,Cholinergic synapse,Synaptic_Neuro,KCNJ6,3763,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3768,hsa04725,Cholinergic synapse,Synaptic_Neuro,KCNJ12,3768,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3770,hsa04725,Cholinergic synapse,Synaptic_Neuro,KCNJ14,3770,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3784,hsa04725,Cholinergic synapse,Synaptic_Neuro,KCNQ1,3784,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3785,hsa04725,Cholinergic synapse,Synaptic_Neuro,KCNQ2,3785,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3786,hsa04725,Cholinergic synapse,Synaptic_Neuro,KCNQ3,3786,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:3845,hsa04725,Cholinergic synapse,Synaptic_Neuro,KRAS,3845,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:43,hsa04725,Cholinergic synapse,Synaptic_Neuro,ACHE,43,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:468,hsa04725,Cholinergic synapse,Synaptic_Neuro,ATF4,468,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:4893,hsa04725,Cholinergic synapse,Synaptic_Neuro,NRAS,4893,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:51764,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNG13,51764,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5290,hsa04725,Cholinergic synapse,Synaptic_Neuro,PIK3CA,5290,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5291,hsa04725,Cholinergic synapse,Synaptic_Neuro,PIK3CB,5291,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5293,hsa04725,Cholinergic synapse,Synaptic_Neuro,PIK3CD,5293,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5294,hsa04725,Cholinergic synapse,Synaptic_Neuro,PIK3CG,5294,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5295,hsa04725,Cholinergic synapse,Synaptic_Neuro,PIK3R1,5295,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5296,hsa04725,Cholinergic synapse,Synaptic_Neuro,PIK3R2,5296,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5330,hsa04725,Cholinergic synapse,Synaptic_Neuro,PLCB2,5330,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5331,hsa04725,Cholinergic synapse,Synaptic_Neuro,PLCB3,5331,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5332,hsa04725,Cholinergic synapse,Synaptic_Neuro,PLCB4,5332,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:54331,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNG2,54331,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5566,hsa04725,Cholinergic synapse,Synaptic_Neuro,PRKACA,5566,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5567,hsa04725,Cholinergic synapse,Synaptic_Neuro,PRKACB,5567,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5568,hsa04725,Cholinergic synapse,Synaptic_Neuro,PRKACG,5568,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5578,hsa04725,Cholinergic synapse,Synaptic_Neuro,PRKCA,5578,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5579,hsa04725,Cholinergic synapse,Synaptic_Neuro,PRKCB,5579,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5582,hsa04725,Cholinergic synapse,Synaptic_Neuro,PRKCG,5582,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5594,hsa04725,Cholinergic synapse,Synaptic_Neuro,MAPK1,5594,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5595,hsa04725,Cholinergic synapse,Synaptic_Neuro,MAPK3,5595,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:55970,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNG12,55970,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:5604,hsa04725,Cholinergic synapse,Synaptic_Neuro,MAP2K1,5604,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:56479,hsa04725,Cholinergic synapse,Synaptic_Neuro,KCNQ5,56479,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:59345,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNB4,59345,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:596,hsa04725,Cholinergic synapse,Synaptic_Neuro,BCL2,596,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:60482,hsa04725,Cholinergic synapse,Synaptic_Neuro,SLC5A7,60482,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:64764,hsa04725,Cholinergic synapse,Synaptic_Neuro,CREB3L2,64764,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:6572,hsa04725,Cholinergic synapse,Synaptic_Neuro,SLC18A3,6572,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:773,hsa04725,Cholinergic synapse,Synaptic_Neuro,CACNA1A,773,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:774,hsa04725,Cholinergic synapse,Synaptic_Neuro,CACNA1B,774,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:775,hsa04725,Cholinergic synapse,Synaptic_Neuro,CACNA1C,775,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:776,hsa04725,Cholinergic synapse,Synaptic_Neuro,CACNA1D,776,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:778,hsa04725,Cholinergic synapse,Synaptic_Neuro,CACNA1F,778,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:779,hsa04725,Cholinergic synapse,Synaptic_Neuro,CACNA1S,779,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:814,hsa04725,Cholinergic synapse,Synaptic_Neuro,CAMK4,814,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:815,hsa04725,Cholinergic synapse,Synaptic_Neuro,CAMK2A,815,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:816,hsa04725,Cholinergic synapse,Synaptic_Neuro,CAMK2B,816,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:817,hsa04725,Cholinergic synapse,Synaptic_Neuro,CAMK2D,817,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:818,hsa04725,Cholinergic synapse,Synaptic_Neuro,CAMK2G,818,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:84699,hsa04725,Cholinergic synapse,Synaptic_Neuro,CREB3L3,84699,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:8503,hsa04725,Cholinergic synapse,Synaptic_Neuro,PIK3R3,8503,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:8973,hsa04725,Cholinergic synapse,Synaptic_Neuro,CHRNA6,8973,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:89832,hsa04725,Cholinergic synapse,Synaptic_Neuro,CHRFAM7A,89832,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:90993,hsa04725,Cholinergic synapse,Synaptic_Neuro,CREB3L1,90993,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:9132,hsa04725,Cholinergic synapse,Synaptic_Neuro,KCNQ4,9132,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:94235,hsa04725,Cholinergic synapse,Synaptic_Neuro,GNG8,94235,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04725|hsa:9586,hsa04725,Cholinergic synapse,Synaptic_Neuro,CREB5,9586,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04725,2026-12-17
+KEGG,hsa04726|hsa:100137049,hsa04726,Serotonergic synapse,Synaptic_Neuro,PLA2G4B,100137049,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:10411,hsa04726,Serotonergic synapse,Synaptic_Neuro,RAPGEF3,10411,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:10681,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNB5,10681,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:111,hsa04726,Serotonergic synapse,Synaptic_Neuro,ADCY5,111,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:121278,hsa04726,Serotonergic synapse,Synaptic_Neuro,TPH2,121278,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:123745,hsa04726,Serotonergic synapse,Synaptic_Neuro,PLA2G4E,123745,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:1557,hsa04726,Serotonergic synapse,Synaptic_Neuro,CYP2C19,1557,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:1558,hsa04726,Serotonergic synapse,Synaptic_Neuro,CYP2C8,1558,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:1559,hsa04726,Serotonergic synapse,Synaptic_Neuro,CYP2C9,1559,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:1562,hsa04726,Serotonergic synapse,Synaptic_Neuro,CYP2C18,1562,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:1564,hsa04726,Serotonergic synapse,Synaptic_Neuro,CYP2D7,1564,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:1565,hsa04726,Serotonergic synapse,Synaptic_Neuro,CYP2D6,1565,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:1573,hsa04726,Serotonergic synapse,Synaptic_Neuro,CYP2J2,1573,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:1644,hsa04726,Serotonergic synapse,Synaptic_Neuro,DDC,1644,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:170572,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR3C,170572,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:1843,hsa04726,Serotonergic synapse,Synaptic_Neuro,DUSP1,1843,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:200909,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR3D,200909,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:23236,hsa04726,Serotonergic synapse,Synaptic_Neuro,PLCB1,23236,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:239,hsa04726,Serotonergic synapse,Synaptic_Neuro,ALOX12,239,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:240,hsa04726,Serotonergic synapse,Synaptic_Neuro,ALOX5,240,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:242,hsa04726,Serotonergic synapse,Synaptic_Neuro,ALOX12B,242,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:246,hsa04726,Serotonergic synapse,Synaptic_Neuro,ALOX15,246,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:247,hsa04726,Serotonergic synapse,Synaptic_Neuro,ALOX15B,247,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:255189,hsa04726,Serotonergic synapse,Synaptic_Neuro,PLA2G4F,255189,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2560,hsa04726,Serotonergic synapse,Synaptic_Neuro,GABRB1,2560,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2561,hsa04726,Serotonergic synapse,Synaptic_Neuro,GABRB2,2561,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2562,hsa04726,Serotonergic synapse,Synaptic_Neuro,GABRB3,2562,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:260293,hsa04726,Serotonergic synapse,Synaptic_Neuro,CYP4X1,260293,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2770,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNAI1,2770,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2771,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNAI2,2771,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2773,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNAI3,2773,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2775,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNAO1,2775,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2776,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNAQ,2776,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2778,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNAS,2778,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2782,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNB1,2782,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2783,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNB2,2783,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2784,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNB3,2784,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2785,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNG3,2785,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2786,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNG4,2786,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2787,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNG5,2787,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2788,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNG7,2788,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2790,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNG10,2790,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2791,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNG11,2791,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2792,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNGT1,2792,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:2793,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNGT2,2793,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:283748,hsa04726,Serotonergic synapse,Synaptic_Neuro,PLA2G4D,283748,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:285242,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR3E,285242,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3265,hsa04726,Serotonergic synapse,Synaptic_Neuro,HRAS,3265,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3350,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR1A,3350,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3351,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR1B,3351,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3352,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR1D,3352,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3354,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR1E,3354,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3355,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR1F,3355,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3356,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR2A,3356,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3357,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR2B,3357,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3358,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR2C,3358,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3359,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR3A,3359,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3360,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR4,3360,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3361,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR5A,3361,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3362,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR6,3362,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3363,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR7,3363,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:351,hsa04726,Serotonergic synapse,Synaptic_Neuro,APP,351,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:369,hsa04726,Serotonergic synapse,Synaptic_Neuro,ARAF,369,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3708,hsa04726,Serotonergic synapse,Synaptic_Neuro,ITPR1,3708,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3709,hsa04726,Serotonergic synapse,Synaptic_Neuro,ITPR2,3709,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3710,hsa04726,Serotonergic synapse,Synaptic_Neuro,ITPR3,3710,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3751,hsa04726,Serotonergic synapse,Synaptic_Neuro,KCND2,3751,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3760,hsa04726,Serotonergic synapse,Synaptic_Neuro,KCNJ3,3760,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3762,hsa04726,Serotonergic synapse,Synaptic_Neuro,KCNJ5,3762,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3763,hsa04726,Serotonergic synapse,Synaptic_Neuro,KCNJ6,3763,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3765,hsa04726,Serotonergic synapse,Synaptic_Neuro,KCNJ9,3765,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3781,hsa04726,Serotonergic synapse,Synaptic_Neuro,KCNN2,3781,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:3845,hsa04726,Serotonergic synapse,Synaptic_Neuro,KRAS,3845,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:4128,hsa04726,Serotonergic synapse,Synaptic_Neuro,MAOA,4128,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:4129,hsa04726,Serotonergic synapse,Synaptic_Neuro,MAOB,4129,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:4893,hsa04726,Serotonergic synapse,Synaptic_Neuro,NRAS,4893,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:51764,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNG13,51764,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5321,hsa04726,Serotonergic synapse,Synaptic_Neuro,PLA2G4A,5321,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5330,hsa04726,Serotonergic synapse,Synaptic_Neuro,PLCB2,5330,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5331,hsa04726,Serotonergic synapse,Synaptic_Neuro,PLCB3,5331,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5332,hsa04726,Serotonergic synapse,Synaptic_Neuro,PLCB4,5332,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:54331,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNG2,54331,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5566,hsa04726,Serotonergic synapse,Synaptic_Neuro,PRKACA,5566,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5567,hsa04726,Serotonergic synapse,Synaptic_Neuro,PRKACB,5567,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5568,hsa04726,Serotonergic synapse,Synaptic_Neuro,PRKACG,5568,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5578,hsa04726,Serotonergic synapse,Synaptic_Neuro,PRKCA,5578,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5579,hsa04726,Serotonergic synapse,Synaptic_Neuro,PRKCB,5579,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5582,hsa04726,Serotonergic synapse,Synaptic_Neuro,PRKCG,5582,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5594,hsa04726,Serotonergic synapse,Synaptic_Neuro,MAPK1,5594,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5595,hsa04726,Serotonergic synapse,Synaptic_Neuro,MAPK3,5595,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:55970,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNG12,55970,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5604,hsa04726,Serotonergic synapse,Synaptic_Neuro,MAP2K1,5604,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5742,hsa04726,Serotonergic synapse,Synaptic_Neuro,PTGS1,5742,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5743,hsa04726,Serotonergic synapse,Synaptic_Neuro,PTGS2,5743,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:5894,hsa04726,Serotonergic synapse,Synaptic_Neuro,RAF1,5894,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:59345,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNB4,59345,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:6532,hsa04726,Serotonergic synapse,Synaptic_Neuro,SLC6A4,6532,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:6570,hsa04726,Serotonergic synapse,Synaptic_Neuro,SLC18A1,6570,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:6571,hsa04726,Serotonergic synapse,Synaptic_Neuro,SLC18A2,6571,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:673,hsa04726,Serotonergic synapse,Synaptic_Neuro,BRAF,673,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:7166,hsa04726,Serotonergic synapse,Synaptic_Neuro,TPH1,7166,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:7220,hsa04726,Serotonergic synapse,Synaptic_Neuro,TRPC1,7220,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:773,hsa04726,Serotonergic synapse,Synaptic_Neuro,CACNA1A,773,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:774,hsa04726,Serotonergic synapse,Synaptic_Neuro,CACNA1B,774,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:775,hsa04726,Serotonergic synapse,Synaptic_Neuro,CACNA1C,775,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:776,hsa04726,Serotonergic synapse,Synaptic_Neuro,CACNA1D,776,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:778,hsa04726,Serotonergic synapse,Synaptic_Neuro,CACNA1F,778,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:779,hsa04726,Serotonergic synapse,Synaptic_Neuro,CACNA1S,779,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:836,hsa04726,Serotonergic synapse,Synaptic_Neuro,CASP3,836,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:8605,hsa04726,Serotonergic synapse,Synaptic_Neuro,PLA2G4C,8605,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:8681,hsa04726,Serotonergic synapse,Synaptic_Neuro,JMJD7-PLA2G4B,8681,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:9177,hsa04726,Serotonergic synapse,Synaptic_Neuro,HTR3B,9177,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04726|hsa:94235,hsa04726,Serotonergic synapse,Synaptic_Neuro,GNG8,94235,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04726,2026-12-17
+KEGG,hsa04727|hsa:10243,hsa04727,GABAergic synapse,Synaptic_Neuro,GPHN,10243,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:10681,hsa04727,GABAergic synapse,Synaptic_Neuro,GNB5,10681,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:107,hsa04727,GABAergic synapse,Synaptic_Neuro,ADCY1,107,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:108,hsa04727,GABAergic synapse,Synaptic_Neuro,ADCY2,108,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:109,hsa04727,GABAergic synapse,Synaptic_Neuro,ADCY3,109,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:10991,hsa04727,GABAergic synapse,Synaptic_Neuro,SLC38A3,10991,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:111,hsa04727,GABAergic synapse,Synaptic_Neuro,ADCY5,111,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:112,hsa04727,GABAergic synapse,Synaptic_Neuro,ADCY6,112,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:113,hsa04727,GABAergic synapse,Synaptic_Neuro,ADCY7,113,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:11337,hsa04727,GABAergic synapse,Synaptic_Neuro,GABARAP,11337,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:11345,hsa04727,GABAergic synapse,Synaptic_Neuro,GABARAPL2,11345,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:114,hsa04727,GABAergic synapse,Synaptic_Neuro,ADCY8,114,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:115,hsa04727,GABAergic synapse,Synaptic_Neuro,ADCY9,115,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:140679,hsa04727,GABAergic synapse,Synaptic_Neuro,SLC32A1,140679,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:18,hsa04727,GABAergic synapse,Synaptic_Neuro,ABAT,18,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:196883,hsa04727,GABAergic synapse,Synaptic_Neuro,ADCY4,196883,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:200959,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRR3,200959,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:23710,hsa04727,GABAergic synapse,Synaptic_Neuro,GABARAPL1,23710,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2550,hsa04727,GABAergic synapse,Synaptic_Neuro,GABBR1,2550,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2554,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRA1,2554,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2555,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRA2,2555,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2556,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRA3,2556,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2557,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRA4,2557,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2558,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRA5,2558,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2559,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRA6,2559,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2560,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRB1,2560,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2561,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRB2,2561,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2562,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRB3,2562,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2563,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRD,2563,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2564,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRE,2564,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2565,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRG1,2565,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2566,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRG2,2566,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2567,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRG3,2567,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2568,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRP,2568,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2569,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRR1,2569,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2570,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRR2,2570,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2571,hsa04727,GABAergic synapse,Synaptic_Neuro,GAD1,2571,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2572,hsa04727,GABAergic synapse,Synaptic_Neuro,GAD2,2572,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:27165,hsa04727,GABAergic synapse,Synaptic_Neuro,GLS2,27165,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2744,hsa04727,GABAergic synapse,Synaptic_Neuro,GLS,2744,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2752,hsa04727,GABAergic synapse,Synaptic_Neuro,GLUL,2752,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2770,hsa04727,GABAergic synapse,Synaptic_Neuro,GNAI1,2770,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2771,hsa04727,GABAergic synapse,Synaptic_Neuro,GNAI2,2771,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2773,hsa04727,GABAergic synapse,Synaptic_Neuro,GNAI3,2773,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2775,hsa04727,GABAergic synapse,Synaptic_Neuro,GNAO1,2775,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2782,hsa04727,GABAergic synapse,Synaptic_Neuro,GNB1,2782,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2783,hsa04727,GABAergic synapse,Synaptic_Neuro,GNB2,2783,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2784,hsa04727,GABAergic synapse,Synaptic_Neuro,GNB3,2784,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2785,hsa04727,GABAergic synapse,Synaptic_Neuro,GNG3,2785,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2786,hsa04727,GABAergic synapse,Synaptic_Neuro,GNG4,2786,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2787,hsa04727,GABAergic synapse,Synaptic_Neuro,GNG5,2787,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2788,hsa04727,GABAergic synapse,Synaptic_Neuro,GNG7,2788,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2790,hsa04727,GABAergic synapse,Synaptic_Neuro,GNG10,2790,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2791,hsa04727,GABAergic synapse,Synaptic_Neuro,GNG11,2791,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2792,hsa04727,GABAergic synapse,Synaptic_Neuro,GNGT1,2792,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:2793,hsa04727,GABAergic synapse,Synaptic_Neuro,GNGT2,2793,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:3763,hsa04727,GABAergic synapse,Synaptic_Neuro,KCNJ6,3763,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:4905,hsa04727,GABAergic synapse,Synaptic_Neuro,NSF,4905,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:51764,hsa04727,GABAergic synapse,Synaptic_Neuro,GNG13,51764,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:5334,hsa04727,GABAergic synapse,Synaptic_Neuro,PLCL1,5334,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:54331,hsa04727,GABAergic synapse,Synaptic_Neuro,GNG2,54331,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:54407,hsa04727,GABAergic synapse,Synaptic_Neuro,SLC38A2,54407,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:5566,hsa04727,GABAergic synapse,Synaptic_Neuro,PRKACA,5566,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:5567,hsa04727,GABAergic synapse,Synaptic_Neuro,PRKACB,5567,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:5568,hsa04727,GABAergic synapse,Synaptic_Neuro,PRKACG,5568,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:5578,hsa04727,GABAergic synapse,Synaptic_Neuro,PRKCA,5578,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:5579,hsa04727,GABAergic synapse,Synaptic_Neuro,PRKCB,5579,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:5582,hsa04727,GABAergic synapse,Synaptic_Neuro,PRKCG,5582,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:55879,hsa04727,GABAergic synapse,Synaptic_Neuro,GABRQ,55879,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:55970,hsa04727,GABAergic synapse,Synaptic_Neuro,GNG12,55970,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:57468,hsa04727,GABAergic synapse,Synaptic_Neuro,SLC12A5,57468,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:59345,hsa04727,GABAergic synapse,Synaptic_Neuro,GNB4,59345,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:6529,hsa04727,GABAergic synapse,Synaptic_Neuro,SLC6A1,6529,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:6538,hsa04727,GABAergic synapse,Synaptic_Neuro,SLC6A11,6538,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:6539,hsa04727,GABAergic synapse,Synaptic_Neuro,SLC6A12,6539,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:6540,hsa04727,GABAergic synapse,Synaptic_Neuro,SLC6A13,6540,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:66008,hsa04727,GABAergic synapse,Synaptic_Neuro,TRAK2,66008,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:6714,hsa04727,GABAergic synapse,Synaptic_Neuro,SRC,6714,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:773,hsa04727,GABAergic synapse,Synaptic_Neuro,CACNA1A,773,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:774,hsa04727,GABAergic synapse,Synaptic_Neuro,CACNA1B,774,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:775,hsa04727,GABAergic synapse,Synaptic_Neuro,CACNA1C,775,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:776,hsa04727,GABAergic synapse,Synaptic_Neuro,CACNA1D,776,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:778,hsa04727,GABAergic synapse,Synaptic_Neuro,CACNA1F,778,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:779,hsa04727,GABAergic synapse,Synaptic_Neuro,CACNA1S,779,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:81539,hsa04727,GABAergic synapse,Synaptic_Neuro,SLC38A1,81539,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:9001,hsa04727,GABAergic synapse,Synaptic_Neuro,HAP1,9001,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:92745,hsa04727,GABAergic synapse,Synaptic_Neuro,SLC38A5,92745,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:94235,hsa04727,GABAergic synapse,Synaptic_Neuro,GNG8,94235,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04727|hsa:9568,hsa04727,GABAergic synapse,Synaptic_Neuro,GABBR2,9568,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04727,2026-12-17
+KEGG,hsa04728|hsa:10000,hsa04728,Dopaminergic synapse,Synaptic_Neuro,AKT3,10000,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:10488,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CREB3,10488,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:10681,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNB5,10681,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:111,hsa04728,Dopaminergic synapse,Synaptic_Neuro,ADCY5,111,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:120356740,hsa04728,Dopaminergic synapse,Synaptic_Neuro,TOMT,120356740,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:1312,hsa04728,Dopaminergic synapse,Synaptic_Neuro,COMT,1312,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:1385,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CREB1,1385,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:1386,hsa04728,Dopaminergic synapse,Synaptic_Neuro,ATF2,1386,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:1388,hsa04728,Dopaminergic synapse,Synaptic_Neuro,ATF6B,1388,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:1432,hsa04728,Dopaminergic synapse,Synaptic_Neuro,MAPK14,1432,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:148327,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CREB3L4,148327,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:163688,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CALML6,163688,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:1644,hsa04728,Dopaminergic synapse,Synaptic_Neuro,DDC,1644,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:1812,hsa04728,Dopaminergic synapse,Synaptic_Neuro,DRD1,1812,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:1813,hsa04728,Dopaminergic synapse,Synaptic_Neuro,DRD2,1813,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:1814,hsa04728,Dopaminergic synapse,Synaptic_Neuro,DRD3,1814,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:1815,hsa04728,Dopaminergic synapse,Synaptic_Neuro,DRD4,1815,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:1816,hsa04728,Dopaminergic synapse,Synaptic_Neuro,DRD5,1816,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:207,hsa04728,Dopaminergic synapse,Synaptic_Neuro,AKT1,207,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:208,hsa04728,Dopaminergic synapse,Synaptic_Neuro,AKT2,208,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:220074,hsa04728,Dopaminergic synapse,Synaptic_Neuro,LRTOMT,220074,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:23236,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PLCB1,23236,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2353,hsa04728,Dopaminergic synapse,Synaptic_Neuro,FOS,2353,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2770,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNAI1,2770,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2771,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNAI2,2771,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2773,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNAI3,2773,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2774,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNAL,2774,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2775,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNAO1,2775,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2776,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNAQ,2776,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2778,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNAS,2778,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2782,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNB1,2782,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2783,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNB2,2783,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2784,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNB3,2784,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2785,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNG3,2785,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2786,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNG4,2786,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2787,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNG5,2787,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2788,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNG7,2788,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2790,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNG10,2790,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2791,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNG11,2791,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2792,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNGT1,2792,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2793,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNGT2,2793,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:28227,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R3B,28227,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2890,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GRIA1,2890,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2891,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GRIA2,2891,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2892,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GRIA3,2892,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2893,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GRIA4,2893,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2903,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GRIN2A,2903,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2904,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GRIN2B,2904,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2931,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GSK3A,2931,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:2932,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GSK3B,2932,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:3708,hsa04728,Dopaminergic synapse,Synaptic_Neuro,ITPR1,3708,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:3709,hsa04728,Dopaminergic synapse,Synaptic_Neuro,ITPR2,3709,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:3710,hsa04728,Dopaminergic synapse,Synaptic_Neuro,ITPR3,3710,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:3760,hsa04728,Dopaminergic synapse,Synaptic_Neuro,KCNJ3,3760,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:3762,hsa04728,Dopaminergic synapse,Synaptic_Neuro,KCNJ5,3762,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:3763,hsa04728,Dopaminergic synapse,Synaptic_Neuro,KCNJ6,3763,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:3765,hsa04728,Dopaminergic synapse,Synaptic_Neuro,KCNJ9,3765,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:3798,hsa04728,Dopaminergic synapse,Synaptic_Neuro,KIF5A,3798,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:3799,hsa04728,Dopaminergic synapse,Synaptic_Neuro,KIF5B,3799,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:3800,hsa04728,Dopaminergic synapse,Synaptic_Neuro,KIF5C,3800,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:406,hsa04728,Dopaminergic synapse,Synaptic_Neuro,BMAL1,406,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:408,hsa04728,Dopaminergic synapse,Synaptic_Neuro,ARRB1,408,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:409,hsa04728,Dopaminergic synapse,Synaptic_Neuro,ARRB2,409,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:4128,hsa04728,Dopaminergic synapse,Synaptic_Neuro,MAOA,4128,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:4129,hsa04728,Dopaminergic synapse,Synaptic_Neuro,MAOB,4129,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:468,hsa04728,Dopaminergic synapse,Synaptic_Neuro,ATF4,468,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:50632,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CALY,50632,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:51764,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNG13,51764,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:51806,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CALML5,51806,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5330,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PLCB2,5330,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5331,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PLCB3,5331,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5332,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PLCB4,5332,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:54331,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNG2,54331,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5499,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP1CA,5499,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5500,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP1CB,5500,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5501,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP1CC,5501,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:55012,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R3C,55012,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5515,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2CA,5515,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5516,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2CB,5516,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5518,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R1A,5518,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5519,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R1B,5519,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5520,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R2A,5520,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5521,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R2B,5521,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5522,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R2C,5522,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5523,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R3A,5523,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5525,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R5A,5525,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5526,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R5B,5526,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5527,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R5C,5527,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5528,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R5D,5528,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5529,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R5E,5529,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5530,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP3CA,5530,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5532,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP3CB,5532,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5533,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP3CC,5533,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5566,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PRKACA,5566,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5567,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PRKACB,5567,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5568,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PRKACG,5568,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5578,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PRKCA,5578,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5579,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PRKCB,5579,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5582,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PRKCG,5582,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:55844,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP2R2D,55844,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:55970,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNG12,55970,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5599,hsa04728,Dopaminergic synapse,Synaptic_Neuro,MAPK8,5599,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5600,hsa04728,Dopaminergic synapse,Synaptic_Neuro,MAPK11,5600,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5601,hsa04728,Dopaminergic synapse,Synaptic_Neuro,MAPK9,5601,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5602,hsa04728,Dopaminergic synapse,Synaptic_Neuro,MAPK10,5602,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:5603,hsa04728,Dopaminergic synapse,Synaptic_Neuro,MAPK13,5603,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:59345,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNB4,59345,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:6300,hsa04728,Dopaminergic synapse,Synaptic_Neuro,MAPK12,6300,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:6323,hsa04728,Dopaminergic synapse,Synaptic_Neuro,SCN1A,6323,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:64764,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CREB3L2,64764,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:6531,hsa04728,Dopaminergic synapse,Synaptic_Neuro,SLC6A3,6531,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:6570,hsa04728,Dopaminergic synapse,Synaptic_Neuro,SLC18A1,6570,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:6571,hsa04728,Dopaminergic synapse,Synaptic_Neuro,SLC18A2,6571,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:7054,hsa04728,Dopaminergic synapse,Synaptic_Neuro,TH,7054,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:773,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CACNA1A,773,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:774,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CACNA1B,774,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:775,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CACNA1C,775,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:776,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CACNA1D,776,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:801,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CALM1,801,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:805,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CALM2,805,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:808,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CALM3,808,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:810,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CALML3,810,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:815,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CAMK2A,815,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:816,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CAMK2B,816,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:817,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CAMK2D,817,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:818,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CAMK2G,818,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:84152,hsa04728,Dopaminergic synapse,Synaptic_Neuro,PPP1R1B,84152,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:84699,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CREB3L3,84699,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:90993,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CREB3L1,90993,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:91860,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CALML4,91860,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:94235,hsa04728,Dopaminergic synapse,Synaptic_Neuro,GNG8,94235,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:9575,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CLOCK,9575,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG,hsa04728|hsa:9586,hsa04728,Dopaminergic synapse,Synaptic_Neuro,CREB5,9586,Homo sapiens,Official KEGG pathway gene membership,OBSERVED,https://www.kegg.jp/entry/hsa04728,2026-12-17
+KEGG_COMPOUND,KEGG:C11044,COMPOUND_CHECK,Zeta-Cypermethrin KEGG Compound pathway link,Chemical_Coverage,Zeta-Cypermethrin,C11044,N/A (Compound entry),No KEGG PATHWAY map links compound directly (DB gap),NO_MATCH,https://www.kegg.jp/entry/C11044,2026-12-17
+KEGG_COMPOUND,KEGG:C10984,COMPOUND_CHECK,Deltamethrin KEGG Compound pathway link,Chemical_Coverage,Deltamethrin,C10984,N/A (Compound entry),No KEGG PATHWAY map links compound directly (DB gap),NO_MATCH,https://www.kegg.jp/entry/C10984,2026-12-17
+KEGG_COMPOUND,KEGG:C07439,COMPOUND_CHECK,Phenobarbital KEGG Compound pathway link,Chemical_Coverage,Phenobarbital,C07439,N/A (Compound entry),No KEGG PATHWAY map links compound directly (DB gap),NO_MATCH,https://www.kegg.jp/entry/C07439,2026-12-17
+KEGG_COMPOUND,KEGG:C06868,COMPOUND_CHECK,Carbamazepine KEGG Compound pathway link,Chemical_Coverage,Carbamazepine,C06868,N/A (Compound entry),Has KEGG PATHWAY field,OBSERVED,https://www.kegg.jp/entry/C06868,2026-12-17
+KEGG_COMPOUND,KEGG:C07007,COMPOUND_CHECK,Fluoxetine KEGG Compound pathway link,Chemical_Coverage,Fluoxetine,C07007,N/A (Compound entry),No KEGG PATHWAY map links compound directly (DB gap),NO_MATCH,https://www.kegg.jp/entry/C07007,2026-12-17
+KEGG_COMPOUND,KEGG:C06948,COMPOUND_CHECK,Diazepam KEGG Compound pathway link,Chemical_Coverage,Diazepam,C06948,N/A (Compound entry),No KEGG PATHWAY map links compound directly (DB gap),NO_MATCH,https://www.kegg.jp/entry/C06948,2026-12-17
+KEGG_COMPOUND,KEGG:C07006,COMPOUND_CHECK,Flumazenil KEGG Compound pathway link,Chemical_Coverage,Flumazenil,C07006,N/A (Compound entry),No KEGG PATHWAY map links compound directly (DB gap),NO_MATCH,https://www.kegg.jp/entry/C07006,2026-12-17

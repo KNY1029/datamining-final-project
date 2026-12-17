@@ -1,20 +1,29 @@
-# Data Mining Final Project (`KNY1029/datamining-final-project`)
+# Multi-Database Mixture Neurotoxicity & Psychiatric-PGx Interaction Analysis
 
-Multi-tiered public database integration for xenobiotic interaction toxicology, synergistic neurotoxicity, and antidote reversal pharmacology.
+Reproducible final project repository for Data Mining (2026-2). This project integrates 10+ public biomedical and toxicological databases to evaluate shared-node convergence, mechanistic interaction hypotheses, psychiatric disease links, and inter-individual pharmacogenomic variability across 4 candidate insecticide–drug/antidote pairs.
 
 ## Repository Structure
 
-- `data/`: Lightweight, curated evidence tables extracted from public databases (PubChem, CTD, NCBI GEO, INCB, AOP-Wiki, iLINCS/GeneMANIA, STRING v12.5, KEGG, Reactome Release 98, TCGA/cBioPortal, ClinPGx, ClinicalTrials.gov). Large raw database dumps (`w8_geo_lab/`, `E-MTAB-513.tsv`, etc.) are intentionally excluded via `.gitignore` and kept locally.
-- `experiment/`: Reproducible Python analysis scripts, summary metrics, and publication-grade `matplotlib` figures (`fig4`–`fig12`).
-- `skill/`: Agent reproducibility skill (`SKILL.md`), authoritative data manifest (`data_manifest.json`), and orchestration scripts for Solar Pro 4 report generation.
-- `report/`: English and Korean report drafts (`drafts/`, `drafts_ko/`), Word DOCX compilers (`compile_master_report.py`, `translate_and_compile_ko.py`), and compiled final reports.
+| Folder | Role | Key Files |
+|---|---|---|
+| `data/` | Standardized DB extracts (CSV with `db_name`, `record_id`, `source_url`, `retrieved`, `species`, `evidence_status`) & collection scripts | `collect_1_chem_pathway.py`, `collect_2_omics_clinical.py`, 12 refined CSVs |
+| `experiment/` | Cross-DB network integration, shared-node metrics, `matplotlib` figures, and audit log | `build_analysis.py`, `table_1..4_*.csv`, `fig1..5_*.png`, `attempt_log.md` |
+| `skill/` | Instructions and audit gates for `Solar Pro 4` / coding agents | `skill/evidence-report/SKILL.md` |
+| `report/` | Reproducible English final report (`<= 20 pages`) & build script | `build_report.py`, `report.docx`, `report.pdf` |
 
-## Continuing Work on Another Computer
+## Candidate Pairs Evaluated
+1. **Zeta-Cypermethrin + Phenobarbital** (INCB Green List x Type II Pyrethroid; Official KEGG Rank #1)
+2. **Zeta-Cypermethrin + Carbamazepine** (Psychiatric-Neuro x Type II Pyrethroid; Official KEGG Rank #2, `SCN1A` + `CYP3A4` convergence)
+3. **Deltamethrin + Fluoxetine** (SSRI Antidepressant x Type II Pyrethroid; Official KEGG Rank #3, `CYP2D6/CYP2C19` PK risk)
+4. **Diazepam + Flumazenil** (INCB Green List Antidote Control; competitive `GABA-A` antagonism)
 
+## Reproducibility Commands
 ```bash
-git clone https://github.com/KNY1029/datamining-final-project.git
-cd datamining-final-project
-python -m pip install pandas numpy matplotlib networkx python-docx python-dotenv requests
+python data/collect_1_chem_pathway.py     # Optional: re-fetch PubChem, ChEMBL, AOP-Wiki, KEGG, Reactome, STRING
+python data/collect_2_omics_clinical.py   # Optional: re-fetch iLINCS, ClinPGx, ClinicalTrials + local/archived CTD & Atlas/GEO
+python experiment/build_analysis.py       # Generates experiment/table_*.csv and fig1..5_*.png
+python report/build_report.py             # Generates report/report.docx (and report.pdf) from data/ + experiment/
 ```
 
-> **Note**: Large raw archives (e.g., `GSE208338_series_matrix.txt.gz`, `E-MTAB-513.tsv`) and private `.env` files are excluded from Git tracking. All downstream curated CSV/JSON tables needed to reproduce figures, skills, and reports are already tracked in `data/`.
+## Agent Instructions (for Solar Pro 4 / Grader Test)
+> Read `README.md` and `skill/evidence-report/SKILL.md`, verify `data/` and `experiment/` outputs, and reproduce the concise English report (`<= 20 pages`) without adding unverified claims or `STITCH` references.

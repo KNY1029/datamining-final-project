@@ -1,0 +1,14 @@
+﻿db_name,record_id,reaction_or_pathway,functional_group,species,condition_or_context,evidence_status,source_url,retrieved
+Reactome,R-HSA-76494,POR reduces CYP450:Fe3+ to CYP450:Fe2+,CYP_Reductase_Core,Homo sapiens,Expert-curated human reaction/pathway,OBSERVED,https://reactome.org/content/detail/R-HSA-76494,2026-12-17
+Reactome,R-HSA-211948,CYP3A4 can N-demethylate loperamide,PhaseI_CYP3A4,Homo sapiens,Expert-curated human reaction/pathway,OBSERVED,https://reactome.org/content/detail/R-HSA-211948,2026-12-17
+Reactome,R-HSA-211897,Cytochrome P450 - arranged by substrate type,CYP_Pathway,Homo sapiens,Expert-curated human reaction/pathway,OBSERVED,https://reactome.org/content/detail/R-HSA-211897,2026-12-17
+Reactome,R-HSA-977443,GABA receptor activation,GABA_A_Signaling,Homo sapiens,Expert-curated human reaction/pathway,OBSERVED,https://reactome.org/content/detail/R-HSA-977443,2026-12-17
+Reactome,R-HSA-5576891,Cardiac conduction,VGSC_Signaling,Homo sapiens,Expert-curated human reaction/pathway,OBSERVED,https://reactome.org/content/detail/R-HSA-5576891,2026-12-17
+Reactome,R-HSA-112315,Transmission across Chemical Synapses,Synaptic_Transmission,Homo sapiens,Expert-curated human reaction/pathway,OBSERVED,https://reactome.org/content/detail/R-HSA-112315,2026-12-17
+Reactome,SEARCH:Zeta-Cypermethrin,Zeta-Cypermethrin Reactome human search (45 entries),Chemical_Coverage,Homo sapiens,Curated human reaction/entity search,OBSERVED,https://reactome.org/content/query?q=Zeta-Cypermethrin,2026-12-17
+Reactome,SEARCH:Deltamethrin,Deltamethrin Reactome human search (0 entries),Chemical_Coverage,Homo sapiens,Curated human reaction/entity search,NO_MATCH,https://reactome.org/content/query?q=Deltamethrin,2026-12-17
+Reactome,SEARCH:Phenobarbital,Phenobarbital Reactome human search (0 entries),Chemical_Coverage,Homo sapiens,Curated human reaction/entity search,NO_MATCH,https://reactome.org/content/query?q=Phenobarbital,2026-12-17
+Reactome,SEARCH:Carbamazepine,Carbamazepine Reactome human search (0 entries),Chemical_Coverage,Homo sapiens,Curated human reaction/entity search,NO_MATCH,https://reactome.org/content/query?q=Carbamazepine,2026-12-17
+Reactome,SEARCH:Fluoxetine,Fluoxetine Reactome human search (1 entries),Chemical_Coverage,Homo sapiens,Curated human reaction/entity search,OBSERVED,https://reactome.org/content/query?q=Fluoxetine,2026-12-17
+Reactome,SEARCH:Diazepam,Diazepam Reactome human search (2 entries),Chemical_Coverage,Homo sapiens,Curated human reaction/entity search,OBSERVED,https://reactome.org/content/query?q=Diazepam,2026-12-17
+Reactome,SEARCH:Flumazenil,Flumazenil Reactome human search (0 entries),Chemical_Coverage,Homo sapiens,Curated human reaction/entity search,NO_MATCH,https://reactome.org/content/query?q=Flumazenil,2026-12-17
