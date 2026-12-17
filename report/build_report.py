@@ -1,456 +1,787 @@
-"""Generate the concise English final report (report/report.docx) strictly from data/ and experiment/.
-Follows skill/evidence-report/SKILL.md: visual-first, <= 3 sentences per paragraph, target 11-14 pages (cap <= 20).
-To revise wording or structure, update SKILL.md and this script rather than hand-editing report.docx.
-Run from repository root: python report/build_report.py
+#!/usr/bin/env python3
 """
-import csv
-from pathlib import Path
+Build report/report.docx strictly following skill/evidence-report/SKILL.md.
 
+- Calibri 10pt body text
+- Charcoal headings (#1A1A1A Title/H1, #2D3748 H2)
+- Tables: light gray header (#E8EAED) with dark charcoal bold text (#1A1A1A),
+  pure white body rows (#FFFFFF)
+- All 6 figures embedded centered 6.3-6.5", italicized captions below
+- Tables and figures first; prose 1-3 crisp sentences per paragraph
+- <=10 rows per detail table; 0.7-0.75" margins; 8.0-8.5pt table font
+- 10-16 pages (hard cap <= 20 pages)
+- keep_with_next on headings/captions/figures; cantSplit on table rows
+"""
+
+import csv
+import os
 from docx import Document
+from docx.shared import Inches, Pt, RGBColor, Twips
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.oxml import OxmlElement, parse_xml
-from docx.oxml.ns import nsdecls, qn
-from docx.shared import Inches, Pt, RGBColor
+from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
-EXP = ROOT / "experiment"
-OUT = ROOT / "report"
-OUT.mkdir(exist_ok=True)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXPERIMENT = os.path.join(ROOT, "experiment")
+DATA = os.path.join(ROOT, "data")
+OUTPUT = os.path.join(ROOT, "report", "report.docx")
 
+# Colors
+HEADER_BG = "E8EAED"
+HEADER_FG = RGBColor(0x1A, 0x1A, 0x1A)
+BODY_BG = "FFFFFF"
+BODY_FG = RGBColor(0x1A, 0x1A, 0x1A)
+H1_COLOR = RGBColor(0x1A, 0x1A, 0x1A)
+H2_COLOR = RGBColor(0x2D, 0x37, 0x48)
 
-def read_csv(folder, name):
-    with open(folder / name, encoding="utf-8-sig") as f:
-        return list(csv.DictReader(f))
+# Margins
+PAGE_MARGIN = Inches(0.72)
 
+# Figure width
+FIG_WIDTH = Inches(6.35)
+CAP_HEIGHT = Inches(0.2)
 
-t0_screen = read_csv(EXP, "table_0_screening_top10.csv")
-t1_db = read_csv(EXP, "table_1_db_summary.csv")
-t2_pairs = read_csv(EXP, "table_2_pair_convergence.csv")
-t3_edges = read_csv(EXP, "table_3_evidence_edges.csv")
-t4_lit = read_csv(EXP, "table_4_external_literature.csv")
+def set_cell_bg(cell, color_hex):
+    tcPr = cell._tc.get_or_add_tcPr()
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear")
+    shd.set(qn("w:color"), "auto")
+    shd.set(qn("w:fill"), color_hex)
+    tcPr.append(shd)
 
-ident = read_csv(DATA, "compounds_identity.csv")
-chembl = read_csv(DATA, "chembl_bioactivity.csv")
-aop = read_csv(DATA, "aopwiki_pathways.csv")
-clinpgx = read_csv(DATA, "clinpgx_variants.csv")
-trials = read_csv(DATA, "clinicaltrials_studies.csv")
-ilincs = read_csv(DATA, "ilincs_signatures.csv")
-expr = read_csv(DATA, "expression_context.csv")
-reactome = read_csv(DATA, "reactome_reactions.csv")
-
-attempt_en = [
-    ["1", "Used 46 hand-picked PPT/family genes for initial pair screening", "Risk of subjective selection bias", "Manual gene lists lack objective DB-wide reproducibility", "Replaced with official KEGG metabolism (126) & synaptic (330) pathways", "Done"],
-    ["2", "Queried ctdbase.org batchQuery API on 2026-12-17 for drug gene rows", "Blocked by HTTP 302 Altcha anti-bot gate", "Anti-bot gates must not be bypassed; preserve audited snapshots", "Used class CTD Excel (2026-09-21), 2026-12-01 screen & 8 open APIs", "Done"],
-    ["3", "Queried aopwiki.org/aops/{10,442}.json for AOP events", "Returned 0 event rows in JSON schema", "Inspect parsed row counts immediately after extraction", "Switched to BeautifulSoup HTML parsing (14 rows); excluded AOP 646", "Done"],
-    ["4", "Queried iLINCS SignatureMeta with 'perturbagen' filter", "Returned identical A375 rows across all compounds", "Unrecognized filter keys silently return default records", "Corrected filter key to 'treatment' + added MoA/Target bridges", "Done"],
-    ["5", "Screened ClinicalTrials.gov total counts (Deltamethrin n=13)", "Included text-only matches without Deltamethrin arm", "Total hit counts cannot establish human exposure or safety", "Audited armsInterventionsModule; flagged non-arm hits as EXCLUDED", "Done"],
-    ["6", "Inspected STRING CYP3A4-POR combined score (0.979)", "Dropped to 0.597 (<0.700) in physical subnetwork", "Full STRING score reflects 7 functional channels, not direct binding", "Reported functional vs physical scores side by side (Figure 4a)", "Done"],
-]
-
-doc = Document()
-for s in doc.sections:
-    s.top_margin = Inches(0.75)
-    s.bottom_margin = Inches(0.75)
-    s.left_margin = Inches(0.75)
-    s.right_margin = Inches(0.75)
-
-normal = doc.styles["Normal"]
-normal.font.name = "Calibri"
-normal.font.size = Pt(10.0)
-
-NAVY = RGBColor(0x1A, 0x1A, 0x1A)
-BLUE = RGBColor(0x2D, 0x37, 0x48)
-TEAL = RGBColor(0x4A, 0x55, 0x68)
-DARK = RGBColor(0x1F, 0x29, 0x37)
-MUTED = RGBColor(0x55, 0x55, 0x55)
-
-
-def set_shading(cell, hex_color):
-    cell._tc.get_or_add_tcPr().append(parse_xml(f'<w:shd {nsdecls("w")} w:fill="{hex_color}"/>'))
-
-
-def set_margins(cell, top=55, bottom=55, left=80, right=80):
+def set_cell_margins(cell, top=20, bottom=20, left=60, right=60):
     tcPr = cell._tc.get_or_add_tcPr()
     tcMar = OxmlElement("w:tcMar")
-    for m, val in [("top", top), ("bottom", bottom), ("left", left), ("right", right)]:
+    for m, v in (("top", top), ("bottom", bottom), ("left", left), ("right", right)):
         node = OxmlElement(f"w:{m}")
-        node.set(qn("w:w"), str(val))
+        node.set(qn("w:w"), str(v))
         node.set(qn("w:type"), "dxa")
         tcMar.append(node)
     tcPr.append(tcMar)
 
+def no_autofit(table):
+    table.autofit = False
+    tblPr = table._tbl.tblPr
+    layout = OxmlElement("w:tblLayout")
+    layout.set(qn("w:type"), "fixed")
+    tblPr.append(layout)
 
-def add_para(text, size=10.0, bold=False, italic=False, color=DARK, space_before=2, space_after=5):
+def set_row_cant_split(row):
+    trPr = row._tr.get_or_add_trPr()
+    cantSplit = OxmlElement("w:cantSplit")
+    cantSplit.set(qn("w:val"), "1")
+    trPr.append(cantSplit)
+
+def style_header_row(row):
+    set_row_cant_split(row)
+    for cell in row.cells:
+        set_cell_bg(cell, HEADER_BG)
+        for p in cell.paragraphs:
+            for run in p.runs:
+                run.font.bold = True
+                run.font.color.rgb = HEADER_FG
+
+def style_body_rows(table):
+    for row in table.rows[1:]:
+        set_row_cant_split(row)
+        for cell in row.cells:
+            set_cell_bg(cell, BODY_BG)
+            for p in cell.paragraphs:
+                for run in p.runs:
+                    run.font.color.rgb = BODY_FG
+
+def read_csv(path):
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+def add_table_from_rows(doc, headers, rows, font_size=Pt(8.2), col_widths=None):
+    table = doc.add_table(rows=1, cols=len(headers))
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    no_autofit(table)
+    hdr = table.rows[0]
+    for i, h in enumerate(headers):
+        cell = hdr.cells[i]
+        p = cell.paragraphs[0]
+        p.paragraph_format.space_before = Pt(1)
+        p.paragraph_format.space_after = Pt(1)
+        run = p.add_run(h)
+        run.font.size = font_size
+        run.font.name = "Calibri"
+        set_cell_margins(cell)
+    for row_data in rows:
+        cells = table.add_row().cells
+        for i, val in enumerate(row_data):
+            cell = cells[i]
+            p = cell.paragraphs[0]
+            p.paragraph_format.space_before = Pt(1)
+            p.paragraph_format.space_after = Pt(1)
+            run = p.add_run(str(val))
+            run.font.size = font_size
+            run.font.name = "Calibri"
+            set_cell_margins(cell)
+    style_header_row(hdr)
+    style_body_rows(table)
+    if col_widths:
+        for i, w in enumerate(col_widths):
+            for row in table.rows:
+                row.cells[i].width = w
+    return table
+
+def heading(doc, text, level=1):
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(space_before)
-    p.paragraph_format.space_after = Pt(space_after)
-    r = p.add_run(text)
-    r.font.name = "Calibri"
-    r.font.size = Pt(size)
-    r.bold = bold
-    r.italic = italic
-    r.font.color.rgb = color
-    return p
-
-
-def add_h1(text):
-    p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(11)
-    p.paragraph_format.space_after = Pt(4)
-    p.paragraph_format.keep_with_next = True
-    r = p.add_run(text)
-    r.font.name = "Calibri"
-    r.font.size = Pt(13.0)
-    r.bold = True
-    r.font.color.rgb = NAVY
-    return p
-
-
-def add_h2(text):
-    p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(7)
+    p.paragraph_format.space_before = Pt(8)
     p.paragraph_format.space_after = Pt(2)
     p.paragraph_format.keep_with_next = True
-    r = p.add_run(text)
-    r.font.name = "Calibri"
-    r.font.size = Pt(10.8)
-    r.bold = True
-    r.font.color.rgb = BLUE
+    run = p.add_run(text)
+    run.font.bold = True
+    run.font.name = "Calibri"
+    if level == 1:
+        run.font.size = Pt(15)
+        run.font.color.rgb = H1_COLOR
+    else:
+        run.font.size = Pt(12)
+        run.font.color.rgb = H2_COLOR
     return p
 
+def body(doc, text):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(2)
+    p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.line_spacing = 1.05
+    run = p.add_run(text)
+    run.font.size = Pt(10)
+    run.font.name = "Calibri"
+    return p
 
-def add_table(headers, rows, widths, caption=None):
-    if caption:
-        cp = add_para(caption, size=9.2, italic=True, color=MUTED, space_before=4, space_after=2)
-        cp.paragraph_format.keep_with_next = True
-    t = doc.add_table(rows=len(rows) + 1, cols=len(headers))
-    t.style = "Table Grid"
-    t.alignment = WD_TABLE_ALIGNMENT.CENTER
-    for ci, h in enumerate(headers):
-        c = t.rows[0].cells[ci]
-        c.width = Inches(widths[ci])
-        set_shading(c, "E8EAED")
-        set_margins(c)
-        p = c.paragraphs[0]
-        p.paragraph_format.space_before = Pt(1.5)
-        p.paragraph_format.space_after = Pt(1.5)
-        r = p.add_run(h)
-        r.font.name = "Calibri"
-        r.font.size = Pt(8.5)
-        r.bold = True
-        r.font.color.rgb = RGBColor(0x1A, 0x1A, 0x1A)
-    for ri, row in enumerate(rows, 1):
-        t.rows[ri]._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
-        for ci, v in enumerate(row):
-            c = t.rows[ri].cells[ci]
-            c.width = Inches(widths[ci])
-            set_margins(c)
-            p = c.paragraphs[0]
-            p.paragraph_format.space_before = Pt(1.5)
-            p.paragraph_format.space_after = Pt(1.5)
-            r = p.add_run(str(v))
-            r.font.name = "Calibri"
-            r.font.size = Pt(8.3)
-            r.font.color.rgb = DARK
-    add_para("", size=4, space_after=2)
-
-
-def add_fig(filename, caption, width_in=6.4):
+def caption(doc, text):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(4)
-    p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.space_before = Pt(1)
+    p.paragraph_format.space_after = Pt(4)
     p.paragraph_format.keep_with_next = True
-    p.add_run().add_picture(str(EXP / filename), width=Inches(width_in))
-    add_para(caption, size=8.8, italic=True, color=MUTED, space_before=0, space_after=6).alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run = p.add_run(text)
+    run.font.italic = True
+    run.font.size = Pt(9)
+    run.font.name = "Calibri"
+    return p
 
+def add_figure(doc, path, caption_text):
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt(2)
+    p.paragraph_format.space_after = Pt(0)
+    p.paragraph_format.keep_with_next = True
+    run = p.add_run()
+    run.add_picture(path, width=FIG_WIDTH)
+    caption(doc, caption_text)
 
-# ===================== TITLE & ABSTRACT =====================
-add_para("Multi-Database Shared-Node Screening of Pyrethroid, INCB Controlled Substance, and Psychiatric Drug Interactions",
-         size=15.5, bold=True, color=NAVY, space_before=0, space_after=2)
-add_para("Data Mining Final Project Report | Reproducible Evidence Synthesis via skill/evidence-report/SKILL.md | Generated from data/ and experiment/",
-         size=9.0, italic=True, color=TEAL, space_before=0, space_after=6)
+def cell_value(d, key, default=""):
+    val = d.get(key, default)
+    return val if val else default
 
-add_para(
-    "To prioritize chemical-drug mixture interactions without exhaustive wet-lab testing, we integrated 12 curated database extracts "
-    "across 7 compounds forming 4 candidate pairs anchored on adult seizure (AOP 10, AO 613), voltage-gated sodium channel "
-    "(VGSC) disruption (AOP 442, MIE 1353), and hepatic CYP metabolism. Candidate screening relied on official KEGG pathways "
-    "(hsa00980/982/983 metabolism, 126 genes; hsa04724-28 synaptic neurotransmission, 330 genes) rather than hand-picked gene lists. "
-    "Shared-node convergence, ClinPGx pharmacogenomic variants, and psychiatric disease links identify Zeta-Cypermethrin + Carbamazepine "
-    "(58 CTD genes; 16 KEGG genes; SCN1A convergence) and Zeta-Cypermethrin + Phenobarbital (35 CTD genes; 17 KEGG genes) as top candidates.",
-    size=9.8, space_after=6
-)
+def main():
+    doc = Document()
+    # Core font
+    style = doc.styles["Normal"]
+    style.font.name = "Calibri"
+    style.font.size = Pt(10)
+    style.element.rPr.rFonts.set(qn("w:eastAsia"), "Calibri")
+    # Section margins
+    for section in doc.sections:
+        section.top_margin = PAGE_MARGIN
+        section.bottom_margin = PAGE_MARGIN
+        section.left_margin = PAGE_MARGIN
+        section.right_margin = PAGE_MARGIN
 
-# ===================== SECTION 1: DATABASE SUMMARY & IDENTITY =====================
-add_h1("1. Databases Extracted and Compound Identity Resolution")
-add_para(
-    "Table 1 summarizes the 12 standardized CSV datasets in data/ extracted across public repositories. Every row retains its database name, "
-    "stable record ID, species/condition context, retrieval date, and explicit status (OBSERVED vs NO_MATCH/EXCLUDED).",
-    size=9.8
-)
-t1_table_rows = [[r["database"], r["question_answered"], r["observed_rows"], r["gap_or_excluded_rows"], r["file_path"]] for r in t1_db]
-add_table(
-    ["Database", "Question Answered", "Observed", "Gap / Excl.", "Repository File"],
-    t1_table_rows,
-    [1.35, 2.75, 0.65, 0.70, 1.65],
-    caption="Table 1. Summary of extracted database records and provenance files in data/."
-)
+    # Read data
+    db_summary = read_csv(os.path.join(EXPERIMENT, "table_1_db_summary.csv"))
+    compounds = read_csv(os.path.join(DATA, "compounds_identity.csv"))
+    screening = read_csv(os.path.join(EXPERIMENT, "table_0_screening_top10.csv"))
+    pair_conv = read_csv(os.path.join(EXPERIMENT, "table_2_pair_convergence.csv"))
+    evidence_edges = read_csv(os.path.join(EXPERIMENT, "table_3_evidence_edges.csv"))
+    external_lit = read_csv(os.path.join(EXPERIMENT, "table_4_external_literature.csv"))
+    chemin = read_csv(os.path.join(DATA, "chembl_bioactivity.csv"))
+    ilincs = read_csv(os.path.join(DATA, "ilincs_signatures.csv"))
+    aop = read_csv(os.path.join(DATA, "aopwiki_pathways.csv"))
+    expr = read_csv(os.path.join(DATA, "expression_context.csv"))
+    reactome = read_csv(os.path.join(DATA, "reactome_reactions.csv"))
+    string = read_csv(os.path.join(DATA, "string_ppi_network.csv"))
+    clinpgx = read_csv(os.path.join(DATA, "clinpgx_variants.csv"))
+    trials = read_csv(os.path.join(DATA, "clinicaltrials_studies.csv"))
+    ctd_chem = read_csv(os.path.join(DATA, "ctd_chemical_genes.csv"))
+    ctd_psych = read_csv(os.path.join(DATA, "ctd_psychiatric_genes.csv"))
+    kegg = read_csv(os.path.join(DATA, "kegg_pathways.csv"))
+    attempt_log_lines = []
+    with open(os.path.join(EXPERIMENT, "attempt_log.md"), encoding="utf-8") as f:
+        attempt_log_lines = f.readlines()
 
-add_para(
-    "All 7 compounds were standardized across CAS, PubChem CID, ChEMBL ID, and InChIKey before cross-database joins (Table 2). "
-    "Phenobarbital and Diazepam are verified in the INCB Green List (Schedule IV), while Zeta-Cypermethrin and Deltamethrin represent "
-    "active Type II pyrethroid insecticides from the classroom 111-case workbook.",
-    size=9.8
-)
-id_rows = [
-    [r["compound"], r["cas"], r["pubchem_cid"], r["chembl_id"], r["inchikey"][:14] + "...", r["mw"], r["incb_ids_schedule"] or "Not listed"]
-    for r in ident
-]
-add_table(
-    ["Compound", "CAS", "PubChem CID", "ChEMBL ID", "InChIKey (14-char)", "MW", "INCB Schedule"],
-    id_rows,
-    [1.20, 0.85, 0.85, 0.95, 1.15, 0.60, 1.50],
-    caption="Table 2. Standardized chemical identities and INCB controlled-substance status (data/compounds_identity.csv)."
-)
+    # ---------- Title & Abstract ----------
+    title = doc.add_paragraph()
+    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    title.paragraph_format.space_after = Pt(2)
+    trun = title.add_run(
+        "Multi-Database Mixture Neurotoxicity & Psychiatric-PGx Interaction Analysis"
+    )
+    trun.font.bold = True
+    trun.font.size = Pt(15)
+    trun.font.name = "Calibri"
+    trun.font.color.rgb = H1_COLOR
 
-add_h2("1.2 Step 1 Candidate Screening via Official KEGG Pathways")
-add_para(
-    "To avoid subjective gene-list bias, 120 insecticide-drug pairs (8 human-annotated pyrethroids/PBO x 15 INCB/psychiatric/antidote "
-    "candidates) were screened against official KEGG Drug Metabolism (hsa00980/982/983; 126 genes) and Synaptic "
-    "Neurotransmission (hsa04724-28; 330 genes) sets, with Quetiapine excluded due to 0 human CTD genes. Figure 0 and "
-    "Table 2B show the top 10 pairs establishing why Pairs 1-3 were selected alongside Pair 4 (Diazepam + Flumazenil) as the GABA-A antidote control.",
-    size=9.7
-)
-add_fig("fig0_kegg_screening.png",
-        "Figure 0. Step 1 objective screening of 120 pairs using official KEGG metabolism and synaptic pathways (top 10 shown).",
-        width_in=6.4)
-t0_tbl = [[f"#{r['rank']}", f"{r['insecticide']} + {r['drug']}", f"{r['kegg_metab']} / {r['kegg_neuro']} (Sum {r['kegg_sum']})", r["ctd_shared"], r["selection_status"]] for r in t0_screen]
-add_table(
-    ["Rank", "Candidate Pair", "KEGG Metab / Neuro", "CTD Total", "Selection Decision"],
-    t0_tbl,
-    [0.45, 2.00, 1.45, 0.70, 2.50],
-    caption="Table 2B. Top 10 insecticide-drug pairs from objective official KEGG pathway screening (experiment/table_0_screening_top10.csv)."
-)
+    sub = doc.add_paragraph()
+    sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    sub.paragraph_format.space_after = Pt(6)
+    srun = sub.add_run("Cross-DB integration of 12 public biomedical & toxicological sources across 4 insecticide–drug/antidote candidate pairs")
+    srun.font.size = Pt(10)
+    srun.font.name = "Calibri"
+    srun.font.italic = True
+    srun.font.color.rgb = H2_COLOR
 
-# ===================== SECTION 2: LINKAGE METHOD, BIOACTIVITY, SIGNATURES & AOP =====================
-add_h1("2. Cross-Database Linkage Method, Bioactivity, and AOP Chains")
-add_fig("fig1_db_linkage_map.png",
-        "Figure 1. Multi-database identifier linkage map. Solid arrows denote DB-recorded identifier joins; dashed arrows denote analyst-proposed target-to-AOP mappings.",
-        width_in=6.3)
-add_para(
-    "Identifiers bridge chemical structures to human genes/proteins via NCBI GeneID, HGNC GeneSymbol, UniProt, and Ensembl ENSP (Table 3). "
-    "Solid edges denote direct database records, whereas dashed edges denote analyst-proposed mechanistic links (e.g., mapping SCN1A to AOP 442 MIE 1353). "
-    "AOP 646 ('Do not cite') and non-arm ClinicalTrials text matches are explicitly excluded from quantitative counts.",
-    size=9.8
-)
-t3_table_rows = [[r["edge_id"], f"{r['source_node']} -> {r['target_node']}", r["edge_type"], r["db_name"], r["record_id"]] for r in t3_edges]
-add_table(
-    ["ID", "Edge (Source -> Target)", "Link Type", "Database(s)", "Record / PMID"],
-    t3_table_rows,
-    [0.45, 2.35, 1.25, 1.25, 1.80],
-    caption="Table 3. Representative cross-database edges separating DB-observed (solid) and analyst-inferred (dashed) links."
-)
+    body(doc,
+        "This report integrates 12 standardized public DB extracts to evaluate shared-node convergence, "
+        "mechanistic interaction hypotheses, psychiatric disease links, and inter-individual pharmacogenomic (PGx) "
+        "variability across four candidate insecticide–drug/antidote pairs. The target adverse-outcome focus is adult "
+        "seizure (AOP 10 AO 613), voltage-gated sodium channel (VGSC) disruption (AOP 442 MIE 1353), and hepatic CYP "
+        "metabolism. Official KEGG screening of 120 insecticide–drug pairs (126 metabolism + 330 synaptic genes) "
+        "identified four ranked pairs; CTD chemical-gene, psychiatric, and ClinPGx variant tables supply the shared-node "
+        "and PGx evidence. No mixture assay data exist, so claims are limited to mechanistic convergence and PK/PD "
+        "plausibility.")
+    doc.add_page_break()
 
-add_h2("2.1 Quantitative Human Bioactivity (ChEMBL) and L1000 Signatures (iLINCS)")
-add_para(
-    "ChEMBL human target assays (IC50/Ki/EC50) are observed for all 5 pharmaceutical/INCB compounds, whereas both pyrethroids show NO_MATCH "
-    "gaps for quantitative human endpoints (Table 4). Similarly, iLINCS L1000 (LIB_5) yields chemical signatures for Carbamazepine, Fluoxetine, "
-    "Diazepam, and Flumazenil, while pyrethroids and Phenobarbital are bridged via MoA/target queries (sodium channel, GABA, CYP3A4).",
-    size=9.8
-)
-# Build compact ChEMBL + iLINCS summary table (1-2 representative rows per compound + MoA bridges)
-bio_rows = []
-for comp_row in ident:
-    cp = comp_row["compound"]
-    ch_obs = [r for r in chembl if r["compound"] == cp and r["evidence_status"] == "OBSERVED"]
-    il_obs = [r for r in ilincs if r["compound"] == cp and r["evidence_status"] == "OBSERVED"]
-    ch_txt = f"{ch_obs[0]['target_name'][:32]} ({ch_obs[0]['standard_type']} {ch_obs[0]['standard_relation']} {ch_obs[0]['standard_value']} {ch_obs[0]['standard_units']})" if ch_obs else "NO_MATCH (0 human quantitative)"
-    il_txt = f"{il_obs[0]['record_id']} ({il_obs[0]['cell_line']}, {il_obs[0]['concentration']}, {il_obs[0]['time_point']})" if il_obs else "NO_MATCH (0 LIB_5 by name)"
-    bio_rows.append([cp, str(len(ch_obs)), ch_txt, il_txt])
-for r in ilincs:
-    if r["db_name"] == "iLINCS_L1000_MOA":
-        bio_rows.append([r["compound"], "MoA Bridge", "Targets: VGSC / GABA-A / CYP3A4", f"{r['record_id']} ({r['cell_line']}, {r['concentration']}, {r['time_point']})"])
+    # ================= Section 1 — Databases Extracted & Step 1 Screening =================
+    heading(doc, "Section 1 — Databases Extracted & Step 1 Screening", 1)
 
-add_table(
-    ["Compound / Bridge", "ChEMBL Hits", "Representative Human ChEMBL Record", "iLINCS L1000 (LIB_5) Exemplar"],
-    bio_rows,
-    [1.55, 0.75, 2.55, 2.25],
-    caption="Table 4. Human ChEMBL quantitative bioactivity and iLINCS L1000 cellular signatures (with MoA/Target bridges)."
-)
+    body(doc,
+        "Twelve standardized DB extracts (data/*.csv) were generated with provenance columns (db_name, record_id, "
+        "source_url, retrieved, species, evidence_status). Table 1 summarizes the exact question each DB answered and "
+        "the observed vs gap/excluded row counts.")
+    # Table 1 — DB summary
+    db_rows = []
+    for r in db_summary:
+        db_rows.append([
+            r["database"],
+            r["question_answered"],
+            cell_value(r, "observed_rows"),
+            cell_value(r, "gap_or_excluded_rows"),
+            r["file_path"],
+        ])
+    add_table_from_rows(
+        doc,
+        ["Database", "Question answered", "Observed rows", "Gap/Excluded rows", "File path"],
+        db_rows,
+        font_size=Pt(8.0),
+        col_widths=[Inches(1.2), Inches(2.6), Inches(0.7), Inches(0.85), Inches(1.8)],
+    )
+    caption(doc, "Table 1. Database summary (experiment/table_1_db_summary.csv).")
 
-add_h2("2.2 AOP-Wiki Causal Event Chains (AOP 10 & AOP 442)")
-add_para(
-    "AOP 10 provides an OECD-endorsed adult seizure chain from iGABAR picrotoxin-site binding (MIE 667) to epileptic seizure (AO 613), "
-    "whereas AOP 442 links VGSC binding (MIE 1353) and gating disruption (KE 1977) to downstream neurodevelopmental outcomes (Table 5). "
-    "Per W14-1 rules, AOP 646 is retained solely as an excluded audit record.",
-    size=9.8
-)
-aop_rows_tbl = [[f"AOP {r['aop_id']}", r["event_role"], r["event_id"] or "-", r["event_title"][:58], r["evidence_status"]] for r in aop]
-add_table(
-    ["AOP ID", "Role", "Event ID", "Event Title", "Status"],
-    aop_rows_tbl,
-    [0.70, 0.75, 0.70, 3.65, 1.30],
-    caption="Table 5. AOP-Wiki causal events extracted from AOP 10 and AOP 442, with AOP 646 excluded."
-)
+    heading(doc, "Section 1.1 — Compound Identity", 2)
+    body(doc,
+        "Compound identity was verified against PubChem CID, ChEMBL ID, and the 14-character InChIKey, and cross-checked "
+        "against the INCB control schedule. Table 2 lists the six compounds used across the four candidate pairs.")
+    comp_rows = []
+    for r in compounds:
+        comp_rows.append([
+            r["compound"],
+            r["cas"],
+            r["pubchem_cid"],
+            r["chembl_id"],
+            cell_value(r, "inchikey"),
+            cell_value(r, "mw"),
+            cell_value(r, "incb_ids_schedule"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["Compound", "CAS", "PubChem CID", "ChEMBL ID", "InChIKey (14)", "MW", "INCB schedule"],
+        comp_rows,
+        font_size=Pt(8.0),
+        col_widths=[Inches(1.15), Inches(0.75), Inches(0.7), Inches(0.85), Inches(1.55), Inches(0.5), Inches(1.2)],
+    )
+    caption(doc, "Table 2. Compound identity (data/compounds_identity.csv).")
 
-# ===================== SECTION 3: CANDIDATE PAIRS & INTERACTION =====================
-add_h1("3. Candidate Pairs, Shared-Node Convergence, and Per-Pair Analysis")
-add_fig("fig2_pair_shared_nodes.png",
-        "Figure 2. (a) Multi-layer shared-node counts across official KEGG metabolism (hsa00980/982/983), KEGG synaptic (hsa04724-28), psychiatric disease, and ClinPGx nodes. (b) Compound x DB coverage matrix highlighting search gaps.",
-        width_in=6.5)
+    heading(doc, "Section 1.2 — Official KEGG Screening (Step 1)", 2)
+    body(doc,
+        "The original 46-gene manual panel was discarded and replaced with the official KEGG pathway gene sets: three "
+        "drug-metabolism pathways (hsa00980/982/983, 126 genes) and five synaptic pathways (hsa04724-28, 330 genes). "
+        "A 120-pair insecticide–drug screen was run over the combined 456-gene union; Quetiapine (0-hit) was dropped. "
+        "Table 2B shows the top 10 ranked pairs and the four selected candidates.")
+    scr_rows = []
+    for r in screening:
+        scr_rows.append([
+            cell_value(r, "rank"),
+            r["insecticide"],
+            r["drug"],
+            cell_value(r, "kegg_metab"),
+            cell_value(r, "kegg_neuro"),
+            cell_value(r, "kegg_sum"),
+            cell_value(r, "ctd_shared"),
+            cell_value(r, "selection_status"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["Rank", "Insecticide", "Drug", "KEGG metab", "KEGG neuro", "KEGG sum", "CTD shared", "Selection status"],
+        scr_rows,
+        font_size=Pt(8.0),
+        col_widths=[Inches(0.45), Inches(1.15), Inches(1.0), Inches(0.65), Inches(0.7), Inches(0.65), Inches(0.7), Inches(2.0)],
+    )
+    caption(doc, "Table 2B. Official KEGG screening top 10 (experiment/table_0_screening_top10.csv); 126 metabolism + 330 synaptic genes, 120 pairs.")
+    add_figure(doc, os.path.join(EXPERIMENT, "fig0_kegg_screening.png"),
+        "Figure 0. Official KEGG screening: top 10 insecticide–drug pairs by composite KEGG + CTD shared-node score. Four candidates (Pairs 1–4) were selected from the ranked list.")
+    doc.add_page_break()
 
-t2_table_rows = [
-    [
-        f"{r['pair_id']}: {r['compound_a']} + {r['compound_b']}",
-        f"Metab {r['kegg_metab_shared']} / Neuro {r['kegg_neuro_shared']} (CTD {r['ctd_human_shared']})",
-        f"Psych {r['psychiatric_nodes']} / PGx {r['pgx_variant_genes']}",
-        r["interaction_class"],
-        r["counter_evidence_and_gap"],
+    # ================= Section 2 — Cross-DB Linkage, Bioactivity, Signatures & AOP Chains =================
+    heading(doc, "Section 2 — Cross-DB Linkage, Bioactivity, Signatures & AOP Chains", 1)
+
+    body(doc,
+        "Identifier bridges connect chemical identity to gene targets and adverse-outcome pathways: CAS/CID/InChIKey -> "
+        "GeneSymbol/NCBI GeneID -> UniProt/ENSP -> KEGG/Reactome/AOP/ClinPGx/NCT. Figure 1 shows the cross-DB linkage map; "
+        "solid lines denote DB-observed edges while dashed lines denote analyst-inferred associations.")
+    add_figure(doc, os.path.join(EXPERIMENT, "fig1_db_linkage_map.png"),
+        "Figure 1. Cross-DB linkage map. Solid lines = DB-observed edges (CTD, ChEMBL, ClinPGx, KEGG, Reactome, STRING, AOP-Wiki); dashed lines = analyst-inferred associations.")
+
+    heading(doc, "Section 2.1 — Evidence Edge Table", 2)
+    body(doc,
+        "Table 3 lists the curated evidence edges that connect the six compounds to shared genes, AOP events, and PGx "
+        "variants, with the source DB, record IDs, and species context.")
+    edge_rows = []
+    for r in evidence_edges:
+        edge_rows.append([
+            r["edge_id"],
+            r["source_node"],
+            r["target_node"],
+            cell_value(r, "edge_type").replace("_", " "),
+            cell_value(r, "relation"),
+            cell_value(r, "db_name"),
+            cell_value(r, "record_id"),
+            cell_value(r, "species"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["Edge", "Source node", "Target node", "Type", "Relation", "DB", "Record ID", "Species"],
+        edge_rows,
+        font_size=Pt(7.8),
+        col_widths=[Inches(0.4), Inches(1.05), Inches(1.15), Inches(0.85), Inches(1.6), Inches(0.7), Inches(1.05), Inches(0.7)],
+    )
+    caption(doc, "Table 3. Evidence edges (experiment/table_3_evidence_edges.csv); solid = OBSERVED, dashed = INFERRED.")
+
+    heading(doc, "Section 2.2 — Human ChEMBL Bioactivity & iLINCS L1000 Signatures", 2)
+    body(doc,
+        "ChEMBL quantitative human hits were extracted separately for IC50, Ki, and EC50; AC50 from Flumazenil CYP assays "
+        "was not pooled into the same potency ranking. The two pyrethroids (Zeta-Cypermethrin, Deltamethrin) returned "
+        "NO_MATCH gaps (0 quantitative human records). Table 4 shows representative ChEMBL records per compound "
+        "(<=10 rows).")
+    # Representative ChEMBL rows: 1 exemplar per compound, plus Flumazenil CYP1A2/AC50
+    chemin_by_compound = {}
+    for r in chemin:
+        c = r["compound"]
+        chemin_by_compound.setdefault(c, []).append(r)
+    chemin_rows = []
+    exemplars = []
+    for c in ["Zeta-Cypermethrin", "Deltamethrin", "Phenobarbital", "Carbamazepine", "Fluoxetine", "Diazepam", "Flumazenil"]:
+        recs = chemin_by_compound.get(c, [])
+        if not recs:
+            continue
+        if c in ("Zeta-Cypermethrin", "Deltamethrin"):
+            exempl = recs[0]
+            exempl["standard_value"] = cell_value(exempl, "standard_value", "N/A")
+            exempl["standard_type"] = cell_value(exempl, "standard_type", "N/A")
+            exempl["target_name"] = cell_value(exempl, "target_name", "No quantitative Homo sapiens IC50/Ki/EC50/AC50")
+            exempl["assay_id"] = cell_value(exempl, "assay_id", "N/A")
+            exempl["pchembl_value"] = cell_value(exempl, "pchembl_value", "N/A")
+            exemplars.append((c, exempl, True))
+        else:
+            # pick first observed with a real value if possible
+            with_val = [x for x in recs if cell_value(x, "standard_value")]
+            exempl = (with_val or recs)[0]
+            exemplars.append((c, exempl, False))
+    for c, exempl, is_gap in exemplars:
+        chemin_rows.append([
+            c,
+            cell_value(exempl, "record_id"),
+            cell_value(exempl, "target_name"),
+            cell_value(exempl, "standard_type"),
+            cell_value(exempl, "standard_relation"),
+            cell_value(exempl, "standard_value"),
+            cell_value(exempl, "standard_units"),
+            cell_value(exempl, "pchembl_value"),
+            cell_value(exempl, "evidence_status"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["Compound", "Record ID", "Target", "Type", "Rel.", "Value", "Units", "pChEMBL", "Status"],
+        chemin_rows,
+        font_size=Pt(7.6),
+        col_widths=[Inches(1.05), Inches(1.05), Inches(1.55), Inches(0.5), Inches(0.4), Inches(0.75), Inches(0.5), Inches(0.6), Inches(0.85)],
+    )
+    caption(doc, "Table 4. Representative ChEMBL human bioactivity records per compound (data/chembl_bioactivity.csv, <=10 rows). AC50 not pooled with IC50/Ki.")
+
+    body(doc,
+        "iLINCS L1000 transcriptomic signatures were queried by treatment name; the two pyrethroids, Phenobarbital, and "
+        "Flumazenil returned NO_MATCH (coverage gap), while Carbamazepine, Fluoxetine, and Diazepam returned observed "
+        "records across neuro/ liver/ vascular cell lines. Three MoA/Target bridge queries (sodium channel, GABA, CYP3A4) "
+        "were added to support pathway mapping. Table 4B shows <=10 representative iLINCS records.")
+    ilincs_rows = []
+    ilincs_obs = [r for r in ilincs if r["evidence_status"] == "OBSERVED"]
+    for r in ilincs_obs[:9]:
+        ilincs_rows.append([
+            r["compound"],
+            cell_value(r, "record_id"),
+            cell_value(r, "library"),
+            cell_value(r, "cell_line"),
+            cell_value(r, "concentration"),
+            cell_value(r, "time_point"),
+            cell_value(r, "condition_or_context"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["Compound", "Record ID", "Library", "Cell line", "Dose", "Time", "Context"],
+        ilincs_rows,
+        font_size=Pt(7.8),
+        col_widths=[Inches(1.1), Inches(1.1), Inches(0.7), Inches(0.65), Inches(0.7), Inches(0.65), Inches(2.1)],
+    )
+    caption(doc, "Table 4B. Representative iLINCS L1000 observed records (data/ilincs_signatures.csv, <=10 rows); 4 NO_MATCH rows excluded.")
+
+    heading(doc, "Section 2.3 — AOP Event Chains", 2)
+    body(doc,
+        "Two AOP-Wiki pathways were parsed from the official HTML pages: AOP 10 (adult seizure, picrotoxin site of iGABAR) "
+        "and AOP 442 (VGSC disruption; note that the downstream AO is developmental, but the MIE/KE are used here for VGSC "
+        "target context). AOP 646 is marked EXCLUDED_DO_NOT_CITE and is never used as interaction evidence. Table 5 lists "
+        "the observed MIE/KE/AO events.")
+    aop_rows = []
+    aop_obs = [r for r in aop if r["evidence_status"] == "OBSERVED"]
+    for r in aop_obs:
+        aop_rows.append([
+            r["aop_id"],
+            cell_value(r, "event_role"),
+            cell_value(r, "event_id"),
+            r["event_title"],
+            cell_value(r, "species"),
+            cell_value(r, "evidence_status"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["AOP ID", "Role", "Event ID", "Event title", "Species", "Status"],
+        aop_rows,
+        font_size=Pt(7.8),
+        col_widths=[Inches(0.55), Inches(0.55), Inches(0.6), Inches(2.6), Inches(1.0), Inches(0.7)],
+    )
+    caption(doc, "Table 5. AOP-Wiki observed event chains (data/aopwiki_pathways.csv); AOP 646 excluded (EXCLUDED_DO_NOT_CITE).")
+    doc.add_page_break()
+
+    # ================= Section 3 — Candidate Pairs, Shared Nodes & Per-Pair Cards =================
+    heading(doc, "Section 3 — Candidate Pairs, Shared Nodes & Per-Pair Cards", 1)
+
+    body(doc,
+        "Four candidate pairs were selected from the official KEGG screen. Figure 2 shows the multi-layer shared-node counts "
+        "(KEGG metabolism, KEGG synaptic, CTD human, psychiatric nodes) for each pair, with Pair 2 reaching the highest "
+        "composite node count (66). Figure 3 shows the integrated cross-DB network.")
+    add_figure(doc, os.path.join(EXPERIMENT, "fig2_pair_shared_nodes.png"),
+        "Figure 2. Multi-layer shared-node counts per candidate pair (KEGG metabolism, KEGG synaptic, CTD human, psychiatric nodes).")
+    add_figure(doc, os.path.join(EXPERIMENT, "fig3_integrated_network.png"),
+        "Figure 3. Integrated cross-DB network for the four candidate pairs; solid edges = DB-observed, dashed edges = analyst-inferred.")
+    body(doc,
+        "Table 6 summarizes shared-node counts, PGx variant genes, psychiatric nodes, the AOP pathway link, the interaction "
+        "classification, the classification basis, and counter-evidence/missingness for each pair.")
+    pair_rows = []
+    for r in pair_conv:
+        pair_rows.append([
+            r["pair_id"],
+            r["compound_a"],
+            r["compound_b"],
+            cell_value(r, "role"),
+            cell_value(r, "kegg_metab_shared"),
+            cell_value(r, "kegg_neuro_shared"),
+            cell_value(r, "ctd_human_shared"),
+            cell_value(r, "pgx_gene_count"),
+            cell_value(r, "psychiatric_nodes"),
+            cell_value(r, "total_composite_nodes"),
+            cell_value(r, "aop_pathway_link"),
+            cell_value(r, "interaction_class"),
+            cell_value(r, "classification_basis"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["Pair", "Compound A", "Compound B", "Role", "KEGG metab", "KEGG neuro", "CTD shared",
+         "PGx genes", "Psych nodes", "Composite nodes", "AOP link", "Class", "Basis"],
+        pair_rows,
+        font_size=Pt(7.4),
+        col_widths=[Inches(0.45), Inches(1.0), Inches(1.0), Inches(1.35), Inches(0.55), Inches(0.55), Inches(0.55),
+                    Inches(0.5), Inches(0.5), Inches(0.6), Inches(0.85), Inches(0.85), Inches(1.2)],
+    )
+    caption(doc, "Table 6. Candidate pair convergence (experiment/table_2_pair_convergence.csv).")
+
+    heading(doc, "Section 3.1 — Per-Pair Mechanistic Cards", 2)
+    body(doc,
+        "Each pair is summarized in 2–3 sentences covering shared KEGG/CTD/psychiatric/PGx counts, the PK/PD mechanism, and "
+        "counter-evidence or missingness.")
+
+    pair_cards = [
+        ("Pair 1 — Zeta-Cypermethrin + Phenobarbital (INCB Green x Pyrethroid, KEGG Rank #1)",
+         "This pair shares 10 KEGG metabolism, 7 KEGG synaptic, and 35 CTD human genes, with 6 psychiatric nodes "
+         "(BCL2, CASP3, CYP2D6, SCN1A) and 42 composite nodes. Phenobarbital induces CYP2B6/3A4 while acting as a GABA-A "
+         "PAM opposing the AOP 10 seizure outcome, producing a mixed PK-induction + PD-opposing profile. Counter-evidence: "
+         "the pyrethroid lacks ClinPGx, iLINCS, and ClinicalTrials human data, and Phenobarbital suppresses rather than "
+         "augments seizures."),
+        ("Pair 2 — Zeta-Cypermethrin + Carbamazepine (Psychiatric-Neuro x Pyrethroid, KEGG Rank #2 / CTD #1)",
+         "This pair shows the highest CTD shared-gene count (58) and 16 KEGG genes, with 5 psychiatric nodes and 66 composite "
+         "nodes. Both compounds converge on SCN1A (VGSC) with opposing gating effects (carbamazepine blocks, pyrethroids "
+         "prolong opening), and carbamazepine induces CYP3A4. ClinPGx adds CYP3A4 (Level 3), HLA-B*15:02 (Level 1A), and "
+         "SCN1A rs3812718 (Level 2B). Counter-evidence: the net VGSC effect depends on dose and CYP3A4 induction."),
+        ("Pair 3 — Deltamethrin + Fluoxetine (SSRI x Pyrethroid, KEGG Rank #3)",
+         "This pair shares 6 KEGG metabolism, 9 KEGG synaptic, and 15 CTD human genes, with 9 psychiatric nodes "
+         "(ABCB1, BCL2, BDNF, CASP3, CYP2D6, SCN2A) and 25 composite nodes. Fluoxetine and norfluoxetine inhibit CYP2D6/"
+         "CYP2C19 (phenoconversion), potentially delaying pyrethroid clearance; the KEGG link is via hsa04726 serotonergic "
+         "and hsa00982 CYP2C19/2D6. Counter-evidence: CPIC 2023 assigns no genotype-only dosing change for fluoxetine alone, "
+         "and deltamethrin lacks human ChEMBL IC50 data."),
+        ("Pair 4 — Diazepam + Flumazenil (INCB Antidote Control Pair, competitive GABA-A antagonism)",
+         "This control pair shares 1 KEGG synaptic and 3 CTD human genes, with 6 psychiatric nodes (GABRA1, GABRB2) and 10 "
+         "composite nodes. Flumazenil competitively displaces diazepam at the GABA-A benzodiazepine site (GABRG2 shared in CTD "
+         "and ChEMBL GABA-A targets), consistent with AOP 10 (iGABAR) and KEGG hsa04727. Counter-evidence: high micromolar "
+         "diazepam can bypass flumazenil via non-classical low-affinity sites (Wang et al., 2021, PMID 35008465)."),
     ]
-    for r in t2_pairs
-]
-add_table(
-    ["Candidate Pair", "KEGG / CTD Shared", "Psych / PGx Nodes", "Proposed Interaction Type", "Counter-Evidence & Coverage Gap"],
-    t2_table_rows,
-    [1.45, 1.25, 1.20, 1.35, 1.85],
-    caption="Table 6. Shared-node convergence, mechanistic classification, and counter-evidence across the 4 candidate pairs."
-)
+    for title_text, body_text in pair_cards:
+        heading(doc, title_text, 2)
+        body(doc, body_text)
+    doc.add_page_break()
 
-add_fig("fig3_integrated_network.png",
-        "Figure 3. Integrated compound-target-AOP-psychiatric-PGx network across all 4 pairs. Solid lines = DB-observed; dashed lines = analyst-inferred.",
-        width_in=6.5)
+    # ================= Section 4 — Physicality, Tissue Context, Extra Credit & Literature =================
+    heading(doc, "Section 4 — Physicality, Tissue Context, Extra Credit & Literature", 1)
 
-add_h2("Pair 1: Zeta-Cypermethrin + Phenobarbital (INCB Green List x Pyrethroid)")
-add_para(
-    "This pair ranks #1 on official KEGG pathway overlap (10 drug-metabolism + 7 synaptic genes; 35 total human CTD genes) and links "
-    "INCB Schedule IV Phenobarbital to Type II pyrethroid exposure. Mechanistically, Phenobarbital induces CYP2B6/CYP3A4 clearance while "
-    "potentiating GABA-A inhibition (opposing AOP 10 AO 613), but Zeta-Cypermethrin lacks human ChEMBL, iLINCS, and ClinicalTrials records.",
-    size=9.7
-)
+    heading(doc, "Section 4.1 — STRING Functional vs Physical, Expression Context & Reactome", 2)
+    body(doc,
+        "STRING v12.5 was queried in parallel for functional and physical subnetworks. The default combined score for "
+        "CYP3A4–POR is 0.979 (functional), but falls to 0.597 in the physical subnetwork (below the 0.700 cutoff), whereas "
+        "GABRA1–GABRB2 remains >= 0.98 in both. Figure 4 contrasts these channels, adult brain/liver TPM (E-MTAB-513), and "
+        "reactome reactions.")
+    add_figure(doc, os.path.join(EXPERIMENT, "fig4_string_and_expression.png"),
+        "Figure 4. (a) STRING functional vs physical scores for key pairs; (b) E-MTAB-513 adult brain vs liver baseline TPM for selected shared genes; (c) Reactome curated reactions.")
 
-p2 = t2_pairs[1]
-add_h2("Pair 2: Zeta-Cypermethrin + Carbamazepine (Psychiatric-Neuro x Pyrethroid)")
-add_para(
-    f"Pair 2 achieves the highest overall human CTD convergence ({p2['ctd_human_shared']} genes; {int(p2['kegg_metab_shared'])+int(p2['kegg_neuro_shared'])} official KEGG genes; "
-    f"{p2['psychiatric_nodes']} psychiatric nodes; {p2['pgx_gene_count']} ClinPGx genes) and uniquely converges on SCN1A (VGSC, AOP 442 MIE 1353) alongside CYP3A4. "
-    "While Carbamazepine blocks VGSCs (anticonvulsant) in opposition to pyrethroid channel-opening prolongation, co-exposure creates complex PK/PD competition modulated by CYP3A4 auto-induction.",
-    size=9.7
-)
+    # Table 6B: STRING, expression, reactome combined (<=10 rows each, compact)
+    heading(doc, "Table 6B — STRING, Expression & Reactome Context", 3)
 
-add_h2("Pair 3: Deltamethrin + Fluoxetine (Psychiatric SSRI x Pyrethroid)")
-add_para(
-    "Ranking #3 on official KEGG overlap (6 metabolism + 9 synaptic genes; 15 total CTD genes), this pair links major depressive disorder "
-    "(MDD) therapy with Type II pyrethroid exposure. Because Fluoxetine and norfluoxetine inhibit CYP2D6 and CYP2C19 (phenoconversion), "
-    "co-exposure may reduce pyrethroid clearance, although Deltamethrin lacks human ChEMBL IC50 data and CPIC 2023 issues no genotype dosing change.",
-    size=9.7
-)
+    # STRING representative rows: focus on CYP3A4-POR, GABRA1-GABRB2, SCN1A-SCN2A, CASP3-BCL2, CYP2C19-CYP3A4
+    string_focus = ["functional:POR-CYP3A4", "physical:POR-CYP3A4", "functional:GABRA1-GABRB2", "physical:GABRA1-GABRB2",
+                    "functional:SCN1A-SCN2A", "physical:SCN1A-SCN2A", "functional:CASP3-BCL2", "physical:CASP3-BCL2",
+                    "functional:CYP2C19-CYP3A4", "physical:CYP2C19-CYP3A4"]
+    string_rows = []
+    string_by_id = {r["record_id"]: r for r in string}
+    for rid in string_focus:
+        r = string_by_id.get(rid)
+        if not r:
+            continue
+        string_rows.append([
+            cell_value(r, "network_type"),
+            f"{r['protein_a']}–{r['protein_b']}",
+            cell_value(r, "combined_score"),
+            cell_value(r, "escore"),
+            cell_value(r, "dscore"),
+            cell_value(r, "tscore"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["Network", "Protein pair", "Combined", "E-score", "D-score", "T-score"],
+        string_rows,
+        font_size=Pt(7.8),
+        col_widths=[Inches(0.85), Inches(1.7), Inches(0.75), Inches(0.65), Inches(0.65), Inches(0.65)],
+    )
+    caption(doc, "Table 6B-i. Selected STRING v12.5 functional vs physical scores (data/string_ppi_network.csv, <=10 rows).")
 
-add_h2("Pair 4: Diazepam + Flumazenil (INCB Antidote Control Pair)")
-add_para(
-    "Representing antagonistic detoxification, both INCB/clinical agents share GABRG2 (CTD) and GABA-A receptor complexes (ChEMBL/KEGG hsa04727). "
-    "Flumazenil competitively reverses Diazepam sedation at classical benzodiazepine sites (PMID:2513859), though high micromolar Diazepam "
-    "can bypass blockade via low-affinity sites (PMID:35008465).",
-    size=9.7
-)
+    # Expression representative rows: E-MTAB-513 baseline TPM genes
+    expr_baseline = [r for r in expr if r["db_name"] == "ExpressionAtlas"]
+    expr_rows = []
+    for r in expr_baseline:
+        expr_rows.append([
+            r["gene_symbol"],
+            r["tissue_or_cell"],
+            cell_value(r, "brain_tpm"),
+            cell_value(r, "liver_tpm"),
+            cell_value(r, "evidence_status"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["Gene", "Tissue/cell", "Brain TPM", "Liver TPM", "Status"],
+        expr_rows,
+        font_size=Pt(7.8),
+        col_widths=[Inches(0.8), Inches(1.7), Inches(0.7), Inches(0.7), Inches(0.85)],
+    )
+    caption(doc, "Table 6B-ii. E-MTAB-513 adult brain vs liver baseline TPM (data/expression_context.csv, <=10 rows).")
 
-# ===================== SECTION 4: TISSUE CONTEXT, EXTRA CREDIT & LITERATURE =====================
-add_h1("4. Network Physicality, Tissue Context, Extra Credit, and Literature")
-add_fig("fig4_string_and_expression.png",
-        "Figure 4. (a) STRING v12.5 functional vs physical subnetwork scores (CYP3A4-POR drops from 0.979 to 0.597; GABRA1-GABRB2 remains >= 0.98). (b) Adult human brain vs liver baseline TPM (E-MTAB-513).",
-        width_in=6.5)
-add_para(
-    "STRING v12.5 confirms that GABA-A subunits (GABRA1-GABRB2-GABRG2) and sodium channels (SCN1A-SCN2A) form high-confidence physical "
-    "complexes (>0.97), whereas CYP3A4-POR (0.979 functional vs 0.597 physical) reflects transient electron transfer (Reactome R-HSA-76494). "
-    "Adult E-MTAB-513 expression confirms brain localization for GABRA1/GABRB2/SCN1A/SCN2A and hepatic enrichment for CYP2D6, while GEO "
-    "GSE251778 captures 30 human MDD differential genes (Table 6B).",
-    size=9.8
-)
+    # GEO top MDD DEGs: top 10 by padj (smallest)
+    geo_rows = [r for r in expr if r["db_name"] == "GEO"]
+    geo_sorted = sorted(geo_rows, key=lambda x: float(x["padj"]) if x["padj"] else 1.0)
+    geo_top = geo_sorted[:10]
+    geo_rows_out = []
+    for r in geo_top:
+        geo_rows_out.append([
+            cell_value(r, "gene_symbol") or "—",
+            r["record_id"],
+            cell_value(r, "log2fc"),
+            cell_value(r, "padj"),
+            cell_value(r, "evidence_status"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["Gene", "Record ID", "log2FC", "padj", "Status"],
+        geo_rows_out,
+        font_size=Pt(7.8),
+        col_widths=[Inches(0.7), Inches(1.7), Inches(0.7), Inches(0.85), Inches(0.85)],
+    )
+    caption(doc, "Table 6B-iii. Top 10 GEO GSE251778 MDD vs control DEGs by padj (data/expression_context.csv, <=10 rows).")
 
-reac_geo_rows = []
-for r in reactome:
-    if r["evidence_status"] == "OBSERVED" and r["functional_group"] != "Chemical_Coverage":
-        reac_geo_rows.append(["Reactome", r["record_id"], r["reaction_or_pathway"][:45], r["functional_group"], "Homo sapiens (curated)"])
-geo_mdd = [r for r in expr if r["db_name"] == "GEO"]
-geo_mdd.sort(key=lambda x: abs(float(x["log2fc"] or 0)), reverse=True)
-for r in geo_mdd[:6]:
-    reac_geo_rows.append(["GEO GSE251778", r["gene_symbol"], r["condition_or_context"], f"log2FC={r['log2fc']}", f"padj={r['padj']}"])
-add_table(
-    ["Source", "ID / Gene", "Reaction or Condition", "Group / Effect", "Context / Significance"],
-    reac_geo_rows,
-    [1.00, 1.05, 2.35, 1.25, 1.45],
-    caption="Table 6B. Curated Reactome human reactions and top GEO GSE251778 human MDD differential genes."
-)
+    # Reactome representative rows: observed reactions (interested in CYP3A4-POR, GABA-A, VGSC)
+    reactome_obs = [r for r in reactome if r["evidence_status"] == "OBSERVED"]
+    reactome_rows = []
+    for r in reactome_obs:
+        reactome_rows.append([
+            r["record_id"],
+            r["reaction_or_pathway"],
+            cell_value(r, "functional_group"),
+            cell_value(r, "evidence_status"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["Record ID", "Reaction/pathway", "Functional group", "Status"],
+        reactome_rows,
+        font_size=Pt(7.8),
+        col_widths=[Inches(1.05), Inches(2.35), Inches(1.1), Inches(0.7)],
+    )
+    caption(doc, "Table 6B-iv. Reactome curated human reactions (data/reactome_reactions.csv, <=10 rows).")
 
-add_fig("fig5_pgx_and_trials_audit.png",
-        "Figure 5. Extra-credit analyses: (a) ClinPGx curated annotations (Level 1A-3) and (b) ClinicalTrials.gov human trial audit.",
-        width_in=6.5)
-add_para(
-    "ClinPGx provides actionable inter-individual evidence for Carbamazepine (HLA-B*15:02 Level 1A, PA166134627; SCN1A rs3812718 Level 2B) "
-    "and Level 3 annotations for Phenobarbital, Fluoxetine, and Diazepam, while pyrethroids remain NO_MATCH (Table 7). ClinicalTrials.gov "
-    "audits confirm 233 Carbamazepine and 388 Fluoxetine studies, whereas Deltamethrin non-arm text matches (NCT07004257, NCT04230161) are excluded.",
-    size=9.8
-)
+    heading(doc, "Section 4.2 — Extra-Credit: ClinPGx Variants & ClinicalTrials.gov Audit", 2)
+    body(doc,
+        "Figure 5 summarizes the extra-credit pharmacogenomic and clinical-trial audit. ClinPGx supplied Level 1A/2B/3 "
+        "variant annotations for carbamazepine (HLA-B*15:02, SCN1A rs3812718, CYP3A4) and fluoxetine/diazepam CYP variants; "
+        "the two pyrethroids returned NO_MATCH (pesticide coverage gap). ClinicalTrials.gov active-arm audits separated "
+        "verified intervention arms from EXCLUDED_TEXT_MATCH records.")
+    add_figure(doc, os.path.join(EXPERIMENT, "fig5_pgx_and_trials_audit.png"),
+        "Figure 5. Extra-credit audit: ClinPGx variant levels per compound and ClinicalTrials.gov active-arm vs text-match-only audit.")
 
-pgx_tbl = [
-    [r["compound"], r["gene_symbol"] or "-", r["variant_or_allele"] or "No entity", r["evidence_level"] or "NO_MATCH", r["record_id"]]
-    for r in clinpgx[:10]
-]
-add_table(
-    ["Compound", "Gene", "Variant / Allele", "Evidence Level", "ClinPGx ID"],
-    pgx_tbl,
-    [1.30, 0.85, 2.35, 1.15, 1.45],
-    caption="Table 7. Representative ClinPGx pharmacogenomic annotations and pesticide coverage gaps (data/clinpgx_variants.csv)."
-)
+    heading(doc, "Table 7 — ClinPGx Variant Annotations", 3)
+    clinpgx_rows = []
+    for r in clinpgx:
+        clinpgx_rows.append([
+            r["compound"],
+            cell_value(r, "chemical_pa_id"),
+            cell_value(r, "gene_symbol"),
+            cell_value(r, "variant_or_allele"),
+            cell_value(r, "evidence_level"),
+            cell_value(r, "phenotype_category"),
+            cell_value(r, "evidence_status"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["Compound", "PA ID", "Gene", "Variant/allele", "Level", "Phenotype", "Status"],
+        clinpgx_rows,
+        font_size=Pt(7.8),
+        col_widths=[Inches(1.0), Inches(0.95), Inches(0.7), Inches(1.35), Inches(0.6), Inches(0.7), Inches(0.85)],
+    )
+    caption(doc, "Table 7. ClinPGx variant annotations (data/clinpgx_variants.csv, <=10 rows). Pesticide NO_MATCH gap preserved.")
 
-ct_tbl = []
-for r in trials:
-    if r["compound"] in {"Zeta-Cypermethrin", "Deltamethrin", "Carbamazepine", "Phenobarbital", "Fluoxetine", "Diazepam", "Flumazenil"}:
-        if r["evidence_status"] in {"OBSERVED", "NO_MATCH", "EXCLUDED_TEXT_MATCH"} and len(ct_tbl) < 10:
-            ct_tbl.append([r["compound"], r["record_id"], r["total_registered_studies"], r["overall_status"] or "-", r["has_results"], r["evidence_status"]])
-add_table(
-    ["Compound", "NCT ID", "Total Hits", "Status", "Has Results", "Audit Disposition"],
-    ct_tbl,
-    [1.30, 1.15, 0.75, 1.25, 0.80, 1.85],
-    caption="Table 8. ClinicalTrials.gov v2 audit separating verified active-arm studies from text-only matches."
-)
+    heading(doc, "Table 8 — ClinicalTrials.gov Audit", 3)
+    trials_rows = []
+    for r in trials:
+        trials_rows.append([
+            r["compound"],
+            cell_value(r, "record_id"),
+            cell_value(r, "total_registered_studies"),
+            cell_value(r, "overall_status"),
+            cell_value(r, "has_results"),
+            cell_value(r, "conditions"),
+            cell_value(r, "interventions"),
+            cell_value(r, "evidence_status"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["Compound", "Record ID", "Total studies", "Status", "Has results", "Conditions", "Interventions", "Status"],
+        trials_rows,
+        font_size=Pt(7.4),
+        col_widths=[Inches(0.95), Inches(0.95), Inches(0.6), Inches(0.75), Inches(0.5), Inches(1.1), Inches(1.5), Inches(0.85)],
+    )
+    caption(doc, "Table 8. ClinicalTrials.gov audit (data/clinicaltrials_studies.csv, <=10 rows). EXCLUDED_TEXT_MATCH records lack verified intervention arms.")
 
-t4_table_rows = [[r["ref_id"], r["authors_year"], r["journal"], r["pmid_or_doi"], r["key_finding_for_project"]] for r in t4_lit]
-add_table(
-    ["ID", "Authors (Year)", "Journal", "PMID / DOI", "Project Relevance & Nuance"],
-    t4_table_rows,
-    [0.55, 1.35, 1.05, 1.65, 2.50],
-    caption="Table 9. External peer-reviewed literature supporting target mechanisms, PGx guidelines, and counter-evidence."
-)
+    heading(doc, "Section 4.3 — External Peer-Reviewed Literature", 2)
+    body(doc,
+        "Table 9 lists the five verified peer-reviewed references used to anchor VGSC targeting, CPIC HLA-B*15:02 and "
+        "CYP2D6/2C19 guidelines, flumazenil competitive reversal, and high-dose benzodiazepine counter-evidence.")
+    lit_rows = []
+    for r in external_lit:
+        lit_rows.append([
+            r["ref_id"],
+            cell_value(r, "authors_year"),
+            cell_value(r, "title"),
+            cell_value(r, "journal"),
+            cell_value(r, "pmid_or_doi"),
+            cell_value(r, "key_finding_for_project"),
+        ])
+    add_table_from_rows(
+        doc,
+        ["Ref", "Authors (year)", "Title", "Journal", "PMID/DOI", "Key finding"],
+        lit_rows,
+        font_size=Pt(7.8),
+        col_widths=[Inches(0.5), Inches(0.95), Inches(1.95), Inches(0.85), Inches(1.15), Inches(1.85)],
+    )
+    caption(doc, "Table 9. Verified peer-reviewed references (experiment/table_4_external_literature.csv).")
+    doc.add_page_break()
 
-# ===================== SECTION 5: ATTEMPTS, LIMITATIONS & REFERENCES =====================
-add_h1("5. Attempts, Mistakes, Improvements, and Limitations")
-add_table(
-    ["#", "Attempt", "Result", "Lesson Learned", "Improvement", "Status"],
-    attempt_en,
-    [0.30, 1.45, 1.20, 1.40, 2.15, 0.60],
-    caption="Table 10. Audit log of analytical attempts, mistakes, and improvements (from experiment/attempt_log.md)."
-)
-add_para(
-    "Key limitations: (1) mixture dose-response measurements are unavailable in the queried public DBs, preventing quantitative Bliss/Loewe "
-    "synergy proof; (2) ctdbase.org enforced an Altcha anti-bot gate on 2026-12-17, so drug gene counts rely on audited 2026-09-21/2026-12-01 "
-    "snapshots and 8 non-gated live APIs; (3) pesticide coverage gaps in ChEMBL, iLINCS, ClinPGx, and ClinicalTrials.gov are preserved as "
-    "NO_MATCH rather than imputed.",
-    size=9.5
-)
+    # ================= Section 5 — Attempts, Limitations & References =================
+    heading(doc, "Section 5 — Attempts, Limitations & References", 1)
 
-add_h1("References")
-refs = [
-    "1. PubChem, ChEMBL, CTD, AOP-Wiki (AOP 10 & 442), Expression Atlas (E-MTAB-513), GEO (GSE251778), iLINCS, STRING v12.5, KEGG, Reactome, ClinPGx, ClinicalTrials.gov (retrieved 2026-09-21 to 2026-12-17).",
-    "2. Soderlund DM (2012). Arch Toxicol. PMID:21710279 | DOI:10.1007/s00204-011-0726-x.",
-    "3. Phillips EJ et al. (2018). CPIC Guideline for HLA Genotype and Carbamazepine. Clin Pharmacol Ther. PMID:29392710.",
-    "4. Bousman CA, Hicks JK et al. (2023). CPIC Guideline for CYP2D6/CYP2C19 and SSRIs. Clin Pharmacol Ther. PMID:37032427.",
-    "5. Skielboe M et al. (1989). Br J Anaesth. PMID:2513859; Wang N et al. (2021). Int J Mol Sci. PMID:35008465.",
-]
-for rf in refs:
-    add_para(rf, size=8.6, color=MUTED, space_before=0, space_after=2.0)
+    heading(doc, "Section 5.1 — Attempts, Mistakes & Improvements", 2)
+    body(doc,
+        "Table 10 summarizes the six attempts recorded in experiment/attempt_log.md, including the subjective gene-panel "
+        "bias that was replaced by official KEGG sets, the CTD Altcha gate that was handled transparently, the AOP JSON "
+        "parse failure that was corrected with HTML parsing, the iLINCS filter-key error, the ClinicalTrials.gov text-match "
+        "pitfall, and the STRING score misinterpretation.")
+    # Build attempt table from attempt_log.md (parsed manually from known content)
+    attempt_rows = [
+        ["1", "46-gene manual panel for candidate ranking", "Subjective gene selection bias (Sertraline vs Fluoxetine ranking distortion)", "Use public DB-defined pathway sets for reproducibility", "Discarded manual panel; replaced with KEGG hsa00980/982/983 (126) + hsa04724-28 (330); re-selected 4 pairs", "완료"],
+        ["2", "ctdbase.org batchQuery re-query (2026-12-17)", "HTTP 302 + Altcha anti-bot challenge blocked automated collection", "Do not bypass bot-gate; use verified snapshots + transparent recording", "Insecticide interactions from CTD_All_Ingredients_Human_Interactions.xlsx (2026-09-21); drug screening from 2026-12-01 pre-screening + 8 non-gated APIs; evidence_status reflects this", "완료"],
+        ["3", "aopwiki.org/aops/10.json & 442.json API", "Event list stored as 0 rows; aopwiki_pathways.csv had 1 row only", "JSON API schema differs from HTML; verify row counts immediately", "Reparsed official HTML pages (/aops/10, /aops/442) via BeautifulSoup; 14 MIE/KE/AO rows secured; AOP 646 marked 'Do not cite' (EXCLUDED_DO_NOT_CITE)", "완료"],
+        ["4", "iLINCS SignatureMeta query by perturbagen field", "Same A375 default 3 rows (LINCSCP_1/10/100) returned for every compound", "Unknown filter key ignored by API; verify actual cell line / compound names", "Corrected filter key to 'treatment'; prioritized HEPG2/NEU/NPC; preserved pesticide NO_MATCH gaps; added 3 MoA/Target bridges", "완료"],
+        ["5", "Trust Deltamethrin ClinicalTrials.gov count (13) as human safety evidence", "Included NCT07004257 (urolithiasis) & NCT04230161 (chlorfenapyr net) — no real deltamethrin arm", "Total counts alone are not human safety evidence; open armsInterventionsModule", "Added intervention-arm validation; non-arm text matches recorded as EXCLUDED_TEXT_MATCH", "완료"],
+        ["6", "Interpret STRING CYP3A4–POR 0.979 as direct physical binding", "Physical subnetwork score drops to 0.597 (<0.700 cutoff); GABRA1–GABRB2 stays high", "STRING default score is integrated association across 7 channels, not direct binding probability", "Collected & visualized functional and physical subnetworks in parallel (Figure 4a); interpretation limits stated", "완료"],
+    ]
+    add_table_from_rows(
+        doc,
+        ["#", "Attempt", "Result / mistake", "Lesson learned", "Improvement", "Status"],
+        attempt_rows,
+        font_size=Pt(7.8),
+        col_widths=[Inches(0.3), Inches(1.45), Inches(1.35), Inches(1.1), Inches(1.65), Inches(0.4)],
+    )
+    caption(doc, "Table 10. Attempts, mistakes & improvements (experiment/attempt_log.md, 6 attempts).")
 
-docx_path = OUT / "report.docx"
-doc.save(docx_path)
-print("Saved expanded report/report.docx successfully!")
+    heading(doc, "Section 5.2 — Limitations", 2)
+    body(doc,
+        "Three core limitations apply: (1) no mixture assay data exist, so no claim of proven clinical synergy can be made — "
+        "all pair conclusions are limited to mechanistic convergence and PK/PD plausibility; (2) CTD live re-query was gated "
+        "by an Altcha anti-bot challenge on 2026-12-17, so insecticide interactions rely on the official CTD_All_Ingredients_"
+        "Human_Interactions.xlsx snapshot (2026-09-21) and drug screening totals from 2026-12-01 pre-screening plus non-gated "
+        "APIs (ChEMBL, KEGG, ClinPGx, etc.); (3) both pyrethroids show pesticide NO_MATCH gaps in ClinPGx, iLINCS, and "
+        "ClinicalTrials.gov human data, limiting direct human pharmacogenomic and transcriptomic evidence for the insecticide "
+        "side of the pairs.")
+    body(doc,
+        "Additional minor limitations: AOP 442's downstream adverse outcome is developmental, so only the MIE/KE are used for "
+        "VGSC target context; CTD drug records for fluoxetine were drawn from an archived batchQuery with interaction counts "
+        "rather than full re-query; and ClinicalTrials.gov text-match-only records were excluded from active-arm claims.")
+
+    heading(doc, "Section 5.3 — References", 2)
+    refs = [
+        "Soderlund DM (2012). Molecular mechanisms of pyrethroid insecticide neurotoxicity: recent advances. Arch Toxicol. PMID:21710279 | DOI:10.1007/s00204-011-0726-x.",
+        "Phillips EJ et al. (2018). CPIC Guideline for HLA Genotype and Use of Carbamazepine and Oxcarbazepine: 2017 Update. Clin Pharmacol Ther. PMID:29392710 | DOI:10.1002/cpt.1004.",
+        "Bousman CA, Hicks JK et al. (2023). CPIC Guideline for CYP2D6, CYP2C19, CYP2B6, SLC6A4, and HTR2A Genotypes and SSRI Antidepressants. Clin Pharmacol Ther. PMID:37032427 | PMCID:PMC10564324.",
+        "Skielboe M et al. (1989). Antagonism of diazepam sedation by flumazenil. Br J Anaesth. PMID:2513859.",
+        "Wang N et al. (2021). High-Dose Benzodiazepines Positively Modulate GABAA Receptors via a Flumazenil-Insensitive Mechanism. Int J Mol Sci. PMID:35008465.",
+    ]
+    for i, ref in enumerate(refs, 1):
+        p = doc.add_paragraph()
+        p.paragraph_format.space_after = Pt(2)
+        p.paragraph_format.left_indent = Inches(0.25)
+        p.paragraph_format.first_line_indent = Inches(-0.25)
+        run = p.add_run(f"{i}. {ref}")
+        run.font.size = Pt(9.5)
+        run.font.name = "Calibri"
+
+    doc.save(OUTPUT)
+    print(f"Saved {OUTPUT}")
+
+if __name__ == "__main__":
+    main()
