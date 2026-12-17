@@ -35,7 +35,7 @@ context_window: max
 
 # 4. Page Budget & Style Rules (Target 11-14 Pages, Hard Cap <= 20 Pages)
 - **Language**: English only for `report/report.docx` and `report/report.pdf`.
-- **Visual-first compression**: Place tables and `matplotlib` figures first; limit prose interpretation to **1-3 crisp sentences per paragraph**.
+- **Visual-first compression**: Embed **ALL 6 figures** (`experiment/fig0_kegg_screening.png` through `fig5_pgx_and_trials_audit.png`; verify `embedded image count == 6` before finishing), place tables and figures first, and limit prose interpretation to **1-3 crisp sentences per paragraph**.
 - **Required detail tables**: Include Step 1 official KEGG screening (`table_0_screening_top10.csv`, `fig0_kegg_screening.png`), compound identity (`compounds_identity.csv`), representative human ChEMBL & iLINCS records, AOP 10/442 event chains, per-pair mechanistic cards (Pairs 1-4), Reactome & GEO GSE251778 MDD evidence, and ClinPGx/ClinicalTrials extra-credit audit tables so no extracted DB evidence is omitted.
 - **Table row cap (CRITICAL for <= 20p)**: Never dump full raw CSVs into Word tables (e.g., do NOT print all 43 ChEMBL rows, 38 expression rows, or 33 CTD disease rows). Cap every detail table at **<= 10 representative rows** (1-2 exemplars per compound or top differential hits), use `0.70"-0.75"` page margins and `8.0-8.5pt` table font, and keep total PDF length strictly **10-16 pages (hard cap <= 20 pages)**.
 - **Page budget**: Title/Abstract/DB Summary & Step 1 Screening (3p) | Identity, Linkage, ChEMBL/iLINCS & AOP Chains (3p) | 4-Pair Results & Per-Pair Cards (2-3p) | Reactome/GEO/STRING Context, Extra Credit (ClinPGx/Trials) & Literature (3p) | Attempts/Mistakes, Limitations & References (2p).
