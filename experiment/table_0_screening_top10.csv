@@ -1,0 +1,11 @@
+﻿rank,insecticide,drug,kegg_metab,kegg_neuro,kegg_sum,ctd_shared,selection_status
+1,Zeta-Cypermethrin,Phenobarbital,10,7,17,35,SELECTED (Pair 1: INCB Green x Pyrethroid)
+2,Deltamethrin,Phenobarbital,10,7,17,25,Not selected (covered by Rank 1 Phenobarbital)
+3,Zeta-Cypermethrin,Carbamazepine,7,9,16,58,SELECTED (Pair 2: Max CTD & SCN1A match)
+4,Deltamethrin,Carbamazepine,9,7,16,31,Not selected (covered by Rank 3 Carbamazepine)
+5,Deltamethrin,Fluoxetine,6,9,15,15,SELECTED (Pair 3: Top SSRI antidepressant)
+6,Permethrin,Phenobarbital,10,3,13,30,Not selected (Phenobarbital represented in Rank 1)
+7,Deltamethrin,Clozapine,7,6,13,18,Alternative antipsychotic candidate
+8,Zeta-Cypermethrin,Fluoxetine,6,6,12,18,Not selected (Fluoxetine represented in Rank 5)
+9,Deltamethrin,Sertraline,5,7,12,15,Not selected (lower KEGG neuro than Fluoxetine)
+10,Permethrin,Carbamazepine,7,4,11,49,Not selected (Permethrin is W8-2 class exemplar)

@@ -25,5 +25,10 @@ python experiment/build_analysis.py       # Generates experiment/table_*.csv and
 python report/build_report.py             # Generates report/report.docx (and report.pdf) from data/ + experiment/
 ```
 
-## Agent Instructions (for Solar Pro 4 / Grader Test)
-> Read `README.md` and `skill/evidence-report/SKILL.md`, verify `data/` and `experiment/` outputs, and reproduce the concise English report (`<= 20 pages`) without adding unverified claims or `STITCH` references.
+## Reproducibility Settings & Agent Instructions (for Omx / Solar Pro 4)
+- **Recommended Model**: `solar-pro4` (`upstage/solar-pro4`)
+- **Recommended Reasoning Effort**: `medium` (compatible with `high`/`max`)
+- **Context Window**: `max`
+
+> **Grader Reproducibility Prompt**:
+> "Read `README.md` and `skill/evidence-report/SKILL.md` in this repository. Verify `data/` and `experiment/` (run `python experiment/build_analysis.py` if needed), and generate a concise English final report (`report/report.docx`, <= 20 pages) strictly following `SKILL.md`. Do not fabricate numbers or mention discontinued chemical-protein databases."

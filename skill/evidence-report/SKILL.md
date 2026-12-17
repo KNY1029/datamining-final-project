@@ -1,6 +1,9 @@
 ---
 name: evidence-report
 description: Audit multi-database evidence in data/ and experiment/, verify provenance and solid/dashed link rules, and generate a concise (<= 20 pages, target 10-12 pages) reproducible English final report in report/.
+recommended_model: solar-pro4
+reasoning_effort: medium
+context_window: max
 ---
 
 # 1. Repository Discovery (Run First)
@@ -33,8 +36,8 @@ description: Audit multi-database evidence in data/ and experiment/, verify prov
 # 4. Page Budget & Style Rules (Target 11-14 Pages, Hard Cap <= 20 Pages)
 - **Language**: English only for `report/report.docx` and `report/report.pdf`.
 - **Visual-first compression**: Place tables and `matplotlib` figures first; limit prose interpretation to **1-3 crisp sentences per paragraph**.
-- **Required detail tables**: Include compound identity (`compounds_identity.csv`), representative human ChEMBL & iLINCS records, AOP 10/442 event chains, per-pair mechanistic cards (Pairs 1-4), and ClinPGx/ClinicalTrials extra-credit audit tables so no extracted DB evidence is omitted.
-- **Page budget**: Title/Abstract/DB Summary & Identity (2p) | Linkage, ChEMBL/iLINCS & AOP Chains (3p) | 4-Pair Results & Per-Pair Cards (3-4p) | Tissue Context, Extra Credit (Psychiatric & ClinPGx/Trials) & Literature (3p) | Attempts/Mistakes, Limitations & References (2p).
+- **Required detail tables**: Include Step 1 official KEGG screening (`table_0_screening_top10.csv`, `fig0_kegg_screening.png`), compound identity (`compounds_identity.csv`), representative human ChEMBL & iLINCS records, AOP 10/442 event chains, per-pair mechanistic cards (Pairs 1-4), Reactome & GEO GSE251778 MDD evidence, and ClinPGx/ClinicalTrials extra-credit audit tables so no extracted DB evidence is omitted.
+- **Page budget**: Title/Abstract/DB Summary & Step 1 Screening (3p) | Identity, Linkage, ChEMBL/iLINCS & AOP Chains (3p) | 4-Pair Results & Per-Pair Cards (2-3p) | Reactome/GEO/STRING Context, Extra Credit (ClinPGx/Trials) & Literature (3p) | Attempts/Mistakes, Limitations & References (2p).
 - **No hype**: State only what the CSVs and verified literature support. Never claim proven clinical synergy without mixture assay data.
 
 # 5. Output & Reproducibility Loop

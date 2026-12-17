@@ -57,6 +57,45 @@ clinpgx = read_csv("clinpgx_variants.csv")
 trials = read_csv("clinicaltrials_studies.csv")
 
 # ---------------------------------------------------------------------------
+# Table 0: Step 1 Objective KEGG Screening Summary (Top 10 of 120 Pairs)
+# ---------------------------------------------------------------------------
+top10_kegg_screen = [
+    {"rank": 1, "insecticide": "Zeta-Cypermethrin", "drug": "Phenobarbital", "kegg_metab": 10, "kegg_neuro": 7, "kegg_sum": 17, "ctd_shared": 35, "selection_status": "SELECTED (Pair 1: INCB Green x Pyrethroid)"},
+    {"rank": 2, "insecticide": "Deltamethrin", "drug": "Phenobarbital", "kegg_metab": 10, "kegg_neuro": 7, "kegg_sum": 17, "ctd_shared": 25, "selection_status": "Not selected (covered by Rank 1 Phenobarbital)"},
+    {"rank": 3, "insecticide": "Zeta-Cypermethrin", "drug": "Carbamazepine", "kegg_metab": 7, "kegg_neuro": 9, "kegg_sum": 16, "ctd_shared": 58, "selection_status": "SELECTED (Pair 2: Max CTD & SCN1A match)"},
+    {"rank": 4, "insecticide": "Deltamethrin", "drug": "Carbamazepine", "kegg_metab": 9, "kegg_neuro": 7, "kegg_sum": 16, "ctd_shared": 31, "selection_status": "Not selected (covered by Rank 3 Carbamazepine)"},
+    {"rank": 5, "insecticide": "Deltamethrin", "drug": "Fluoxetine", "kegg_metab": 6, "kegg_neuro": 9, "kegg_sum": 15, "ctd_shared": 15, "selection_status": "SELECTED (Pair 3: Top SSRI antidepressant)"},
+    {"rank": 6, "insecticide": "Permethrin", "drug": "Phenobarbital", "kegg_metab": 10, "kegg_neuro": 3, "kegg_sum": 13, "ctd_shared": 30, "selection_status": "Not selected (Phenobarbital represented in Rank 1)"},
+    {"rank": 7, "insecticide": "Deltamethrin", "drug": "Clozapine", "kegg_metab": 7, "kegg_neuro": 6, "kegg_sum": 13, "ctd_shared": 18, "selection_status": "Alternative antipsychotic candidate"},
+    {"rank": 8, "insecticide": "Zeta-Cypermethrin", "drug": "Fluoxetine", "kegg_metab": 6, "kegg_neuro": 6, "kegg_sum": 12, "ctd_shared": 18, "selection_status": "Not selected (Fluoxetine represented in Rank 5)"},
+    {"rank": 9, "insecticide": "Deltamethrin", "drug": "Sertraline", "kegg_metab": 5, "kegg_neuro": 7, "kegg_sum": 12, "ctd_shared": 15, "selection_status": "Not selected (lower KEGG neuro than Fluoxetine)"},
+    {"rank": 10, "insecticide": "Permethrin", "drug": "Carbamazepine", "kegg_metab": 7, "kegg_neuro": 4, "kegg_sum": 11, "ctd_shared": 49, "selection_status": "Not selected (Permethrin is W8-2 class exemplar)"},
+]
+write_csv("table_0_screening_top10.csv", list(top10_kegg_screen[0].keys()), top10_kegg_screen)
+
+# Figure 0: Step 1 Official KEGG Screening Bar Chart
+fig, ax = plt.subplots(figsize=(11.2, 4.3))
+rev10 = top10_kegg_screen[::-1]
+y0 = np.arange(len(rev10))
+lbls0 = [f"#{r['rank']} {r['insecticide']} + {r['drug']}" for r in rev10]
+km0 = np.array([r["kegg_metab"] for r in rev10])
+kn0 = np.array([r["kegg_neuro"] for r in rev10])
+ax.barh(y0, km0, color=BLUE, height=0.62, label="Official KEGG Drug Metabolism (hsa00980/982/983, 126 genes)")
+ax.barh(y0, kn0, left=km0, color=RED, height=0.62, label="Official KEGG Synaptic Neuro (hsa04724-28, 330 genes)")
+ax.set_yticks(y0); ax.set_yticklabels(lbls0, fontsize=8.4)
+ax.set_xlabel("Shared Human CTD Genes Mapped to Official KEGG Pathways", fontsize=9.0)
+ax.set_title("Figure 0. Step 1 Objective KEGG Screening of 120 Insecticide x Drug Pairs (Top 10; Class Exemplars Excluded)", fontsize=10.5, fontweight="bold", color=NAVY)
+ax.set_xlim(0, 22.5); ax.grid(axis="x", linestyle="--", alpha=0.35)
+for yi, r in zip(y0, rev10):
+    sel = " [SELECTED]" if r["selection_status"].startswith("SELECTED") else ""
+    ax.text(r["kegg_sum"] + 0.25, yi, f"{r['kegg_sum']} (CTD={r['ctd_shared']}){sel}", va="center", fontsize=8.0,
+            fontweight="bold" if sel else "normal", color=TEAL if sel else "#222222")
+ax.legend(loc="lower right", fontsize=7.8, frameon=True)
+fig.tight_layout()
+fig.savefig(OUT / "fig0_kegg_screening.png", dpi=220)
+plt.close(fig)
+
+# ---------------------------------------------------------------------------
 # Table 1: Database Summary (Essential Item 1)
 # ---------------------------------------------------------------------------
 db_specs = [

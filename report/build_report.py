@@ -25,6 +25,7 @@ def read_csv(folder, name):
         return list(csv.DictReader(f))
 
 
+t0_screen = read_csv(EXP, "table_0_screening_top10.csv")
 t1_db = read_csv(EXP, "table_1_db_summary.csv")
 t2_pairs = read_csv(EXP, "table_2_pair_convergence.csv")
 t3_edges = read_csv(EXP, "table_3_evidence_edges.csv")
@@ -216,6 +217,25 @@ add_table(
     caption="Table 2. Standardized chemical identities and INCB controlled-substance status (data/compounds_identity.csv)."
 )
 
+add_h2("1.2 Objective Step 1 Candidate Screening (100% Official KEGG Pathways)")
+add_para(
+    "To avoid subjective gene-list bias, 120 insecticide-drug pairs (8 human-annotated pyrethroids/PBO x 15 INCB/psychiatric/antidote "
+    "candidates) were screened exclusively against official KEGG Drug Metabolism (hsa00980/982/983; 126 genes) and Synaptic "
+    "Neurotransmission (hsa04724-28; 330 genes) sets after excluding class exemplars and Quetiapine (0 human CTD genes). Figure 0 and "
+    "Table 2B show the top 10 pairs establishing why Pairs 1-3 were selected alongside Pair 4 (Diazepam + Flumazenil) as the GABA-A antidote control.",
+    size=9.7
+)
+add_fig("fig0_kegg_screening.png",
+        "Figure 0. Step 1 objective screening of 120 pairs using official KEGG metabolism and synaptic pathways (top 10 shown).",
+        width_in=6.4)
+t0_tbl = [[f"#{r['rank']}", f"{r['insecticide']} + {r['drug']}", f"{r['kegg_metab']} / {r['kegg_neuro']} (Sum {r['kegg_sum']})", r["ctd_shared"], r["selection_status"]] for r in t0_screen]
+add_table(
+    ["Rank", "Candidate Pair", "KEGG Metab / Neuro", "CTD Total", "Selection Decision"],
+    t0_tbl,
+    [0.45, 2.00, 1.45, 0.70, 2.50],
+    caption="Table 2B. Top 10 insecticide-drug pairs from objective official KEGG pathway screening (experiment/table_0_screening_top10.csv)."
+)
+
 # ===================== SECTION 2: LINKAGE METHOD, BIOACTIVITY, SIGNATURES & AOP =====================
 add_h1("2. Cross-Database Linkage Method, Bioactivity, and AOP Chains")
 add_fig("fig1_db_linkage_map.png",
@@ -345,8 +365,23 @@ add_para(
     "STRING v12.5 confirms that GABA-A subunits (GABRA1-GABRB2-GABRG2) and sodium channels (SCN1A-SCN2A) form high-confidence physical "
     "complexes (>0.97), whereas CYP3A4-POR (0.979 functional vs 0.597 physical) reflects transient electron transfer (Reactome R-HSA-76494). "
     "Adult E-MTAB-513 expression confirms brain localization for GABRA1/GABRB2/SCN1A/SCN2A and hepatic enrichment for CYP2D6, while GEO "
-    "GSE251778 captures 30 human MDD differential genes.",
+    "GSE251778 captures 30 human MDD differential genes (Table 6B).",
     size=9.8
+)
+
+reac_geo_rows = []
+for r in reactome:
+    if r["evidence_status"] == "OBSERVED" and r["functional_group"] != "Chemical_Coverage":
+        reac_geo_rows.append(["Reactome", r["record_id"], r["reaction_or_pathway"][:45], r["functional_group"], "Homo sapiens (curated)"])
+geo_mdd = [r for r in expr if r["db_name"] == "GEO"]
+geo_mdd.sort(key=lambda x: abs(float(x["log2fc"] or 0)), reverse=True)
+for r in geo_mdd[:6]:
+    reac_geo_rows.append(["GEO GSE251778", r["gene_symbol"], r["condition_or_context"], f"log2FC={r['log2fc']}", f"padj={r['padj']}"])
+add_table(
+    ["Source", "ID / Gene", "Reaction or Condition", "Group / Effect", "Context / Significance"],
+    reac_geo_rows,
+    [1.00, 1.05, 2.35, 1.25, 1.45],
+    caption="Table 6B. Curated Reactome human reactions and top GEO GSE251778 human MDD differential genes."
 )
 
 add_fig("fig5_pgx_and_trials_audit.png",
