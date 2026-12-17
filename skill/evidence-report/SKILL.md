@@ -41,6 +41,27 @@ context_window: max
 - **Page budget**: Title/Abstract/DB Summary & Step 1 Screening (3p) | Identity, Linkage, ChEMBL/iLINCS & AOP Chains (3p) | 4-Pair Results & Per-Pair Cards (2-3p) | Reactome/GEO/STRING Context, Extra Credit (ClinPGx/Trials) & Literature (3p) | Attempts/Mistakes, Limitations & References (2p).
 - **No hype**: State only what the CSVs and verified literature support. Never claim proven clinical synergy without mixture assay data.
 
-# 5. Output & Reproducibility Loop
+# 5. Section-by-Section Paragraph & Content Blueprint
+Follow this exact structure when generating `report/report.docx`:
+- **Title & Abstract** (1 paragraph, <= 4 sentences): State the target adverse-outcome focus first (adult seizure `AOP 10 AO 613`, VGSC disruption `AOP 442 MIE 1353`, hepatic `CYP` metabolism), then summarize the 12 DB extracts, 100% official KEGG screening, and top-ranked candidate pairs.
+- **Section 1 — Databases Extracted & Step 1 Screening**:
+  - *Paragraph 1 + Table 1*: Summarize `experiment/table_1_db_summary.csv` (question answered, observed vs gap/excluded rows, file path).
+  - *Paragraph 2 + Table 2*: Summarize `data/compounds_identity.csv` (CAS, PubChem CID, ChEMBL ID, 14-char InChIKey, MW, INCB schedule).
+  - *Section 1.2 + Figure 0 + Table 2B*: Explain the 120-pair official KEGG screening (`hsa00980/982/983` 126 genes + `hsa04724-28` 330 genes; class exemplars & 0-hit Quetiapine excluded) using `experiment/table_0_screening_top10.csv`.
+- **Section 2 — Cross-DB Linkage, Bioactivity, Signatures & AOP Chains**:
+  - *Figure 1 + Paragraph + Table 3*: Explain identifier bridges (`CAS/CID/InChIKey -> GeneSymbol/GeneID -> UniProt/ENSP`) and separate DB-observed solid edges from analyst-inferred dashed edges (`table_3_evidence_edges.csv`).
+  - *Section 2.1 + Table 4*: Contrast human `ChEMBL` quantitative hits vs pyrethroid `NO_MATCH` gaps (never pool `AC50` and `IC50`), and report `iLINCS L1000` cell/dose/time records + 3 MoA/Target bridges (`<= 10 rows`).
+  - *Section 2.2 + Table 5*: Present `AOP 10` (adult seizure) and `AOP 442` (VGSC, note developmental AO context) event chains, keeping `AOP 646` marked `EXCLUDED_DO_NOT_CITE`.
+- **Section 3 — Candidate Pairs, Shared Nodes & Per-Pair Cards**:
+  - *Figure 2 + Table 6 + Figure 3*: Show multi-layer shared-node counts, DB coverage gaps, and the integrated network (`table_2_pair_convergence.csv`).
+  - *Per-Pair Cards (Pair 1–4, 2–3 sentences each)*: For every pair, state (i) shared KEGG/CTD/Psychiatric/PGx counts, (ii) PK/PD mechanism, and (iii) counter-evidence or missingness.
+- **Section 4 — Physicality, Tissue Context, Extra Credit & Literature**:
+  - *Figure 4 + Paragraph + Table 6B*: Contrast `STRING` functional vs physical scores (`CYP3A4-POR` 0.979 vs 0.597; `GABRA1-GABRB2` >= 0.98), `E-MTAB-513` adult brain vs liver TPM, `Reactome` reactions, and top `GEO GSE251778` MDD DEGs (`<= 10 rows`).
+  - *Figure 5 + Paragraph + Table 7 + Table 8*: Report **extra-credit** `ClinPGx` variants (`HLA-B*15:02` L1A, `SCN1A` L2B, `CYP2D6/2C19` L3, pyrethroid `NO_MATCH`) and `ClinicalTrials.gov` active-arm vs `EXCLUDED_TEXT_MATCH` audits (`<= 10 rows` each).
+  - *Table 9*: Cite the 5 verified peer-reviewed references (`table_4_external_literature.csv`).
+- **Section 5 — Attempts, Limitations & References**:
+  - *Table 10 + Paragraph + References*: Summarize `experiment/attempt_log.md` (6 attempts), state the 3 core limitations (no mixture assay data, CTD `2026-12-17` Altcha gate, pesticide `NO_MATCH` gaps), and list References.
+
+# 6. Output & Reproducibility Loop
 - Generate `report/report.docx` (and convert to `report/report.pdf`) dynamically via `report/build_report.py` reading directly from `data/` and `experiment/`.
 - If wording, length (> 20 pages), or conclusions need adjustment, **never hand-edit `report.docx`**; update this `SKILL.md` and `report/build_report.py`, then regenerate.
