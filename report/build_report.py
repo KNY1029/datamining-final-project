@@ -60,10 +60,10 @@ normal = doc.styles["Normal"]
 normal.font.name = "Calibri"
 normal.font.size = Pt(10.0)
 
-NAVY = RGBColor(0x16, 0x2B, 0x48)
-BLUE = RGBColor(0x1F, 0x4E, 0x79)
-TEAL = RGBColor(0x00, 0x6D, 0x70)
-DARK = RGBColor(0x22, 0x22, 0x22)
+NAVY = RGBColor(0x1A, 0x1A, 0x1A)
+BLUE = RGBColor(0x2D, 0x37, 0x48)
+TEAL = RGBColor(0x4A, 0x55, 0x68)
+DARK = RGBColor(0x1F, 0x29, 0x37)
 MUTED = RGBColor(0x55, 0x55, 0x55)
 
 
@@ -131,27 +131,25 @@ def add_table(headers, rows, widths, caption=None):
     for ci, h in enumerate(headers):
         c = t.rows[0].cells[ci]
         c.width = Inches(widths[ci])
-        set_shading(c, "1F4E79")
+        set_shading(c, "E8EAED")
         set_margins(c)
         p = c.paragraphs[0]
-        p.paragraph_format.space_before = Pt(1)
-        p.paragraph_format.space_after = Pt(1)
+        p.paragraph_format.space_before = Pt(1.5)
+        p.paragraph_format.space_after = Pt(1.5)
         r = p.add_run(h)
         r.font.name = "Calibri"
-        r.font.size = Pt(8.6)
+        r.font.size = Pt(8.5)
         r.bold = True
-        r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+        r.font.color.rgb = RGBColor(0x1A, 0x1A, 0x1A)
     for ri, row in enumerate(rows, 1):
         t.rows[ri]._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
         for ci, v in enumerate(row):
             c = t.rows[ri].cells[ci]
             c.width = Inches(widths[ci])
-            if ri % 2 == 0:
-                set_shading(c, "F4F7FA")
             set_margins(c)
             p = c.paragraphs[0]
-            p.paragraph_format.space_before = Pt(1)
-            p.paragraph_format.space_after = Pt(1)
+            p.paragraph_format.space_before = Pt(1.5)
+            p.paragraph_format.space_after = Pt(1.5)
             r = p.add_run(str(v))
             r.font.name = "Calibri"
             r.font.size = Pt(8.3)
@@ -332,11 +330,12 @@ add_para(
     size=9.7
 )
 
+p2 = t2_pairs[1]
 add_h2("Pair 2: Zeta-Cypermethrin + Carbamazepine (Psychiatric-Neuro x Pyrethroid)")
 add_para(
-    "Pair 2 achieves the highest overall human CTD convergence (58 genes; 16 official KEGG genes; 8 psychiatric nodes; 3 ClinPGx genes) "
-    "and uniquely converges on SCN1A (VGSC, AOP 442 MIE 1353) alongside CYP3A4. While Carbamazepine blocks VGSCs (anticonvulsant) in "
-    "opposition to pyrethroid channel-opening prolongation, co-exposure creates complex PK/PD competition modulated by CYP3A4 auto-induction.",
+    f"Pair 2 achieves the highest overall human CTD convergence ({p2['ctd_human_shared']} genes; {int(p2['kegg_metab_shared'])+int(p2['kegg_neuro_shared'])} official KEGG genes; "
+    f"{p2['psychiatric_nodes']} psychiatric nodes; {p2['pgx_gene_count']} ClinPGx genes) and uniquely converges on SCN1A (VGSC, AOP 442 MIE 1353) alongside CYP3A4. "
+    "While Carbamazepine blocks VGSCs (anticonvulsant) in opposition to pyrethroid channel-opening prolongation, co-exposure creates complex PK/PD competition modulated by CYP3A4 auto-induction.",
     size=9.7
 )
 
