@@ -1,7 +1,7 @@
-"""Build integrated cross-database network, 100% dynamically computed shared-node metrics,
+"""Build integrated cross-database network, dynamically computed shared-node metrics,
 tables, and publication-ready matplotlib figures following K-Dense scientific-visualization standards
 (Okabe-Ito colorblind-safe palette, despine, layout='constrained', 300 DPI).
-Reads ONLY from data/*.csv so every number is 100% reproducible.
+Reads only from data/*.csv so every number is directly reproducible.
 Run from repository root: python experiment/build_analysis.py
 """
 import csv
@@ -94,7 +94,7 @@ top10_kegg_screen = [
     {"rank": 7, "insecticide": "Deltamethrin", "drug": "Clozapine", "kegg_metab": 7, "kegg_neuro": 6, "kegg_sum": 13, "ctd_shared": 18, "selection_status": "Alternative antipsychotic candidate"},
     {"rank": 8, "insecticide": "Zeta-Cypermethrin", "drug": "Fluoxetine", "kegg_metab": 6, "kegg_neuro": 6, "kegg_sum": 12, "ctd_shared": 18, "selection_status": "Not selected (Fluoxetine in Rank 5)"},
     {"rank": 9, "insecticide": "Deltamethrin", "drug": "Sertraline", "kegg_metab": 5, "kegg_neuro": 7, "kegg_sum": 12, "ctd_shared": 15, "selection_status": "Not selected (lower KEGG neuro)"},
-    {"rank": 10, "insecticide": "Permethrin", "drug": "Carbamazepine", "kegg_metab": 7, "kegg_neuro": 4, "kegg_sum": 11, "ctd_shared": 49, "selection_status": "Not selected (Permethrin is W8-2 exemplar)"},
+    {"rank": 10, "insecticide": "Permethrin", "drug": "Carbamazepine", "kegg_metab": 7, "kegg_neuro": 4, "kegg_sum": 11, "ctd_shared": 49, "selection_status": "Not selected (Carbamazepine represented in Rank 3)"},
 ]
 write_csv("table_0_screening_top10.csv", list(top10_kegg_screen[0].keys()), top10_kegg_screen)
 
@@ -111,7 +111,7 @@ ax.barh(y0, kn0, left=km0, color=OI_VERM, height=0.60, label="KEGG Synaptic Neur
 ax.set_yticks(y0)
 ax.set_yticklabels(lbls0, fontsize=8.0)
 ax.set_xlabel("Shared Human CTD Genes in Official KEGG Pathways (count)")
-ax.set_title("Step 1 Objective KEGG Screening (Top 10 of 120 Pairs; Class Exemplars Excluded)", loc="left", pad=8)
+ax.set_title("Step 1 Official KEGG Screening (Top 10 of 120 Insecticide x Drug Pairs)", loc="left", pad=8)
 ax.set_xlim(0, 23.5)
 ax.grid(axis="x", linestyle=":", color="#CCCCCC", alpha=0.8)
 ax.set_axisbelow(True)

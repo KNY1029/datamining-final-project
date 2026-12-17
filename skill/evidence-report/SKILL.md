@@ -45,11 +45,11 @@ context_window: max
 
 # 5. Section-by-Section Paragraph & Content Blueprint
 Follow this exact structure when generating `report/report.docx`:
-- **Title & Abstract** (1 paragraph, <= 4 sentences): State the target adverse-outcome focus first (adult seizure `AOP 10 AO 613`, VGSC disruption `AOP 442 MIE 1353`, hepatic `CYP` metabolism), then summarize the 12 DB extracts, 100% official KEGG screening, and top-ranked candidate pairs.
+- **Title & Abstract** (1 paragraph, <= 4 sentences): State the target adverse-outcome focus first (adult seizure `AOP 10 AO 613`, VGSC disruption `AOP 442 MIE 1353`, hepatic `CYP` metabolism), then summarize the 12 DB extracts, official KEGG screening, and top-ranked candidate pairs.
 - **Section 1 — Databases Extracted & Step 1 Screening**:
   - *Paragraph 1 + Table 1*: Summarize `experiment/table_1_db_summary.csv` (question answered, observed vs gap/excluded rows, file path).
   - *Paragraph 2 + Table 2*: Summarize `data/compounds_identity.csv` (CAS, PubChem CID, ChEMBL ID, 14-char InChIKey, MW, INCB schedule).
-  - *Section 1.2 + Figure 0 + Table 2B*: Explain the 120-pair official KEGG screening (`hsa00980/982/983` 126 genes + `hsa04724-28` 330 genes; class exemplars & 0-hit Quetiapine excluded) using `experiment/table_0_screening_top10.csv`.
+  - *Section 1.2 + Figure 0 + Table 2B*: Explain the 120-pair official KEGG screening (`hsa00980/982/983` 126 genes + `hsa04724-28` 330 genes; 0-hit Quetiapine dropped) using `experiment/table_0_screening_top10.csv`.
 - **Section 2 — Cross-DB Linkage, Bioactivity, Signatures & AOP Chains**:
   - *Figure 1 + Paragraph + Table 3*: Explain identifier bridges (`CAS/CID/InChIKey -> GeneSymbol/GeneID -> UniProt/ENSP`) and separate DB-observed solid edges from analyst-inferred dashed edges (`table_3_evidence_edges.csv`).
   - *Section 2.1 + Table 4*: Contrast human `ChEMBL` quantitative hits vs pyrethroid `NO_MATCH` gaps (never pool `AC50` and `IC50`), and report `iLINCS L1000` cell/dose/time records + 3 MoA/Target bridges (`<= 10 rows`).

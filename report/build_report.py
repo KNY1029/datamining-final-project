@@ -175,8 +175,8 @@ add_para("Data Mining Final Project Report | Reproducible Evidence Synthesis via
 
 add_para(
     "To prioritize chemical-drug mixture interactions without exhaustive wet-lab testing, we integrated 12 curated database extracts "
-    "across 7 compounds forming 4 non-exemplar candidate pairs anchored on adult seizure (AOP 10, AO 613), voltage-gated sodium channel "
-    "(VGSC) disruption (AOP 442, MIE 1353), and hepatic CYP metabolism. Candidate screening used 100% official KEGG pathways "
+    "across 7 compounds forming 4 candidate pairs anchored on adult seizure (AOP 10, AO 613), voltage-gated sodium channel "
+    "(VGSC) disruption (AOP 442, MIE 1353), and hepatic CYP metabolism. Candidate screening relied on official KEGG pathways "
     "(hsa00980/982/983 metabolism, 126 genes; hsa04724-28 synaptic neurotransmission, 330 genes) rather than hand-picked gene lists. "
     "Shared-node convergence, ClinPGx pharmacogenomic variants, and psychiatric disease links identify Zeta-Cypermethrin + Carbamazepine "
     "(58 CTD genes; 16 KEGG genes; SCN1A convergence) and Zeta-Cypermethrin + Phenobarbital (35 CTD genes; 17 KEGG genes) as top candidates.",
@@ -215,11 +215,11 @@ add_table(
     caption="Table 2. Standardized chemical identities and INCB controlled-substance status (data/compounds_identity.csv)."
 )
 
-add_h2("1.2 Objective Step 1 Candidate Screening (100% Official KEGG Pathways)")
+add_h2("1.2 Step 1 Candidate Screening via Official KEGG Pathways")
 add_para(
     "To avoid subjective gene-list bias, 120 insecticide-drug pairs (8 human-annotated pyrethroids/PBO x 15 INCB/psychiatric/antidote "
-    "candidates) were screened exclusively against official KEGG Drug Metabolism (hsa00980/982/983; 126 genes) and Synaptic "
-    "Neurotransmission (hsa04724-28; 330 genes) sets after excluding class exemplars and Quetiapine (0 human CTD genes). Figure 0 and "
+    "candidates) were screened against official KEGG Drug Metabolism (hsa00980/982/983; 126 genes) and Synaptic "
+    "Neurotransmission (hsa04724-28; 330 genes) sets, with Quetiapine excluded due to 0 human CTD genes. Figure 0 and "
     "Table 2B show the top 10 pairs establishing why Pairs 1-3 were selected alongside Pair 4 (Diazepam + Flumazenil) as the GABA-A antidote control.",
     size=9.7
 )
