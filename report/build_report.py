@@ -392,8 +392,10 @@ def main():
         "per distinct drug class. Figure 1 contrasts the official KEGG pathway score matrix (Panel a) against this ranked "
         "selection waterfall (Panel b), yielding Pair 1 (Zeta-Cypermethrin + Phenobarbital, #1), Pair 2 "
         "(Zeta-Cypermethrin + Carbamazepine, #3; #1 CTD), and Pair 3 (Deltamethrin + Fluoxetine, #5; outranking "
-        "Zeta-Cypermethrin + Fluoxetine at #8 because 15 vs. 12 genes map to KEGG pathways), alongside Pair 4 "
-        "(Diazepam + Flumazenil) as the INCB competitive antagonism control.",
+        "Zeta-Cypermethrin + Fluoxetine at #8 because 15 vs. 12 genes map to KEGG pathways). Outside the insecticide x drug "
+        "matrix, Pair 4 (Diazepam + Flumazenil) was added separately as a clinically established antagonism control "
+        "combining an INCB Schedule IV benzodiazepine with its competitive GABA-A receptor antagonist (Skielboe et al., "
+        "1989, PMID:2513859) to benchmark shared-node convergence against a verified reversal pair.",
     )
 
     add_figure(
