@@ -503,62 +503,78 @@ for c in ident:
 write_csv("table_pgx_trials_summary.csv", list(t_pgx_rows[0].keys()), t_pgx_rows)
 
 # ---------------------------------------------------------------------------
-# Figure 1: Clean Publication-Grade Database Linkage Map (3-Stage + Concrete Trace)
+# Figure 1 (Report Figure 2): 4-Step Left-to-Right Input -> Lookup -> Integration -> Outcome Pipeline
 # ---------------------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(8.8, 4.9), layout="constrained")
-ax.set_xlim(0, 15.5); ax.set_ylim(-0.7, 8.8); ax.axis("off")
-ax.set_title("Multi-Database Identifier Linkage Map (Solid = DB-Observed, Dashed = Analyst-Inferred)", loc="left", pad=6)
+fig, ax = plt.subplots(figsize=(9.6, 4.9), layout="constrained")
+ax.set_xlim(0, 16.8); ax.set_ylim(-0.7, 8.8); ax.axis("off")
+ax.set_title("Multi-Database Pipeline: What Goes In, What Each DB Returns, and How Records Link", loc="left", pad=6)
 
-# 3-Stage Column Headers
-for cx, ch in [(1.9, "1. Chemical & Activity Sources"), (7.45, "2. Human Gene / Protein Hub"), (13.3, "3. AOP, Disease & Clinical Outcomes")]:
-    ax.text(cx, 8.35, ch, ha="center", va="center", fontsize=8.0, fontweight="bold", color=OI_GRAY)
+# 4-Step Column Headers
+for cx, ch in [
+    (1.65, "Step 1: Input\n(Chemicals)"),
+    (5.65, "Step 2: Target Lookup\n(Chem -> Gene/Assay)"),
+    (10.15, "Step 3: Integration\n(Pathway & PPI Audit)"),
+    (14.75, "Step 4: Outcomes\n(AOP, Disease & PGx)"),
+]:
+    ax.text(cx, 8.20, ch, ha="center", va="center", fontsize=7.6, fontweight="bold", color=OI_GRAY)
 
 def pub_box(ax, x, y, w, h, title, sub, edge_col, fill_col="#FFFFFF"):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.04,rounding_size=0.14",
                                 fc=fill_col, ec=edge_col, lw=1.2, zorder=3))
-    ax.text(x + w/2, y + h*0.64, title, ha="center", va="center", fontsize=8.0, fontweight="bold", color=OI_DARK, zorder=4)
-    ax.text(x + w/2, y + h*0.28, sub, ha="center", va="center", fontsize=6.9, color="#4B5563", zorder=4)
+    ax.text(x + w/2, y + h*0.66, title, ha="center", va="center", fontsize=7.6, fontweight="bold", color=OI_DARK, zorder=4)
+    ax.text(x + w/2, y + h*0.28, sub, ha="center", va="center", fontsize=6.5, color="#4B5563", zorder=4)
 
-def pub_arrow(ax, x1, y1, x2, y2, label="", dashed=False, color=OI_BLUE):
+def pub_arrow(ax, x1, y1, x2, y2, label="", dashed=False, color=OI_BLUE, dy=0.18):
     ax.annotate("", xy=(x2, y2), xytext=(x1, y1), zorder=2,
-                arrowprops=dict(arrowstyle="-|>", color=color, lw=1.25, ls=(0, (4, 3)) if dashed else "-"))
+                arrowprops=dict(arrowstyle="-|>", color=color, lw=1.2, ls=(0, (4, 3)) if dashed else "-"))
     if label:
-        ax.text((x1+x2)/2, (y1+y2)/2 + 0.16, label, ha="center", va="center", fontsize=6.6, color=color, zorder=5,
-                bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.92))
+        ax.text((x1+x2)/2, (y1+y2)/2 + dy, label, ha="center", va="center", fontsize=6.2, color=color, zorder=5,
+                bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.92))
 
-# Column 1: Chemical Sources
-pub_box(ax, 0.3, 5.8, 3.2, 1.6, "PubChem + INCB", "CID, CAS, InChIKey\n7 target compounds", OI_GREEN, "#F3F8F7")
-pub_box(ax, 0.3, 3.3, 3.2, 1.6, "ChEMBL + iLINCS", "Human IC50/Ki (43)\nL1000 Signatures (16)", OI_GREEN, "#F3F8F7")
-pub_box(ax, 0.3, 0.8, 3.2, 1.6, "CTD (Chem-Gene)", f"Human curated genes\n({len(ctd_chem):,} rows; 7 compounds)", OI_GREEN, "#F3F8F7")
+# Step 1: Single clear Input box
+pub_box(ax, 0.25, 2.8, 2.8, 2.7, "PubChem + INCB", "Input: 7 compounds\nCID, CAS, InChIKey\nINCB Schedule IV", OI_GREEN, "#F3F8F7")
 
-# Column 2: Gene/Protein Hub
-pub_box(ax, 5.4, 4.6, 4.1, 2.2, "Unified Human Gene / Protein Hub", "GeneSymbol | NCBI GeneID | UniProt | ENSP\nOfficial KEGG Metab (126) + Synaptic (330)", OI_BLUE, "#F4F7FB")
-pub_box(ax, 5.4, 1.2, 4.1, 1.9, "STRING v12.5 + Reactome", "PPI (50 functional / 50 physical)\nCYP3A4-POR, GABA-A, VGSC", OI_BLUE, "#F4F7FB")
+# Step 2: 3 Chemical -> Gene/Activity lookup DBs
+pub_box(ax, 4.15, 5.7, 3.0, 1.6, "CTD (Chem-Gene)", f"Find human genes\n({len(ctd_chem):,} curated rows)", OI_GREEN, "#F3F8F7")
+pub_box(ax, 4.15, 3.35, 3.0, 1.6, "ChEMBL", "Find human targets\nIC50/Ki/EC50 (43 rows)", OI_GREEN, "#F3F8F7")
+pub_box(ax, 4.15, 1.0, 3.0, 1.6, "iLINCS (L1000)", "Find cell signatures\n& MoA bridges (16 rows)", OI_GREEN, "#F3F8F7")
 
-# Column 3: Outcomes & Clinical Extra Credit (Semantically unified: Psych=Plum, PGx=Ochre)
-pub_box(ax, 11.4, 5.8, 3.8, 1.6, "AOP-Wiki (AOP 10 & 442)", "MIE -> KE -> AO 613 / 402\n(AOP 646 excluded)", OI_GRAY, "#F8FAFC")
-pub_box(ax, 11.4, 3.3, 3.8, 1.6, "Atlas + GEO + CTD Disease", "Adult Brain/Liver TPM\nMDD / Epilepsy / Bipolar", OI_PURPLE, "#F8F5F9")
-pub_box(ax, 11.4, 0.8, 3.8, 1.6, "ClinPGx + ClinicalTrials", "HLA-B*15:02, CYP2C19/2D6\nNCT active-arm audit", OI_ORANGE, "#FBF8F1")
+# Step 3: Pathway & PPI Integration Hub
+pub_box(ax, 8.55, 4.7, 3.2, 2.1, "KEGG Pathway Filter", "126 Metab + 330 Synaptic\nRanks pairs by shared genes\n(GeneSymbol / GeneID)", OI_BLUE, "#F4F7FB")
+pub_box(ax, 8.55, 1.4, 3.2, 2.1, "STRING v12.5 + Reactome", "Functional vs Physical PPI\nCatalytic reactions (ENSP)\nCYP3A4-POR, GABA-A, VGSC", OI_BLUE, "#F4F7FB")
 
-pub_arrow(ax, 3.5, 6.6, 5.4, 6.0, "CAS / InChIKey", False, OI_GREEN)
-pub_arrow(ax, 3.5, 4.1, 5.4, 5.4, "ChEMBL / MoA", False, OI_GREEN)
-pub_arrow(ax, 3.5, 1.6, 5.4, 4.9, "NCBI GeneID", False, OI_GREEN)
-pub_arrow(ax, 7.45, 4.6, 7.45, 3.1, "ENSP / UniProt", False, OI_BLUE)
-pub_arrow(ax, 9.5, 6.0, 11.4, 6.6, "Target -> MIE/AO", True, OI_GRAY)
-pub_arrow(ax, 9.5, 5.4, 11.4, 4.1, "GeneSymbol", False, OI_PURPLE)
-pub_arrow(ax, 9.5, 4.8, 11.4, 1.8, "PA ID / Gene", False, OI_ORANGE)
+# Step 4: Outcomes (AOP, Disease/Tissue, PGx/Trials)
+pub_box(ax, 13.05, 5.7, 3.4, 1.6, "AOP-Wiki (AOP 10, 442)", "Seizure (AO 613) & VGSC\n(AOP 646 excluded)", OI_GRAY, "#F8FAFC")
+pub_box(ax, 13.05, 3.35, 3.4, 1.6, "Atlas + GEO + CTD Dis.", "Brain/Liver TPM (E-MTAB-513)\nMDD / Epilepsy / Bipolar", OI_PURPLE, "#F8F5F9")
+pub_box(ax, 13.05, 1.0, 3.4, 1.6, "ClinPGx + ClinicalTrials", "HLA-B*15:02, CYP2D6/2C19\nVerified active-arm NCTs", OI_ORANGE, "#FBF8F1")
+
+# Arrows: Step 1 -> Step 2 (CAS / ChEMBL ID / Name)
+pub_arrow(ax, 3.05, 4.7, 4.15, 6.4, "CAS", False, OI_GREEN, 0.22)
+pub_arrow(ax, 3.05, 4.15, 4.15, 4.15, "ChEMBL ID", False, OI_GREEN, 0.20)
+pub_arrow(ax, 3.05, 3.6, 4.15, 1.85, "Name", False, OI_GREEN, -0.22)
+
+# Arrows: Step 2 -> Step 3 (GeneSymbol / UniProt)
+pub_arrow(ax, 7.15, 6.4, 8.55, 6.0, "GeneID", False, OI_BLUE, 0.20)
+pub_arrow(ax, 7.15, 4.15, 8.55, 5.4, "Target", False, OI_BLUE, 0.16)
+pub_arrow(ax, 7.15, 1.8, 8.55, 2.3, "MoA/Gene", False, OI_BLUE, -0.20)
+pub_arrow(ax, 10.15, 4.7, 10.15, 3.5, "ENSP", False, OI_BLUE, 0.0)
+
+# Arrows: Step 3 -> Step 4 (Solid DB-observed vs Dashed analyst-inferred)
+pub_arrow(ax, 11.75, 6.1, 13.05, 6.5, "Inferred", True, OI_GRAY, 0.22)
+pub_arrow(ax, 11.75, 5.4, 13.05, 4.25, "GeneSymbol", False, OI_PURPLE, 0.20)
+pub_arrow(ax, 11.75, 2.4, 13.05, 1.85, "PA ID / Gene", False, OI_ORANGE, -0.22)
 
 # Concrete end-to-end trace banner
-ax.add_patch(FancyBboxPatch((0.3, -0.45), 14.9, 0.72, boxstyle="round,pad=0.03,rounding_size=0.10",
+ax.add_patch(FancyBboxPatch((0.25, -0.48), 16.2, 0.72, boxstyle="round,pad=0.03,rounding_size=0.10",
                             fc="#F8FAFC", ec="#CBD5E1", lw=0.9, zorder=2))
-ax.text(7.75, -0.09,
-        "Example trace: Carbamazepine (CID 2554) -> SCN1A & CYP3A4 -> AOP 442 MIE 1353 (dashed) | HLA-B*15:02 L1A (solid)",
-        ha="center", va="center", fontsize=6.8, color=OI_DARK, zorder=3)
+ax.text(8.35, -0.12,
+        "Example:  Input Carbamazepine (CID 2554)  ->  CTD/ChEMBL find SCN1A & CYP3A4  ->  KEGG/STRING verify pathway & PPI  ->  AOP 442 (dashed) & HLA-B*15:02 (solid)",
+        ha="center", va="center", fontsize=6.5, color=OI_DARK, zorder=3)
 
 ax.legend(handles=[
     Line2D([0], [0], color=OI_GREEN, lw=1.6, label="Solid: DB-recorded identifier join"),
     Line2D([0], [0], color=OI_GRAY, lw=1.6, ls="--", label="Dashed: Analyst-proposed link (Target -> AOP)")
-], loc="lower center", bbox_to_anchor=(0.5, -0.07), ncol=2, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=7.4)
+], loc="lower center", bbox_to_anchor=(0.5, -0.07), ncol=2, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=7.3)
 fig.savefig(OUT / "fig1_db_linkage_map.png", dpi=300)
 plt.close(fig)
 
