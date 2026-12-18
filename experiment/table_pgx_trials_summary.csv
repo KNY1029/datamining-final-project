@@ -1,0 +1,8 @@
+﻿compound,clinpgx_annotations,clinpgx_key_variants,trials_registered,verified_active_arms,audit_exclusions
+Zeta-Cypermethrin,0 (NO_MATCH),Pesticide coverage gap,0,None (Clinical gap),0
+Deltamethrin,0 (NO_MATCH),Pesticide coverage gap,13,NCT07838701 (Dengue),2 text-match excluded
+Phenobarbital,1 (Top: Level 3),"HLA-B (HLA-B*51:01, Level 3)",69,"NCT06081283 (Brain Injuries, Acute); NCT03107507 (Neonatal Seizures)",1 text-match excluded
+Carbamazepine,11 (Top: Level 1A),"HLA-B (HLA-B*15:02, Level 1A); SCN1A (rs3812718, Level 2B); CYP3A4 (rs2740574, Level 3)",233,NCT02707965 (Epilepsy),2 text-match excluded
+Fluoxetine,1 (Top: Level 3),"CYP2D6 (CYP2D6*1, Level 3)",388,NCT07424781 (MDD),2 text-match excluded
+Diazepam,1 (Top: Level 3),"CYP2C19 (CYP2C19*1, Level 3)",152,NCT06103188 (Anxiety); NCT04885075 (Seizures),1 text-match excluded
+Flumazenil,0 (NO_MATCH),No curated ClinPGx annotations,60,NCT00695630 (Dental Anxiety); NCT00681746 (Anxiety),1 text-match excluded

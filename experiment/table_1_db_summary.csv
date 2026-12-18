@@ -1,13 +1,13 @@
-﻿database,question_answered,total_rows,observed_rows,gap_or_excluded_rows,file_path
-PubChem + INCB,Standard chemical IDs (CID/InChIKey/SMILES) & INCB control schedule,7,7,0,data/compounds_identity.csv
-ChEMBL,Quantitative human target bioactivity (IC50/Ki/EC50),43,41,2,data/chembl_bioactivity.csv
-CTD (Chemical-Gene),Curated human chemical-gene interactions (with 2026-12-01 screen),354,352,2,data/ctd_chemical_genes.csv
-CTD (Psychiatric/Neuro),Curated human psychiatric & seizure disease-gene links,33,33,0,data/ctd_psychiatric_genes.csv
-AOP-Wiki,Causal MIE -> KE -> AO chains (AOP 10 adult seizure; AOP 442 VGSC),14,13,1,data/aopwiki_pathways.csv
-Expression Atlas + GEO,Adult brain/liver baseline TPM (E-MTAB-513) & MDD DEGs (GSE251778),38,38,0,data/expression_context.csv
-iLINCS (L1000),Human cell transcriptomic signatures & MoA/target bridge queries,16,12,4,data/ilincs_signatures.csv
-STRING v12.5,Functional vs physical protein-protein interaction channels (9606),100,100,0,data/string_ppi_network.csv
-KEGG,Official drug metabolism (hsa00980/982/983) & synaptic (hsa04724-28) sets,803,797,6,data/kegg_pathways.csv
-Reactome,"Curated human catalytic reactions (CYP3A4-POR, GABA-A, VGSC)",13,9,4,data/reactome_reactions.csv
-ClinPGx,"Pharmacogenomic variant annotations (CYP2C19/2D6/3A4, HLA-B, SCN1A)",16,14,2,data/clinpgx_variants.csv
-ClinicalTrials.gov,"Human trial conditions, active-arm audit & results-posted status",19,9,10,data/clinicaltrials_studies.csv
+﻿database,question_answered,observed_rows,gap_or_excluded_rows,data_scope,total_rows,file_path
+PubChem + INCB,Standard chemical IDs (CID/InChIKey/SMILES) & INCB control schedule,7,0,REST API + INCB schedule,7,data/compounds_identity.csv
+ChEMBL,Quantitative human target bioactivity (IC50/Ki/EC50; AC50 separate),41,2,REST API (Homo sapiens),43,data/chembl_bioactivity.csv
+CTD (Chemical-Gene),Curated human chemical-gene interactions (120-pair screen),3650,0,2026-09-21 / 2026-12-19,3650,data/ctd_chemical_genes.csv
+CTD (Psychiatric/Neuro),Curated human psychiatric & seizure disease-gene links,33,0,Curated human disease,33,data/ctd_psychiatric_genes.csv
+AOP-Wiki,Causal MIE -> KE -> AO chains (AOP 10 seizure; AOP 442 VGSC),13,1,HTML parse (Human/Mammal),14,data/aopwiki_pathways.csv
+Expression Atlas + GEO,Adult brain/liver baseline TPM (E-MTAB-513) & MDD DEGs (GSE251778),38,0,Human RNA-seq (Adult/Blood),38,data/expression_context.csv
+iLINCS (L1000),Human cell transcriptomic signatures & MoA/target bridge queries,12,4,REST API (Human lines),16,data/ilincs_signatures.csv
+STRING v12.5,Functional vs physical protein-protein interaction channels (9606),100,0,REST API (TaxID 9606),100,data/string_ppi_network.csv
+KEGG,Official drug metabolism (hsa00980/982/983) & synaptic (hsa04724-28) sets,797,6,REST API (Homo sapiens),803,data/kegg_pathways.csv
+Reactome,"Curated human catalytic reactions (CYP3A4-POR, GABA-A, VGSC)",9,4,REST API (Homo sapiens),13,data/reactome_reactions.csv
+ClinPGx,"Pharmacogenomic variant annotations (CYP2C19/2D6/3A4, HLA-B, SCN1A)",14,2,REST API (Clinical PGx),16,data/clinpgx_variants.csv
+ClinicalTrials.gov,"Human trial conditions, active-arm audit & results-posted status",9,10,API v2 (Active-arm audit),19,data/clinicaltrials_studies.csv

@@ -11,7 +11,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Patch
+from matplotlib.patches import FancyBboxPatch, Patch, Rectangle
 from matplotlib.lines import Line2D
 import numpy as np
 
@@ -79,50 +79,147 @@ expr = read_csv("expression_context.csv")
 ilincs = read_csv("ilincs_signatures.csv")
 clinpgx = read_csv("clinpgx_variants.csv")
 trials = read_csv("clinicaltrials_studies.csv")
+screen120 = read_csv("step1_ctd_screening_120pairs.csv")
 
 # ---------------------------------------------------------------------------
 # Table 0: Step 1 Objective KEGG Screening Summary (Top 10 of 120 Pairs)
-# Recorded from 2026-12-01 live CTD Homo sapiens x official KEGG REST screening
+# Dynamically read from data/step1_ctd_screening_120pairs.csv
 # ---------------------------------------------------------------------------
-top10_kegg_screen = [
-    {"rank": 1, "insecticide": "Zeta-Cypermethrin", "drug": "Phenobarbital", "kegg_metab": 10, "kegg_neuro": 7, "kegg_sum": 17, "ctd_shared": 35, "selection_status": "SELECTED (Pair 1: INCB Green x Pyrethroid)"},
-    {"rank": 2, "insecticide": "Deltamethrin", "drug": "Phenobarbital", "kegg_metab": 10, "kegg_neuro": 7, "kegg_sum": 17, "ctd_shared": 25, "selection_status": "Not selected (Phenobarbital in Rank 1)"},
-    {"rank": 3, "insecticide": "Zeta-Cypermethrin", "drug": "Carbamazepine", "kegg_metab": 7, "kegg_neuro": 9, "kegg_sum": 16, "ctd_shared": 58, "selection_status": "SELECTED (Pair 2: Max CTD & SCN1A match)"},
-    {"rank": 4, "insecticide": "Deltamethrin", "drug": "Carbamazepine", "kegg_metab": 9, "kegg_neuro": 7, "kegg_sum": 16, "ctd_shared": 31, "selection_status": "Not selected (Carbamazepine in Rank 3)"},
-    {"rank": 5, "insecticide": "Deltamethrin", "drug": "Fluoxetine", "kegg_metab": 6, "kegg_neuro": 9, "kegg_sum": 15, "ctd_shared": 15, "selection_status": "SELECTED (Pair 3: Top SSRI antidepressant)"},
-    {"rank": 6, "insecticide": "Permethrin", "drug": "Phenobarbital", "kegg_metab": 10, "kegg_neuro": 3, "kegg_sum": 13, "ctd_shared": 30, "selection_status": "Not selected (Phenobarbital in Rank 1)"},
-    {"rank": 7, "insecticide": "Deltamethrin", "drug": "Clozapine", "kegg_metab": 7, "kegg_neuro": 6, "kegg_sum": 13, "ctd_shared": 18, "selection_status": "Alternative antipsychotic candidate"},
-    {"rank": 8, "insecticide": "Zeta-Cypermethrin", "drug": "Fluoxetine", "kegg_metab": 6, "kegg_neuro": 6, "kegg_sum": 12, "ctd_shared": 18, "selection_status": "Not selected (Fluoxetine in Rank 5)"},
-    {"rank": 9, "insecticide": "Deltamethrin", "drug": "Sertraline", "kegg_metab": 5, "kegg_neuro": 7, "kegg_sum": 12, "ctd_shared": 15, "selection_status": "Not selected (lower KEGG neuro)"},
-    {"rank": 10, "insecticide": "Permethrin", "drug": "Carbamazepine", "kegg_metab": 7, "kegg_neuro": 4, "kegg_sum": 11, "ctd_shared": 49, "selection_status": "Not selected (Carbamazepine represented in Rank 3)"},
-]
+sel_notes = {
+    ("Zeta-Cypermethrin", "Phenobarbital"): "SELECTED (Pair 1: INCB Green x Pyrethroid)",
+    ("Deltamethrin", "Phenobarbital"): "Not selected (Phenobarbital in Rank 1)",
+    ("Zeta-Cypermethrin", "Carbamazepine"): "SELECTED (Pair 2: Max CTD & SCN1A match)",
+    ("Deltamethrin", "Carbamazepine"): "Not selected (Carbamazepine in Rank 3)",
+    ("Deltamethrin", "Fluoxetine"): "SELECTED (Pair 3: Top SSRI antidepressant)",
+    ("Permethrin", "Phenobarbital"): "Not selected (Phenobarbital in Rank 1)",
+    ("Deltamethrin", "Clozapine"): "Alternative antipsychotic candidate",
+    ("Zeta-Cypermethrin", "Fluoxetine"): "Not selected (Fluoxetine in Rank 5)",
+    ("Deltamethrin", "Sertraline"): "Not selected (lower KEGG neuro)",
+    ("Permethrin", "Carbamazepine"): "Not selected (Carbamazepine represented in Rank 3)",
+}
+screen_sorted = sorted(
+    [r for r in screen120 if r["drug"] != "Quetiapine"],
+    key=lambda r: (int(r["kegg_sum"]), int(r["ctd_shared_genes"])),
+    reverse=True,
+)
+top10_kegg_screen = []
+for idx, r in enumerate(screen_sorted[:10], 1):
+    top10_kegg_screen.append({
+        "rank": idx,
+        "insecticide": r["insecticide"],
+        "drug": r["drug"],
+        "kegg_metab": int(r["kegg_metab"]),
+        "kegg_neuro": int(r["kegg_neuro"]),
+        "kegg_sum": int(r["kegg_sum"]),
+        "ctd_shared": int(r["ctd_shared_genes"]),
+        "selection_status": sel_notes.get((r["insecticide"], r["drug"]), "Not selected"),
+    })
 write_csv("table_0_screening_top10.csv", list(top10_kegg_screen[0].keys()), top10_kegg_screen)
 
-# Figure 0: Publication-grade Step 1 Official KEGG Screening
-fig, ax = plt.subplots(figsize=(7.4, 3.8), layout="constrained")
+# Figure 0: Upgraded 2-Panel Step 1 Screening
+# (a) Full 8x14 Official KEGG Sum Heatmap (exact selection metric!)
+# (b) Official KEGG Ranked Selection Waterfall (Rule: 1. KEGG sum -> 2. CTD tie-break -> 3. 1 pair/drug class)
+fig, (ax_hm, ax0) = plt.subplots(1, 2, figsize=(10.8, 4.5), gridspec_kw={"width_ratios": [1.05, 1.25]}, layout="constrained")
+
+# Panel (a): 8 insecticides x 14 active drugs (Quetiapine 0-hit excluded) — Official KEGG Sum
+hm_rows = [r for r in screen120 if r["drug"] != "Quetiapine"]
+ins_totals = defaultdict(int)
+drg_totals = defaultdict(int)
+pair_val = {}
+for r in hm_rows:
+    v = int(r["kegg_sum"])
+    ins_totals[r["insecticide"]] += v
+    drg_totals[r["drug"]] += v
+    pair_val[(r["insecticide"], r["drug"])] = v
+
+ins_order = sorted(ins_totals.keys(), key=lambda x: ins_totals[x], reverse=True)
+drg_order = sorted(drg_totals.keys(), key=lambda x: drg_totals[x], reverse=True)
+mat = np.array([[pair_val.get((ins, drg), 0) for drg in drg_order] for ins in ins_order])
+
+im = ax_hm.imshow(mat, cmap="Blues", aspect="auto", vmin=0, vmax=18)
+ax_hm.spines["top"].set_visible(True); ax_hm.spines["right"].set_visible(True)
+ins_short = [x.replace("Zeta-Cypermethrin", "Zeta-Cyp.").replace("Lambda-cyhalothrin", "Lambda-Cyh.").replace("Piperonyl butoxide (PBO)", "PBO") for x in ins_order]
+drg_short = [x.replace("Carbamazepine", "Carbamaz.").replace("Phenobarbital", "Phenobarb.").replace("Amitriptyline", "Amitript.").replace("Fluoxetine", "Fluoxet.") for x in drg_order]
+ax_hm.set_xticks(np.arange(len(drg_order)))
+ax_hm.set_xticklabels(drg_short, fontsize=6.7, rotation=40, ha="right")
+ax_hm.set_yticks(np.arange(len(ins_order)))
+ax_hm.set_yticklabels(ins_short, fontsize=7.3)
+ax_hm.set_title("(a) Official KEGG Pathway Score Matrix (8 x 14 Pairs)", loc="left", fontsize=8.6, pad=6)
+
+selected_rank_map = {
+    ("Zeta-Cypermethrin", "Phenobarbital"): "P1",
+    ("Zeta-Cypermethrin", "Carbamazepine"): "P2",
+    ("Deltamethrin", "Fluoxetine"): "P3",
+}
+for i, ins in enumerate(ins_order):
+    for j, drg in enumerate(drg_order):
+        v = mat[i, j]
+        is_sel = (ins, drg) in selected_rank_map
+        if v > 0:
+            ax_hm.text(j, i, str(v), ha="center", va="center", fontsize=6.6,
+                       fontweight="bold" if is_sel else "normal",
+                       color="white" if v >= 11 else "#1A1A1A")
+        else:
+            ax_hm.text(j, i, "0", ha="center", va="center", fontsize=6.0, color="#9CA3AF")
+        if is_sel:
+            ax_hm.add_patch(Rectangle((j - 0.48, i - 0.48), 0.96, 0.96, fill=False, ec=OI_GREEN, lw=2.0, zorder=5))
+
+cbar = fig.colorbar(im, ax=ax_hm, fraction=0.036, pad=0.02)
+cbar.ax.tick_params(labelsize=6.6)
+cbar.set_label("Official KEGG shared genes", fontsize=6.8)
+
+# Panel (b): Top 10 Ranked by Official KEGG Rule (1. KEGG sum -> 2. CTD tie-break -> 3. 1 per drug)
 rev10 = top10_kegg_screen[::-1]
 y0 = np.arange(len(rev10))
-lbls0 = [f"#{r['rank']}  {r['insecticide']} + {r['drug']}" for r in rev10]
+lbls0 = [f"#{r['rank']} {r['insecticide'].replace('Zeta-Cypermethrin','Zeta-Cyp.')} + {r['drug']}" for r in rev10]
 km0 = np.array([r["kegg_metab"] for r in rev10])
 kn0 = np.array([r["kegg_neuro"] for r in rev10])
 
-ax.barh(y0, km0, color=OI_BLUE, height=0.60, label="KEGG Drug Metabolism (hsa00980/982/983, 126 genes)")
-ax.barh(y0, kn0, left=km0, color=OI_VERM, height=0.60, label="KEGG Synaptic Neuro (hsa04724-28, 330 genes)")
-ax.set_yticks(y0)
-ax.set_yticklabels(lbls0, fontsize=8.0)
-ax.set_xlabel("Shared Human CTD Genes in Official KEGG Pathways (count)")
-ax.set_title("Step 1 Official KEGG Screening (Top 10 of 120 Insecticide x Drug Pairs)", loc="left", pad=8)
-ax.set_xlim(0, 23.5)
-ax.grid(axis="x", linestyle=":", color="#CCCCCC", alpha=0.8)
-ax.set_axisbelow(True)
+reason_tags = {
+    1: "-> Pair 1 (Selected)",
+    2: "[tie: CTD 25<35, dup]",
+    3: "-> Pair 2 (Selected)",
+    4: "[tie: CTD 32<59, dup]",
+    5: "-> Pair 3 (Selected)",
+    6: "[dup Phenobarbital]",
+    7: "[rank #7 < #5]",
+    8: "[KEGG 12<15 vs #5]",
+    9: "[lower KEGG SSRI]",
+    10: "[KEGG 11<16, dup]",
+}
 
 for yi, r in zip(y0, rev10):
-    sel = "  Selected" if r["selection_status"].startswith("SELECTED") else ""
-    ax.text(r["kegg_sum"] + 0.3, yi, f"{r['kegg_sum']} (CTD={r['ctd_shared']}){sel}",
-            va="center", fontsize=7.6, fontweight="bold" if sel else "normal",
-            color=OI_GREEN if sel else "#333333")
+    is_sel = r["selection_status"].startswith("SELECTED")
+    alp = 1.0 if is_sel else 0.38
+    ax0.barh(yi, r["kegg_metab"], color=OI_BLUE, alpha=alp, height=0.62,
+             edgecolor=OI_DARK if is_sel else "none", linewidth=0.7 if is_sel else 0.0)
+    ax0.barh(yi, r["kegg_neuro"], left=r["kegg_metab"], color=OI_VERM, alpha=alp, height=0.62,
+             edgecolor=OI_DARK if is_sel else "none", linewidth=0.7 if is_sel else 0.0)
+    tag = reason_tags[r["rank"]]
+    ax0.text(r["kegg_sum"] + 0.35, yi, f"{r['kegg_sum']} (CTD={r['ctd_shared']})  {tag}",
+             va="center", fontsize=6.8, fontweight="bold" if is_sel else "normal",
+             color=OI_GREEN if is_sel else "#6B7280")
 
-ax.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=7.5)
+ax0.set_yticks(y0)
+ax0.set_yticklabels(lbls0, fontsize=7.1)
+for tick, r in zip(ax0.get_yticklabels(), rev10):
+    if r["selection_status"].startswith("SELECTED"):
+        tick.set_fontweight("bold")
+        tick.set_color("#1A1A1A")
+    else:
+        tick.set_color("#4B5563")
+
+ax0.set_xlabel("Official KEGG Shared Genes (Metabolism + Synaptic)")
+ax0.set_title("(b) Selection Rank: (1) KEGG -> (2) CTD Tie -> (3) Unique Drug", loc="left", fontsize=8.4, pad=6)
+ax0.set_xlim(0, 34.0)
+ax0.grid(axis="x", linestyle=":", color="#CCCCCC", alpha=0.8)
+ax0.set_axisbelow(True)
+
+ax0.legend(handles=[
+    Patch(fc=OI_BLUE, label="KEGG Metabolism (126)"),
+    Patch(fc=OI_VERM, label="KEGG Synaptic (330)"),
+    Patch(fc="#D1D5DB", alpha=0.6, label="Faded = Skipped (tie/dup/rank)"),
+], loc="upper center", bbox_to_anchor=(0.45, -0.15), ncol=3, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=6.7)
 fig.savefig(OUT / "fig0_kegg_screening.png", dpi=300)
 plt.close(fig)
 
@@ -130,30 +227,31 @@ plt.close(fig)
 # Table 1: Database Summary (Essential Item 1)
 # ---------------------------------------------------------------------------
 db_specs = [
-    ("PubChem + INCB", "Standard chemical IDs (CID/InChIKey/SMILES) & INCB control schedule", ident, "data/compounds_identity.csv"),
-    ("ChEMBL", "Quantitative human target bioactivity (IC50/Ki/EC50)", chembl, "data/chembl_bioactivity.csv"),
-    ("CTD (Chemical-Gene)", "Curated human chemical-gene interactions (with 2026-12-01 screen)", ctd_chem, "data/ctd_chemical_genes.csv"),
-    ("CTD (Psychiatric/Neuro)", "Curated human psychiatric & seizure disease-gene links", ctd_psych, "data/ctd_psychiatric_genes.csv"),
-    ("AOP-Wiki", "Causal MIE -> KE -> AO chains (AOP 10 adult seizure; AOP 442 VGSC)", aop, "data/aopwiki_pathways.csv"),
-    ("Expression Atlas + GEO", "Adult brain/liver baseline TPM (E-MTAB-513) & MDD DEGs (GSE251778)", expr, "data/expression_context.csv"),
-    ("iLINCS (L1000)", "Human cell transcriptomic signatures & MoA/target bridge queries", ilincs, "data/ilincs_signatures.csv"),
-    ("STRING v12.5", "Functional vs physical protein-protein interaction channels (9606)", string_ppi, "data/string_ppi_network.csv"),
-    ("KEGG", "Official drug metabolism (hsa00980/982/983) & synaptic (hsa04724-28) sets", kegg, "data/kegg_pathways.csv"),
-    ("Reactome", "Curated human catalytic reactions (CYP3A4-POR, GABA-A, VGSC)", reactome, "data/reactome_reactions.csv"),
-    ("ClinPGx", "Pharmacogenomic variant annotations (CYP2C19/2D6/3A4, HLA-B, SCN1A)", clinpgx, "data/clinpgx_variants.csv"),
-    ("ClinicalTrials.gov", "Human trial conditions, active-arm audit & results-posted status", trials, "data/clinicaltrials_studies.csv"),
+    ("PubChem + INCB", "Standard chemical IDs (CID/InChIKey/SMILES) & INCB control schedule", ident, "REST API + INCB schedule", "data/compounds_identity.csv"),
+    ("ChEMBL", "Quantitative human target bioactivity (IC50/Ki/EC50; AC50 separate)", chembl, "REST API (Homo sapiens)", "data/chembl_bioactivity.csv"),
+    ("CTD (Chemical-Gene)", "Curated human chemical-gene interactions (120-pair screen)", ctd_chem, "2026-09-21 / 2026-12-19", "data/ctd_chemical_genes.csv"),
+    ("CTD (Psychiatric/Neuro)", "Curated human psychiatric & seizure disease-gene links", ctd_psych, "Curated human disease", "data/ctd_psychiatric_genes.csv"),
+    ("AOP-Wiki", "Causal MIE -> KE -> AO chains (AOP 10 seizure; AOP 442 VGSC)", aop, "HTML parse (Human/Mammal)", "data/aopwiki_pathways.csv"),
+    ("Expression Atlas + GEO", "Adult brain/liver baseline TPM (E-MTAB-513) & MDD DEGs (GSE251778)", expr, "Human RNA-seq (Adult/Blood)", "data/expression_context.csv"),
+    ("iLINCS (L1000)", "Human cell transcriptomic signatures & MoA/target bridge queries", ilincs, "REST API (Human lines)", "data/ilincs_signatures.csv"),
+    ("STRING v12.5", "Functional vs physical protein-protein interaction channels (9606)", string_ppi, "REST API (TaxID 9606)", "data/string_ppi_network.csv"),
+    ("KEGG", "Official drug metabolism (hsa00980/982/983) & synaptic (hsa04724-28) sets", kegg, "REST API (Homo sapiens)", "data/kegg_pathways.csv"),
+    ("Reactome", "Curated human catalytic reactions (CYP3A4-POR, GABA-A, VGSC)", reactome, "REST API (Homo sapiens)", "data/reactome_reactions.csv"),
+    ("ClinPGx", "Pharmacogenomic variant annotations (CYP2C19/2D6/3A4, HLA-B, SCN1A)", clinpgx, "REST API (Clinical PGx)", "data/clinpgx_variants.csv"),
+    ("ClinicalTrials.gov", "Human trial conditions, active-arm audit & results-posted status", trials, "API v2 (Active-arm audit)", "data/clinicaltrials_studies.csv"),
 ]
 
 t1_rows = []
-for db_n, q, rows, fpath in db_specs:
+for db_n, q, rows, scope, fpath in db_specs:
     obs = sum(1 for r in rows if r.get("evidence_status", "").startswith("OBSERVED"))
     gap = len(rows) - obs
     t1_rows.append({
         "database": db_n,
         "question_answered": q,
-        "total_rows": len(rows),
         "observed_rows": obs,
         "gap_or_excluded_rows": gap,
+        "data_scope": scope,
+        "total_rows": len(rows),
         "file_path": fpath,
     })
 write_csv("table_1_db_summary.csv", list(t1_rows[0].keys()), t1_rows)
@@ -178,13 +276,16 @@ for r in trials:
     if r["evidence_status"] == "OBSERVED":
         psych_trials_by_comp[r["compound"]] += 1
 
-# Exact 2026-12-01 official KEGG overlap totals (also logged in data/ctd_chemical_genes.csv)
+# Dynamically read official KEGG + CTD overlap totals from data/step1_ctd_screening_120pairs.csv
 kegg_screen_20261201 = {
-    ("Zeta-Cypermethrin", "Phenobarbital"): {"kegg_metab": 10, "kegg_neuro": 7, "ctd_total": 35},
-    ("Zeta-Cypermethrin", "Carbamazepine"): {"kegg_metab": 7, "kegg_neuro": 9, "ctd_total": 58},
-    ("Deltamethrin", "Fluoxetine"): {"kegg_metab": 6, "kegg_neuro": 9, "ctd_total": 15},
-    ("Diazepam", "Flumazenil"): {"kegg_metab": 0, "kegg_neuro": 1, "ctd_total": 3},
+    (r["insecticide"], r["drug"]): {
+        "kegg_metab": int(r["kegg_metab"]),
+        "kegg_neuro": int(r["kegg_neuro"]),
+        "ctd_total": int(r["ctd_shared_genes"]),
+    }
+    for r in screen120
 }
+kegg_screen_20261201[("Diazepam", "Flumazenil")] = {"kegg_metab": 0, "kegg_neuro": 1, "ctd_total": 3}
 
 PAIRS = [
     {
@@ -289,6 +390,117 @@ t4_rows = [
 write_csv("table_4_external_literature.csv", list(t4_rows[0].keys()), t4_rows)
 
 # ---------------------------------------------------------------------------
+# Aggregated 1-Row-Per-Compound Summary Tables (Compact 7-Table Architecture)
+# ---------------------------------------------------------------------------
+# Table Compound Summary: PubChem/INCB + ChEMBL human potency + iLINCS L1000
+t_comp_rows = []
+for c in ident:
+    name = c["compound"]
+    # ChEMBL observed records (separate IC50/Ki/EC50 vs AC50)
+    ch_obs = [r for r in chembl if r["compound"] == name and r["evidence_status"] == "OBSERVED"]
+    ch_main = [r for r in ch_obs if r["standard_type"] in ("IC50", "Ki", "EC50")]
+    ch_ac50 = [r for r in ch_obs if r["standard_type"] == "AC50"]
+    if not ch_obs:
+        ch_hits = "0 (NO_MATCH)"
+        ch_best = "No human IC50/Ki/EC50/AC50"
+    else:
+        ch_hits = f"{len(ch_main)} main" + (f" + {len(ch_ac50)} AC50" if ch_ac50 else "")
+        # pick best potency (smallest numeric standard_value with '=' if available)
+        exact = [r for r in ch_main if r["standard_relation"] == "=" and r["standard_value"]]
+        pool = exact if exact else ch_main
+        best = min(pool, key=lambda r: float(r["standard_value"]))
+        t_short = (best["target_name"]
+                   .replace("Sodium-dependent serotonin transporter", "SLC6A4 (SERT)")
+                   .replace("GABA-A receptor; alpha-5/beta-3/gamma-2", "GABA-A a5/b3/g2")
+                   .replace("GABA-A receptor; alpha-2/beta-3/gamma-2", "GABA-A a2/b3/g2")
+                   .replace("Sodium channel protein type 9 subunit alpha", "SCN9A (VGSC)")
+                   .replace("Sodium channel alpha subunits; brain (Types I, II, III)", "Brain VGSC")
+                   .replace("Voltage-gated inwardly rectifying potassium channel KCNH2", "KCNH2"))
+        val_num = float(best["standard_value"])
+        if val_num >= 1_000_000:
+            val_str = f"{val_num / 1e6:.1f} mM"
+        elif val_num >= 1000:
+            val_str = f"{val_num / 1e3:.1f} uM"
+        elif val_num >= 10:
+            val_str = f"{val_num:,.1f} nM"
+        else:
+            val_str = f"{val_num:.2f} nM"
+        ch_best = f"{t_short}: {best['standard_type']}{best['standard_relation']}{val_str}"
+        if name == "Phenobarbital":
+            ch_best += " (Brain VGSC IC50>10 uM)"
+        if ch_ac50:
+            ch_best += " (+CYP AC50 sep.)"
+
+    il_obs = [r for r in ilincs if r["compound"] == name and r["evidence_status"] == "OBSERVED"]
+    if not il_obs:
+        il_sum = "0 (NO_MATCH)"
+    else:
+        ctx = il_obs[0]["condition_or_context"]
+        cells = sorted({r["cell_line"] for r in il_obs if r["cell_line"]})
+        tot_tok = ctx.split(";")[0].replace("Total LIB_5 hits=", "") if "hits=" in ctx else str(len(il_obs))
+        il_sum = f"{tot_tok} hits ({', '.join(cells)})"
+
+    sched = c["incb_ids_schedule"].strip()
+    if sched and "(" in sched and ")" not in sched:
+        sched += ")"
+    role_incb = f"INCB Green: {sched}" if sched else c["role"]
+    t_comp_rows.append({
+        "compound": name,
+        "pubchem_chembl_cas": f"CID {c['pubchem_cid']} | {c['chembl_id']} | CAS {c['cas']}",
+        "role_incb": role_incb,
+        "chembl_hits": ch_hits,
+        "chembl_best_human": ch_best,
+        "ilincs_l1000": il_sum,
+    })
+write_csv("table_compound_summary.csv", list(t_comp_rows[0].keys()), t_comp_rows)
+
+# Table PGx + ClinicalTrials Aggregated Summary (7 rows x 6 cols)
+level_rank = {"Level 1A": 1, "Level 1B": 2, "Level 2A": 3, "Level 2B": 4, "Level 3": 5, "Level 4": 6}
+t_pgx_rows = []
+for c in ident:
+    name = c["compound"]
+    pg_obs = [r for r in clinpgx if r["compound"] == name and r["evidence_status"] == "OBSERVED"]
+    if not pg_obs:
+        pg_cnt = "0 (NO_MATCH)"
+        pg_genes = "Pesticide coverage gap" if "pyrethroid" in c["role"].lower() else "No curated ClinPGx annotations"
+    else:
+        best_lvl = min((r["evidence_level"] for r in pg_obs if r["evidence_level"]), key=lambda x: level_rank.get(x, 99))
+        pg_cnt = f"{len(pg_obs)} (Top: {best_lvl})"
+        g_parts = []
+        seen_g = set()
+        for r in sorted(pg_obs, key=lambda x: level_rank.get(x["evidence_level"], 99)):
+            g = r["gene_symbol"]
+            if g not in seen_g:
+                seen_g.add(g)
+                v = r["variant_or_allele"].split(",")[0].strip()
+                g_parts.append(f"{g} ({v}, {r['evidence_level']})")
+        pg_genes = "; ".join(g_parts[:3])
+
+    tr_all = [r for r in trials if r["compound"] == name]
+    tr_obs = [r for r in tr_all if r["evidence_status"] == "OBSERVED"]
+    tr_exc = [r for r in tr_all if r["evidence_status"] == "EXCLUDED_TEXT_MATCH"]
+    tot_tr = int(tr_all[0]["total_registered_studies"]) if tr_all and tr_all[0]["total_registered_studies"] else 0
+    if tot_tr == 0:
+        nct_ver = "None (Clinical gap)"
+        exc_str = "0"
+    else:
+        def short_cond(s):
+            first = s.split(";")[0].strip()
+            return "MDD" if "Major Depressive Disorder" in first else first
+        nct_ver = "; ".join(f"{r['record_id']} ({short_cond(r['conditions'])})" for r in tr_obs[:2]) if tr_obs else "None"
+        exc_str = f"{len(tr_exc)} text-match excluded" if tr_exc else "0"
+
+    t_pgx_rows.append({
+        "compound": name,
+        "clinpgx_annotations": pg_cnt,
+        "clinpgx_key_variants": pg_genes,
+        "trials_registered": f"{tot_tr:,}" if tot_tr > 0 else "0",
+        "verified_active_arms": nct_ver,
+        "audit_exclusions": exc_str,
+    })
+write_csv("table_pgx_trials_summary.csv", list(t_pgx_rows[0].keys()), t_pgx_rows)
+
+# ---------------------------------------------------------------------------
 # Figure 1: Clean Publication-Grade Database Linkage Map (Zero Clutter)
 # ---------------------------------------------------------------------------
 fig, ax = plt.subplots(figsize=(8.4, 4.4), layout="constrained")
@@ -311,7 +523,7 @@ def pub_arrow(ax, x1, y1, x2, y2, label="", dashed=False, color=OI_BLUE):
 # Column 1: Chemical Sources
 pub_box(ax, 0.3, 5.8, 3.2, 1.6, "PubChem + INCB", "CID, CAS, InChIKey\n7 target compounds", OI_GREEN, "#F0FDF9")
 pub_box(ax, 0.3, 3.3, 3.2, 1.6, "ChEMBL + iLINCS", "Human IC50/Ki (43)\nL1000 Signatures (16)", OI_GREEN, "#F0FDF9")
-pub_box(ax, 0.3, 0.8, 3.2, 1.6, "CTD (Chem-Gene)", "Human curated genes\n(354 rows; Altcha gap)", OI_GREEN, "#F0FDF9")
+pub_box(ax, 0.3, 0.8, 3.2, 1.6, "CTD (Chem-Gene)", f"Human curated genes\n({len(ctd_chem):,} rows; 7 compounds)", OI_GREEN, "#F0FDF9")
 
 # Column 2: Gene/Protein Hub
 pub_box(ax, 5.4, 4.6, 4.1, 2.2, "Unified Human Gene / Protein Hub", "GeneSymbol | NCBI GeneID | UniProt | ENSP\nOfficial KEGG Metab (126) + Synaptic (330)", OI_BLUE, "#F0F7FC")
@@ -382,12 +594,12 @@ ax2.imshow((cov_mat > 0).astype(int), cmap=cmap_bin, vmin=0, vmax=1, aspect="aut
 ax2.spines["top"].set_visible(True); ax2.spines["right"].set_visible(True)
 ax2.set_xticks(np.arange(len(dbs_6))); ax2.set_xticklabels(dbs_6, fontsize=7.6, rotation=20, ha="right")
 ax2.set_yticks(np.arange(len(comps_7))); ax2.set_yticklabels([c.replace("Zeta-Cypermethrin","Zeta-Cyp.") for c in comps_7], fontsize=7.6)
-ax2.set_title("(b) Compound x DB Coverage (GAP = 0)", loc="left", fontsize=9.2)
+ax2.set_title("(b) Compound x DB Coverage (Gray = 0)", loc="left", fontsize=9.0)
 for i in range(len(comps_7)):
     for j in range(len(dbs_6)):
         val = cov_mat[i, j]
-        txt = "GAP" if val == 0 else str(val)
-        ax2.text(j, i, txt, ha="center", va="center", fontsize=7.2,
+        txt = "0" if val == 0 else str(val)
+        ax2.text(j, i, txt, ha="center", va="center", fontsize=7.5,
                  fontweight="bold" if val > 0 else "normal",
                  color="#065F46" if val > 0 else "#991B1B")
 
@@ -477,9 +689,9 @@ fig.savefig(OUT / "fig3_integrated_network.png", dpi=300)
 plt.close(fig)
 
 # ---------------------------------------------------------------------------
-# Figure 4: STRING Functional vs Physical & E-MTAB-513 Brain vs Liver TPM
+# Figure 4: Upgraded STRING Dumbbell Plot (Functional vs Physical) & Brain/Liver TPM
 # ---------------------------------------------------------------------------
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.8), layout="constrained")
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 4.0), layout="constrained")
 
 key_edges = [
     ("GABRA1", "GABRB2"), ("GABRA1", "GABRG2"), ("GABRB2", "GABRG2"),
@@ -498,13 +710,28 @@ e_labels = [f"{a}-{b}" for a, b in key_edges][::-1]
 f_vals = [func_map.get((a, b), 0.0) for a, b in key_edges][::-1]
 p_vals = [phys_map.get((a, b), 0.0) for a, b in key_edges][::-1]
 yy = np.arange(len(e_labels))
-ax1.barh(yy + 0.18, f_vals, height=0.34, color=OI_BLUE, label="Full STRING (Functional)")
-ax1.barh(yy - 0.18, p_vals, height=0.34, color=OI_GREEN, label="Physical Subnetwork")
-ax1.axvline(0.700, color=OI_VERM, ls="--", lw=1.2, label="High-confidence (0.700)")
+
+ax1.axvline(0.700, color=OI_VERM, ls="--", lw=1.2, zorder=1, label="High-confidence cutoff (0.700)")
+for i, (lbl, fv, pv) in enumerate(zip(e_labels, f_vals, p_vals)):
+    dropped = (fv >= 0.700 and pv < 0.700)
+    seg_col = OI_VERM if dropped else "#9CA3AF"
+    ax1.plot([pv, fv], [i, i], color=seg_col, lw=2.2 if dropped else 1.6, zorder=2)
+    if lbl == "CYP3A4-POR":
+        ax1.annotate(f"Drop: {fv:.3f} -> {pv:.3f}", xy=((pv + fv) / 2, i), xytext=(0.48, i + 0.34),
+                     fontsize=7.1, fontweight="bold", color=OI_VERM, ha="center",
+                     arrowprops=dict(arrowstyle="->", color=OI_VERM, lw=0.9))
+    elif lbl == "GABRA1-GABRB2":
+        ax1.text(0.92, i, "Both >= 0.99", fontsize=6.9, color=OI_GREEN, fontweight="bold", ha="right", va="center")
+    elif pv == 0.0:
+        ax1.text(pv + 0.04, i + 0.24, "Physical = 0 (absent)", fontsize=6.5, color="#6B7280", ha="left")
+
+ax1.scatter(f_vals, yy, color=OI_BLUE, s=56, zorder=4, label="Full STRING (Functional)")
+ax1.scatter(p_vals, yy, color=OI_GREEN, marker="D", s=46, zorder=4, label="Physical Subnetwork")
 ax1.set_yticks(yy); ax1.set_yticklabels(e_labels, fontsize=7.8)
-ax1.set_xlim(0, 1.12); ax1.set_xlabel("STRING v12.5 Combined Score")
-ax1.set_title("(a) STRING Functional vs Physical Complexes", loc="left", fontsize=9.2)
-ax1.legend(loc="lower right", fontsize=7.0, frameon=True, facecolor="white", edgecolor="#D1D5DB")
+ax1.set_xlim(-0.04, 1.08); ax1.set_ylim(-0.6, len(e_labels) - 0.25)
+ax1.set_xlabel("STRING v12.5 Combined Score")
+ax1.set_title("(a) STRING Functional vs Physical Drop (Dumbbell)", loc="left", fontsize=9.0)
+ax1.legend(loc="upper left", fontsize=6.9, frameon=True, facecolor="white", edgecolor="#D1D5DB")
 ax1.grid(axis="x", linestyle=":", color="#CCCCCC", alpha=0.8); ax1.set_axisbelow(True)
 
 atlas_rows = [r for r in expr if r["db_name"] == "ExpressionAtlas"]
@@ -538,10 +765,15 @@ ax1.barh(yy1, pgx_counts, color=pgx_colors, height=0.58)
 ax1.set_yticks(yy1); ax1.set_yticklabels([c.replace("Zeta-Cypermethrin","Zeta-Cyp.") for c in pgx_order], fontsize=7.8)
 ax1.set_xlabel("ClinPGx Clinical Annotations (Level 1A-3)")
 ax1.set_title("(a) ClinPGx Inter-Individual Variant Evidence", loc="left", fontsize=9.2)
-ax1.set_xlim(0, 17.5); ax1.grid(axis="x", linestyle=":", color="#CCCCCC", alpha=0.8); ax1.set_axisbelow(True)
+ax1.set_xlim(0, 18.2); ax1.grid(axis="x", linestyle=":", color="#CCCCCC", alpha=0.8); ax1.set_axisbelow(True)
 for yi, c, cnt in zip(yy1, pgx_order, pgx_counts):
-    note = "GAP (No entity)" if cnt==0 else (f"{cnt} (HLA-B*15:02 L1A)" if c=="Carbamazepine" else f"{cnt} (L3)")
-    ax1.text(cnt + 0.25, yi, note, va="center", fontsize=7.4,
+    if cnt == 0:
+        note = "0 (No PGx annotations)" if c == "Flumazenil" else "0 (No DB entry)"
+    elif c == "Carbamazepine":
+        note = f"{cnt} (HLA-B*15:02 L1A)"
+    else:
+        note = f"{cnt} (L3)"
+    ax1.text(cnt + 0.25, yi, note, va="center", fontsize=7.3,
              fontweight="bold" if c=="Carbamazepine" else "normal",
              color="#991B1B" if cnt==0 else OI_DARK)
 
