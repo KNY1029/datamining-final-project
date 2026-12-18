@@ -1,82 +1,194 @@
 ---
 name: evidence-report
-description: Audit multi-database evidence in data/ and experiment/, verify provenance and solid/dashed link rules, and generate a concise (<= 20 pages, target 8-10 pages) reproducible English final report in report/.
+description: Audit multi-database extracts in data/ and experiment/, enforce strict provenance, controlled terminology, and analytical decision rules, and synthesize a reproducible English final report (target 8-10 pages, hard cap <= 20 pages) in report/.
 recommended_model: solar-pro4
 reasoning_effort: medium
 context_window: max
 ---
 
-# 1. Repository Discovery (Run First)
-1. Read `README.md` to locate `data/`, `experiment/`, `skill/`, and `report/`.
-2. Run `python experiment/build_analysis.py` to confirm all summary CSVs (`experiment/table_*.csv`) and 300-DPI figures (`experiment/fig*.png`) regenerate cleanly from `data/*.csv`.
-3. Read `experiment/attempt_log.md` to populate the mandatory Attempts, Mistakes, and Improvements table (translated cleanly into English — never leave Korean words like "완료" in the English report).
+# Purpose & Core Reproducibility Principle
+This skill instructs an AI agent to independently audit the repository's extracted database tables (`data/*.csv`) and analytical outputs (`experiment/*`), then synthesize a complete, publication-grade English report (`report/report.docx` and `report/report.pdf`) from scratch.
+- **Never fabricate numbers, PMIDs, URLs, or assay findings.** Every quantitative figure, gene symbol, variant ID, and NCT number must come directly from `data/*.csv` or `experiment/table_*.csv`.
+- **Never blindly copy stale text.** Always regenerate `experiment/table_*.csv` and `experiment/fig*.png` from `data/*.csv` first, inspect all data files, and write a clean, self-contained `report/build_report.py` that builds `report/report.docx` dynamically from the CSVs according to every specification below.
+- **Never hand-edit `report/report.docx`.** If wording, layout, page count, or analytical conclusions need revision, update this `SKILL.md` and `report/build_report.py`, then regenerate.
+
+---
+
+# 1. Repository Discovery & Analysis Regeneration (Run First)
+1. Read `README.md` to confirm repository structure (`data/`, `experiment/`, `skill/`, `report/`).
+2. Run `python experiment/build_analysis.py` from the repository root and verify that all **7 summary CSVs** (`experiment/table_*.csv`) and all **6 high-resolution 300-DPI figures** (`experiment/fig*.png`) regenerate cleanly without error from `data/*.csv`.
+3. Inspect `experiment/attempt_log.md` to capture all 6 iterative attempts, pitfalls, lessons learned, and implemented fixes (translate cleanly into English; never leave Korean characters such as `"완료"` in the English report).
+4. Inspect `data/compounds_identity.csv`, `data/aopwiki_pathways.csv`, `data/expression_context.csv`, and all 7 CSVs in `experiment/` to confirm every dynamic count before writing.
+
+---
 
 # 2. Pre-Writing Evidence Audit Gate (Must Pass Before Writing)
-1. **Provenance completeness**: Every row cited from `data/*.csv` must contain `db_name`, `record_id`, `source_url`, and `retrieved`. Drop or flag any row missing provenance.
-2. **Species & condition context**: Preserve `Homo sapiens` vs mammalian/cell-line context and units (`IC50`, `Ki`, `EC50`, `AC50`, `TPM`, `log2FC`, `padj`). Never pool `AC50` and `IC50`/`Ki` into a single potency ranking.
-3. **Status discipline**: Distinguish `OBSERVED` from `NO_MATCH` (0-record coverage gap), `EXCLUDED_TEXT_MATCH`, and `EXCLUDED_DO_NOT_CITE` (`AOP 646` is excluded and never used as interaction evidence).
-4. **Prohibited sources**: Do **NOT** use or mention `STITCH` (`stitch-db.org`), unverified blogs, or fabricated PMIDs/URLs.
-5. **CTD provenance**: Insecticide human interactions come from `CTD_All_Ingredients_Human_Interactions.xlsx` (`2026-09-21`), and all 15 screening drugs (`3,650` curated human rows in `data/ctd_chemical_genes.csv` and all 120 pairs in `data/step1_ctd_screening_120pairs.csv`) come from the official CTD web UI batch export (`2026-12-19`, resolving the automated `2026-12-17` ALTCHA block without bypassing anti-bot controls).
+1. **Provenance completeness**: Verify every row cited from `data/*.csv` carries `db_name`, `record_id`, `source_url`, and `retrieved`. Exclude and report any row lacking provenance.
+2. **Species, tissue & unit discipline**:
+   - Preserve `Homo sapiens` vs. mammalian/cell-line context and exact units (`IC50`, `Ki`, `EC50`, `AC50`, `TPM`, `log2FC`, `padj`).
+   - **Never pool `AC50` with `IC50`/`Ki`/`EC50`** into a single potency ranking (keep Flumazenil's functional CYP `AC50` separate from its nanomolar GABA-A `Ki`).
+   - **Never conflate peripheral blood with adult CNS tissue**: `GEO GSE251778` is whole-blood Major Depressive Disorder (MDD) transcriptomics and must be framed strictly as peripheral psychiatric context, separate from `E-MTAB-513` adult brain vs. liver baseline expression.
+   - **Developmental boundary**: `AOP 442`'s downstream adverse outcome (`AO 402`, decreased cognitive function) is developmental; restrict its use to `MIE 1353` and early electrophysiology key events (`KE 1977`, `KE 1983`) for VGSC target context.
+3. **Status discipline**: Strictly distinguish `OBSERVED` from `NO_MATCH` (0-record coverage gap), `EXCLUDED_TEXT_MATCH` (ClinicalTrials.gov hits lacking a verified intervention arm), and `EXCLUDED_DO_NOT_CITE` (`AOP 646` is draft/under development and must never be cited as interaction evidence).
+4. **Independence & score-interpretation checks**:
+   - Two databases citing the same underlying study do **not** count as two independent clinical observations.
+   - `STRING v12.5` default combined scores integrate 7 association channels (including text mining and co-expression) and are **not** direct physical binding probabilities; always cross-check against the physical subnetwork (`CYP3A4–POR` drops from `0.979` to `0.597`, below `0.700`, whereas `GABRA1–GABRB2` remains `>= 0.99`).
+   - `ClinPGx` clinical annotation levels (`Level 1A`, `2A`, `2B`, `3`) are **ordinal evidence-strength tiers**, not quantitative effect-size ratios.
+5. **Prohibited sources**: Do **NOT** use or mention `STITCH` (`stitch-db.org`), unverified blogs, or unverified literature.
+6. **CTD provenance**: Insecticide human interactions originate from the curated `2026-09-21` snapshot (`CTD_All_Ingredients_Human_Interactions.xlsx`), and all 15 screening drugs (`3,650` curated human rows in `data/ctd_chemical_genes.csv` and all `120` pairs in `data/step1_ctd_screening_120pairs.csv`) originate from the official CTD web UI batch export (`2026-12-19`, resolving the automated `2026-12-17` ALTCHA anti-bot challenge without bypassing anti-bot controls).
 
-# 3. Mandatory Report Content (All 6 Required)
-1. **Database Summary Table (`experiment/table_1_db_summary.csv`)**: List all 12 DBs, the analytical question each answered, observed vs no-hit/excluded row counts, exact `retrieved` dates, and `file_path` in Table 1 (matching the course repository template; keep Tables 2–7 and all table captions clean without raw file paths).
-2. **Cross-DB Linkage Map (`experiment/fig1_db_linkage_map.png`)**: Explain deterministic identifier bridges (`CAS/CID/InChIKey -> GeneSymbol/NCBI GeneID -> UniProt/ENSP -> KEGG/Reactome/AOP/ClinPGx/NCT`) and explicitly separate **solid lines (DB-observed)** from **dashed lines (analyst-inferred)**.
-3. **Final 4 Candidate Pairs & Interaction Rationale (`experiment/table_2_pair_convergence.csv`, `fig2`, `fig3`)**:
-   - Pair 1: `Zeta-Cypermethrin + Phenobarbital` (INCB Green x Pyrethroid, Official KEGG Rank #1)
-   - Pair 2: `Zeta-Cypermethrin + Carbamazepine` (Psychiatric-Neuro x Pyrethroid, KEGG Rank #2 / CTD #1, `SCN1A` + `CYP3A4`)
-   - Pair 3: `Deltamethrin + Fluoxetine` (SSRI x Pyrethroid, KEGG Rank #3, `CYP2D6/2C19` phenoconversion risk)
-   - Pair 4: `Diazepam + Flumazenil` (INCB Green Antidote Control, competitive GABA-A antagonism)
-   - Report shared-node counts, interaction classification criteria, counter-evidence, and missingness side by side.
-4. **External Peer-Reviewed Literature (`experiment/table_4_external_literature.csv`)**: Cite verified PubMed PMIDs/DOIs (Soderlund 2012 `PMID:21710279`, Phillips et al. 2018 `PMID:29392710`, Bousman/Hicks et al. 2023 `PMID:37032427`, Skielboe et al. 1989 `PMID:2513859`, Wang et al. 2021 `PMID:35008465`).
-5. **Attempts, Mistakes, and Improvements Table**: Summarize `experiment/attempt_log.md` (6 attempts) in one concise English table.
-6. **Extra-Credit Analyses (`fig4`, `fig5`, `table_pgx_trials_summary.csv`)**:
-   - Psychiatric disease association (`CTD_DISEASE`, `GEO GSE251778` MDD peripheral blood context, `ClinicalTrials.gov` psychiatric studies).
-   - Inter-individual pharmacogenomic differences (`ClinPGx` `HLA-B*15:02` Level 1A, `SCN1A` Level 2B, `CYP2D6`/`CYP2C19` Level 3, plus pyrethroid 0-record coverage gaps).
+---
 
-# 4. Page Budget & Style Rules (Target 8-10 Pages, Hard Cap <= 20 Pages)
-- **Language**: English only for `report/report.docx` and `report/report.pdf` (zero Korean characters anywhere).
-- **Streamlined 7-Table Architecture (CRITICAL — Zero Redundancy, All <= 6 Columns)**:
-  - Produce **exactly 7 compact, non-redundant tables** — every table MUST have **<= 6 columns** so cells never wrap awkwardly.
-  - **Never duplicate data already plotted in figures** (do NOT add separate tables for Step 1 Top 10 already in `Fig 0`, STRING scores already in `Fig 4a`, E-MTAB-513 TPM already in `Fig 4b`, or raw unrelated GEO MDD gene dumps).
-  - Use **1-row-per-compound aggregated summary tables** (`table_compound_summary.csv` and `table_pgx_trials_summary.csv`) instead of multi-page raw ChEMBL/iLINCS/ClinPGx/ClinicalTrials dumps.
-- **Typography, Layout & Pagination**:
-  - `Calibri 9.8-10pt` body text, `0.65"-0.72"` margins, dark charcoal headings (`#1A1A1A` Title/H1 with subtle bottom border, `#2D3748` H2 — no bright blue headings).
-  - Do **NOT** insert manual `add_page_break()` calls.
-  - Set `w:cantSplit` on every table row, `w:tblHeader` on every table header row, `keep_with_next = True` on all headings, table titles, figure paragraphs, and table header-row paragraphs (and keep small tables `<= 8 rows` intact on a single page via `keep_with_next` on rows `0..n-2`).
-  - Round long floating-point decimals in prose/tables (`log2FC` to 3 decimals, `padj` to `%.2e`).
-- **Table styling (Clean Academic / Non-AI Look)**: Neutral light-gray header (`#E8EAED`) with dark charcoal bold text (`#1A1A1A`), pure white body rows (`#FFFFFF`), and subtle horizontal borders (`#D1D5DB`). Do **NOT** use dark blue headers (`#1F4E79`) or alternating blue zebra-striped rows.
-- **Figure palette & semantic consistency (`scientific-visualization` standard)**: Use the muted Nature / Paul Tol colorblind-safe editorial palette (`#2B4C7E` Deep Navy for KEGG Metabolism/Drugs, `#C85A32` Terracotta for KEGG Synaptic/Alerts, `#2A7B6F` Deep Teal for Insecticides/Physical/Selected, `#7D5A82` Dusty Plum for Psychiatric Disease, `#C99738` Warm Ochre for ClinPGx, `PuBu` sequential for heatmaps, and `#F5F5F4` neutral gray labeled `0` for zero-record coverage cells rather than opaque `GAP` abbreviations). Keep the same semantic color for the same concept across all 6 figures (`300 DPI`, `despine`, `layout="constrained"`).
-- **Visual-first compression**: Embed **ALL 6 figures** (`fig0_kegg_screening.png` through `fig5_pgx_and_trials_audit.png`; verify `embedded image count == 6`) numbered cleanly **`Figure 1` through `Figure 6`** (never start at `Figure 0`), centered at `6.2"-6.55"` width with italicized captions below. Match every caption strictly to the panels actually drawn in the PNG. Write prose in natural academic sentences (avoid ASCII `->` chains inside body paragraphs), use trailing periods on subsection headings (`1.1.`, `2.1.`, `3.1.`, `4.1.`, `4.2.`, `4.3.`, `5.1.`), and separate paired Reactome IDs with commas (`R-HSA-211948, R-HSA-211897`) so `check_numbers.py` achieves `0 unmatched`.
-- **Dynamic counts**: Compute all entity counts dynamically from `data/*.csv` and `experiment/*.csv` in Python (never hardcode prose counts).
-- **No hype, word-choice & self-contained prose**:
-  - *Prohibited wording*: Never use `STITCH`, ad-like/inflated claims (`100%`, `pure`, `perfect`, `proven synergy`), course/slide meta-commentary (`class exemplars excluded`, `from class slides`), abrupt references to discarded earlier drafts inside Sections 1–4 (confine all trial-and-error history strictly to Table 7), awkward `analyst-inferred`/`analyst-proposed` labels, `Figure 0`, inline ASCII `->` chains in prose, opaque `GAP` labels in charts, or any Korean characters (`완료`, etc.) in the English report.
-  - *Preferred wording*: Use clean `inferred` / `inferred link` (solid = DB-observed, dashed = inferred), explicit `0` / `0 (No DB entry)` / `0 (No PGx annotations)` labels, `Figure 1` through `Figure 6`, and plain academic prose (`For reproducible, pathway-level candidate screening...`). State only what the CSVs and verified literature support.
+# 3. Controlled Terminology & Word-Choice Rules (One Concept, One Term)
+Maintain consistent scientific terminology throughout the report:
+- **Standard glossary**: `AOP` (Adverse Outcome Pathway), `AOP network`, `MIE` (Molecular Initiating Event), `KE` (Key Event), `KER` (Key Event Relationship), `AO` (Adverse Outcome), `shared node`, `interaction` (default term), `additive`, `synergy`, `antagonism`, `phenoconversion`, `ordinal evidence level`.
+- **Prohibited wording (NEVER write any of these)**:
+  - `STITCH` (zero mentions anywhere in text, tables, figures, or references)
+  - Inflated or promotional claims (`100%`, `pure`, `perfect`, `proven synergy`, `confirmed clinical risk`)
+  - Course/slide meta-commentary (`class exemplars excluded`, `from class slides`, `per assignment rubric`)
+  - Abrupt traces of discarded earlier drafts inside Sections 1–4 (e.g., never write `"replaced an initial 46-gene list"` in Section 1.1; confine all iterative trial-and-error history strictly to Section 5 / Table 7 so Sections 1–4 read self-contained to a first-time reader)
+  - Awkward phrasing such as `"analyst-inferred"` or `"analyst-proposed"`
+  - `Figure 0` (always number figures `Figure 1` through `Figure 6`)
+  - Inline ASCII arrow chains (`->`) inside prose paragraphs (explain identifier bridges and AOP progressions in natural English sentences)
+  - Opaque `GAP` abbreviations inside charts or prose where plain `0` / `0 (No DB entry)` / `0 (No PGx annotations)` is clearer
+  - Raw repository file paths (`data/*.csv`, `experiment/*.csv`) inside Tables 2–7 or table captions (file paths belong **only** in Table 1's `File` column and the Section 5.1 Reproducibility paragraph)
+  - Any Korean characters (`완료`, etc.) anywhere in the English report
+- **Preferred wording**:
+  - `inferred` / `inferred link` / `inferred AOP link` (Solid = DB-observed; Dashed = inferred)
+  - `For reproducible, pathway-level candidate screening, we used official KEGG gene sets...`
+  - Trailing periods on all subsection headings (`1.1.`, `1.2.`, `2.1.`, `3.1.`, `4.1.`, `4.2.`, `4.3.`, `5.1.`, `5.2.`) and comma-separated Reactome IDs (`R-HSA-211948, R-HSA-211897`) so automated numeric verification (`check_numbers.py`) achieves **0 unmatched numbers**.
 
-# 5. Section-by-Section Paragraph & Content Blueprint (7 Tables, 6 Figures)
-Follow this exact structure when generating `report/report.docx`:
-- **Title & Executive Summary** (1 paragraph, <= 4 sentences): State the target adverse-outcome focus first (adult seizure `AOP 10 AO 613`, VGSC disruption `AOP 442 MIE 1353`, hepatic `CYP` metabolism), then summarize the 12 DB extracts, 7 unique compounds across 4 candidate pairs, objective KEGG screening of 120 pairs, and mechanistic scope (no mixture assay claim).
-- **Section 1 — Databases Extracted, Compound Scope & Step 1 Screening**:
-  - *Paragraph + Table 1* (12 rows x 5 cols from `experiment/table_1_db_summary.csv`): Introduce the 3-layer DB architecture (chemical/bioactivity, pathways/interactions/expression, clinical/PGx) and retrieval range (`2026-09-21` to `2026-12-19`, storing source URL and retrieval date per record), followed by `Database | Analytical Question Answered | Obs. / Excl. | Retrieved | File`.
-  - *Section 1.1. + Figure 1*: State `For reproducible, pathway-level candidate screening, we used official KEGG gene sets` (126 metab + 330 synaptic), explain `8 x 15 = 120` pairs reduced to `8 x 14` active pairs after excluding 0-hit Quetiapine, explicitly note skipping duplicate-drug ties at Ranks `#2` and `#4` so `#1, #3, #5` are selected, and explicitly state why `Pair 4 (Diazepam + Flumazenil; Skielboe et al., 1989, PMID:2513859)` was added separately outside the insecticide x drug matrix as a clinically established antagonism control.
-  - *Section 1.2. + Table 2* (7 rows x 6 cols from `experiment/table_compound_summary.csv`): Introduce the 7 unique compounds forming the 4 selected pairs (`Compound | PubChem / ChEMBL / CAS | Role / INCB Status | ChEMBL Hits | Top Human Potency | iLINCS L1000`), explicitly explaining why pyrethroids have 0 quantitative human ChEMBL hits (non-human insect/rodent assays) and why pyrethroids/Phenobarbital/Flumazenil have 0 hits in drug-focused `iLINCS L1000 LIB_5` (supplemented by 3 MoA/Target bridges).
-- **Section 2 — Cross-Database Identifier Linkage & Mechanistic Context**:
-  - *Paragraph + Figure 2* (`fig1_db_linkage_map.png`): Explain identifier bridges in natural prose (no ASCII `->` chains) and separate solid (DB-observed) vs dashed (analyst-inferred) edges.
-  - *Table 3* (10 rows x 6 cols from `experiment/table_3_evidence_edges.csv`): `Edge | Source -> Target | Link Type | Mechanistic Relation | DB & Record ID | Species`.
-  - *Section 2.1.* (1 citation-backed paragraph): Explicitly justify why the 3 mechanistic anchors were selected using DB records and peer-reviewed citations (`AOP 10` OECD-endorsed adult seizure for GABAergic drugs + ChEMBL Ki + Skielboe/Wang; `AOP 442 MIE 1353` VGSC target + Soderlund 2012 `PMID:21710279` + CTD `SCN1A`/ChEMBL `SCN9A`, noting developmental `AO 402` caveat and `AOP 646` `EXCLUDED_DO_NOT_CITE`; hepatic CYP axis + KEGG/E-MTAB-513/Bousman 2023 `PMID:37032427` + key `Reactome` reactions `R-HSA-76494`, `R-HSA-211948, R-HSA-211897`, `R-HSA-977443`, `R-HSA-5576891`, `R-HSA-112315`).
-- **Section 3 — Candidate Pair Convergence & Mechanistic Interaction Hypotheses**:
-  - *Paragraph + Figure 3* (`fig2_pair_shared_nodes.png`) + *Figure 4* (`fig3_integrated_network.png`).
-  - *Table 4* (4 rows x 6 cols from `experiment/table_2_pair_convergence.csv`): `Pair & Compounds | KEGG & CTD Overlap | Psych & PGx Nodes | AOP / Pathway Anchor | Interaction Class | Counter-Evidence / Gap`.
-  - *Section 3.1 — Per-Pair Mechanistic Cards* (Pairs 1–4, 2–3 crisp sentences each): Dynamic shared counts, PK/PD directionality, and counter-evidence/missingness.
-- **Section 4 — Physicality Audit, Tissue Context, Extra-Credit PGx & Literature**:
-  - *Section 4.1 + Figure 5* (`fig4_string_and_expression.png`): Contrast `STRING` functional vs physical dumbbell (`CYP3A4-POR` `0.979` to `0.597` drop vs `GABRA1-GABRB2` `>=0.99`), `E-MTAB-513` adult Brain vs Liver TPM, and `GEO GSE251778` whole-blood MDD context (top hit `GPR18`, `log2FC = -0.493`, `padj = 3.73e-07`, transparently separated from CNS targets).
-  - *Section 4.2 + Figure 6* (`fig5_pgx_and_trials_audit.png`) + *Table 5* (7 rows x 6 cols from `experiment/table_pgx_trials_summary.csv`): `Compound | ClinPGx Hits | Key Variants (Ordinal Level) | Total NCTs | Verified Active-Arm Exemplars | Audit Exclusions`.
-  - *Section 4.3 + Table 6* (5 rows x 5 cols from `experiment/table_4_external_literature.csv`): `Ref | Authors (Year) | Title & Journal | PMID / DOI | Role in Synthesis`.
-- **Section 5 — Documented Attempts, Limitations & Reproducibility**:
-  - *Paragraph + Table 7* (6 rows x 5 cols from `experiment/attempt_log.md`): `# | Attempt | Identified Pitfall | Lesson Learned | Implemented Fix`.
-  - *Section 5.1. — Core Limitations & Reproducibility*: State the 3 scientific boundaries (no mixture assay data; pyrethroid human clinical/PGx/iLINCS 0-record gaps; AOP 442 developmental AO & GEO whole-blood tissue boundary) plus 1 concise reproducibility paragraph referencing `data/`, `experiment/`, `skill/`, and `report/`.
-  - *Section 5.2. — References*: List 18 individual numbered references: the 5 verified peer-reviewed publications (PMID/DOI) followed by 13 individual database/record citations with exact URLs and retrieval dates (`2026-09-21` to `2026-12-19`).
+---
 
-# 6. Output, Numeric Audit & Reproducibility Loop
-- Generate `report/report.docx` (and convert to `report/report.pdf`) dynamically via `report/build_report.py` reading directly from `data/` and `experiment/`.
-- Run `python experiment/check_numbers.py --report report/report.docx --data . --ignore-small-ints` to verify numeric consistency against `data/` and `experiment/` source files.
-- If wording, length (> 20 pages), or conclusions need adjustment, **never hand-edit `report.docx`**; update this `SKILL.md` and `report/build_report.py`, then regenerate.
+# 4. Analytical & Decision Rules (Must Reproduce Identical Selections & Conclusions)
+
+## 4.1. Step 1 Candidate Screening Rule (120 Pairs -> 4 Final Pairs)
+- Input universe (`data/step1_ctd_screening_120pairs.csv`): 8 insecticides × 15 CNS/INCB drugs = `120` pairs. Drop `Quetiapine` after it returns `0` curated human CTD gene hits, leaving an active `8 × 14` screening matrix.
+- Official KEGG pathway filter (`data/kegg_pathways.csv`): Drug Metabolism (`hsa00980`, `hsa00982`, `hsa00983`; `126` unique human genes) + Synaptic Neurotransmission (`hsa04724`–`hsa04728`; `330` unique human genes).
+- **Exact 3-step selection rule**:
+  1. Rank descending by **official KEGG sum** (`kegg_metab + kegg_neuro`),
+  2. Break ties by **raw CTD human shared-gene overlap** (`ctd_shared_genes`),
+  3. Select the **top 1 representative pair per distinct drug class** to avoid repeating the same drug.
+- **Exact resulting selections (skipping duplicate-drug ties at Ranks #2 and #4)**:
+  - **Rank #1 -> Pair 1**: `Zeta-Cypermethrin + Phenobarbital` (`10M + 7N = 17` KEGG; `CTD = 35`; beats Rank #2 `Deltamethrin + Phenobarbital` tied at `17` with `CTD = 25`)
+  - **Rank #3 -> Pair 2**: `Zeta-Cypermethrin + Carbamazepine` (`7M + 9N = 16` KEGG; `CTD = 59`, highest CTD overlap; beats Rank #4 `Deltamethrin + Carbamazepine` tied at `16` with `CTD = 32`)
+  - **Rank #5 -> Pair 3**: `Deltamethrin + Fluoxetine` (`6M + 9N = 15` KEGG; `CTD = 15`; leading SSRI, outranking Rank #8 `Zeta-Cypermethrin + Fluoxetine` because `15` vs. `12` genes map to official KEGG pathways despite raw CTD `15` vs. `18`)
+- **Separate Antagonism Control Pair**: Outside the insecticide × drug matrix, add **Pair 4 (`Diazepam + Flumazenil`)** as a clinically established antagonism control combining an INCB Schedule IV benzodiazepine (`PD 006`) with its competitive GABA-A receptor antagonist (`Skielboe et al., 1989, PMID:2513859`), yielding **7 unique compounds** across the 4 pairs (`Zeta-Cypermethrin` shared by Pairs 1 and 2).
+
+## 4.2. Mechanistic Anchor Rationale (Strictly Data- & Literature-Backed)
+Justify the three mechanistic anchors purely from database evidence and peer-reviewed literature:
+1. **Adult Epileptic Seizure (`AOP 10`, `AO 613`)**: OECD-endorsed adult seizure pathway (`MIE 667` through `KEs 64, 669, 682, 616` to `AO 613`) matching the nanomolar GABA-A affinities of our GABAergic compounds (`Diazepam ChEMBL Ki = 6.60 nM`, `Flumazenil Ki = 0.60 nM`; `Skielboe et al., 1989`; `Wang et al., 2021`).
+2. **Voltage-Gated Sodium Channel Disruption (`AOP 442`, `MIE 1353`)**: Anchors the primary molecular target established for Type II pyrethroid neurotoxicity (`Soderlund, 2012, PMID:21710279`) and directly shared with Carbamazepine in `CTD` (`SCN1A`) and `ChEMBL` (`SCN9A IC50 = 22.0 uM`); explicitly bound `AO 402` as developmental and exclude draft `AOP 646`.
+3. **Hepatic Cytochrome P450 Metabolism (`KEGG hsa00980, hsa00982, hsa00983`)**: Selected empirically because the 120-pair `CTD × KEGG` screen concentrated its largest shared-gene overlaps in `CYP2B6`, `CYP2C9`, `CYP2C19`, `CYP2D6`, and `CYP3A4` pathways (up to `10` shared genes per pair), reinforced by hepatic tissue enrichment (`E-MTAB-513` liver `CYP2D6` `20.0` vs. brain `0.2` TPM), clinical phenoconversion guidelines (`Bousman et al., 2023, PMID:37032427`), and Reactome catalytic reactions (`R-HSA-76494`, `R-HSA-211948, R-HSA-211897`).
+
+## 4.3. Interaction Classification & Counter-Evidence Rule
+- Because no empirical in vitro or clinical mixture-toxicity assays exist for Pairs 1–3, **never claim confirmed clinical synergy**.
+- Classify directional PK/PD interaction hypotheses strictly from convergent nodes, known enzyme induction/inhibition, and receptor pharmacology, and **always present counter-evidence and missingness side by side** in Table 4 and Section 3.1.
+
+---
+
+# 5. Page Budget (Per-Section Allocation), Layout & Visual Design Rules
+
+## 5.1. Total & Per-Section Page Budget (Hard Cap <= 20 Pages; Target 8–10 Pages)
+No Table of Contents (omitted to keep the report concise; references are included inside the page count). Allocate space cleanly across sections:
+| Section | Target Length | Required Elements |
+|---|---|---|
+| Title & Executive Summary | ~0.3 page | Title, subtitle, 1 crisp 4-sentence summary paragraph |
+| Section 1 (1, 1.1, 1.2) | ~1.8 pages | 3-layer DB intro + Table 1; 1.1 screening + Figure 1; 1.2 7 compounds + Table 2 |
+| Section 2 (2, 2.1) | ~1.5 pages | Identifier linkage prose + Figure 2 + Table 3; 2.1 anchor rationale, AOP & Reactome |
+| Section 3 (3, 3.1) | ~2.0 pages | Multi-layer convergence + Figure 3 + Figure 4 + Table 4; 3.1 Pairs 1–4 cards |
+| Section 4 (4.1, 4.2, 4.3) | ~2.2 pages | 4.1 STRING/Expression + Figure 5; 4.2 ClinPGx/Trials + Figure 6 + Table 5; 4.3 Table 6 |
+| Section 5 (5, 5.1, 5.2) | ~1.2 pages | Table 7 (6 attempts); 5.1 3 limitations + reproducibility; 5.2 18 individual references |
+| **Total** | **~9.0 pages** | **Exactly 7 tables (<= 6 cols), 6 embedded figures, 18 references** |
+
+## 5.2. Typography, Table Styling & Pagination Rules
+- **Body font & margins**: `Calibri 9.8pt` (line spacing `1.12`), `0.65"` page margins on all sides (`7.20"` content width), centered page-number footer.
+- **Headings**: Dark charcoal (`#1A1A1A` Title `15.5pt` bold; `#1A1A1A` H1 `13.5pt` bold with thin `#D1D5DB` bottom border; `#2D3748` H2 `10.8pt` bold). Never use bright blue headings.
+- **Tables (Clean Academic / Non-AI Look)**:
+  - Produce **exactly 7 compact, non-redundant tables** — every table MUST have **<= 6 columns**.
+  - **Never duplicate data already plotted in figures** (no separate tables for Step 1 Top 10 already in Figure 1, STRING scores already in Figure 5a, E-MTAB-513 TPM already in Figure 5b, or raw unrelated GEO MDD gene dumps).
+  - Use **1-row-per-compound aggregated summary tables** (`table_compound_summary.csv` and `table_pgx_trials_summary.csv`) rather than multi-page raw CSV dumps.
+  - Header row: light neutral gray fill (`#E8EAED`), dark charcoal bold text (`#1A1A1A`), `#9CA3AF` bottom border, repeating header XML (`w:tblHeader`), `keep_with_next = True`.
+  - Body rows: pure white fill (`#FFFFFF`), `7.6–8.0pt` Calibri, subtle `#D1D5DB` horizontal rules only (no vertical borders, no dark-blue headers, no zebra striping).
+  - Pagination integrity: NO manual `add_page_break()` calls; apply `w:cantSplit` on every table row and `keep_with_next = True` on headings, table titles, figure paragraphs, and rows `0..n-2` of small tables (`<= 8` rows) so small tables never split awkwardly across pages.
+  - Numeric formatting: round long floats (`log2FC` to 3 decimals, `padj` to `%.2e`).
+- **Figures (`scientific-visualization` standard)**:
+  - Embed **ALL 6 PNGs** from `experiment/` (verify `embedded image count == 6`) centered at `6.20"–6.55"` width with italicized `8.6pt` gray captions below.
+  - Palette (Nature / Paul Tol muted colorblind-safe): Deep Navy `#2B4C7E` (KEGG Metabolism / CNS Drugs), Warm Terracotta `#C85A32` (KEGG Synaptic / Alert Drop), Deep Sage Teal `#2A7B6F` (Insecticides / Physical PPI / Selected Highlights), Dusty Plum `#7D5A82` (Psychiatric Disease / Brain TPM), Warm Ochre `#C99738` (ClinPGx / Liver TPM / Antidote), `PuBu` sequential heatmap, `#F5F5F4` neutral gray labeled `0` for zero-record cells. Maintain strict semantic color consistency across all 6 figures (`300 DPI`, `despine`, `layout="constrained"`).
+
+---
+
+# 6. Exact Specification of All 7 Tables, 6 Figures, Sections & 18 References
+
+## 6.1. Exact 7-Table Specification Matrix (All <= 6 Columns)
+| Table | Source CSV | Exact Columns (`<= 6`) | Rows | Notes |
+|---|---|---|---|---|
+| **Table 1** | `experiment/table_1_db_summary.csv` | `Database \| Analytical Question Answered \| Obs. / Excl. \| Retrieved \| File` | 12 | Format `Obs. / Excl.` as `f"{observed_rows} / {gap_or_excluded_rows}"`; right-align counts, center `Retrieved`. |
+| **Table 2** | `experiment/table_compound_summary.csv` | `Compound \| PubChem / ChEMBL / CAS \| Role / INCB Status \| ChEMBL Hits \| Top Human Potency \| iLINCS L1000` | 7 | 1 row per unique compound; Flumazenil CYP `AC50` noted separately. |
+| **Table 3** | `experiment/table_3_evidence_edges.csv` | `Edge \| Source -> Target \| Link Type \| Mechanistic Relation \| DB & Record ID \| Species` | 10 | Render `OBSERVED_SOLID` as `Solid (Observed)` and `INFERRED_DASHED` as `Dashed (Inferred)`. |
+| **Table 4** | `experiment/table_2_pair_convergence.csv` | `Pair & Compounds \| KEGG & CTD Overlap \| Psych & PGx Nodes \| AOP / Pathway Anchor \| Interaction Class \| Counter-Evidence / Gap` | 4 | Compact 6-col synthesis of all dynamically computed pair metrics. |
+| **Table 5** | `experiment/table_pgx_trials_summary.csv` | `Compound \| ClinPGx Hits \| Key Variants (Ordinal Level) \| Total NCTs \| Verified Active-Arm Exemplars \| Audit Exclusions` | 7 | 1 row per compound aggregating ClinPGx & ClinicalTrials.gov active-arm audit. |
+| **Table 6** | `experiment/table_4_external_literature.csv` | `Ref \| Authors (Year) \| Title & Journal \| PMID / DOI \| Role in Synthesis` | 5 | Verified PubMed articles (`LIT-01` to `LIT-05`). |
+| **Table 7** | `experiment/attempt_log.md` | `# \| Attempt \| Identified Pitfall \| Lesson Learned \| Implemented Fix` | 6 | Pure English summary of all 6 logged iterations (zero Korean characters; no raw `data/` paths inside cells). |
+
+## 6.2. Exact 6-Figure Mapping Specification
+| Report Number | File in `experiment/` | Width | Panels & Required Caption Content |
+|---|---|---|---|
+| **Figure 1** | `fig0_kegg_screening.png` | `6.55"` | `(a)` Full `8 x 14` official KEGG pathway score matrix (126 metab + 330 synaptic; green boxes on 3 selected pairs); `(b)` Top 10 ranked selection waterfall (solid = selected Pairs 1–3; faded = skipped with explicit tie/dup/rank reason). |
+| **Figure 2** | `fig1_db_linkage_map.png` | `6.20"` | 4-step left-to-right pipeline (`Step 1 Input -> Step 2 Target Lookup -> Step 3 Integration -> Step 4 Outcomes`) with concrete Carbamazepine trace; solid = DB-observed join, dashed = inferred AOP link. |
+| **Figure 3** | `fig2_pair_shared_nodes.png` | `6.30"` | `(a)` Dynamically computed multi-layer shared-node convergence across 4 pairs; `(b)` Compound × DB coverage matrix showing observed counts vs. `0` (gray) cells. |
+| **Figure 4** | `fig3_integrated_network.png` | `6.25"` | 4-layer integrated mechanistic network (Compounds, Shared Targets/CYPs, AOP Events, Psychiatric & ClinPGx Outcomes); solid = DB-observed, dashed = inferred AOP links. |
+| **Figure 5** | `fig4_string_and_expression.png` | `6.35"` | `(a)` Dumbbell comparison of STRING v12.5 full functional vs. physical scores (`CYP3A4–POR` `0.979` to `0.597` drop vs. `GABRA1–GABRB2` `>= 0.99`); `(b)` `E-MTAB-513` adult human brain vs. liver baseline `log10(TPM + 1)`. |
+| **Figure 6** | `fig5_pgx_and_trials_audit.png` | `6.35"` | `(a)` ClinPGx variant annotation counts and top ordinal evidence levels per compound (`0 (No DB entry)` / `0 (No PGx annotations)`); `(b)` Registered human studies in ClinicalTrials.gov (log scale). |
+
+## 6.3. Section-by-Section & Paragraph-by-Paragraph Blueprint
+- **Title, Subtitle & Executive Summary**: State the 12 standardized DB extracts, 4 candidate pairs spanning 7 unique compounds (2 Type II pyrethroids, 4 CNS/INCB drugs, 1 antidote), target adverse-outcome anchors (`AOP 10 AO 613`, `AOP 442 MIE 1353`, hepatic `CYP` metabolism), official KEGG screening of 120 pairs + antagonism control, and explicit bound that no empirical mixture assay exists.
+- **Section 1. Databases Extracted, Compound Scope & Step 1 Screening**:
+  - *Intro paragraph + Table 1*: Introduce extraction period (`2026-09-21` to `2026-12-19`), the 3 complementary DB layers (chemical/bioactivity, pathways/interactions/expression, clinical/PGx), and note that every record stores its source URL and retrieval date.
+  - *Section 1.1. Objective Step 1 Screening + Figure 1*: State `For reproducible, pathway-level candidate screening, we used official KEGG gene sets` (`hsa00980/982/983` 126 genes + `hsa04724-28` 330 genes), `8 x 15 = 120` pairs -> `8 x 14` active pairs after excluding 0-hit `Quetiapine`, the 3-step selection rule, skipping duplicate-drug ties at Ranks `#2` and `#4` to select `#1, #3, #5`, and adding `Pair 4 (Diazepam + Flumazenil; Skielboe et al., 1989, PMID:2513859)` separately outside the matrix as a clinically established antagonism control.
+  - *Section 1.2. Selected Compound Identity, Bioactivity & Signature Coverage + Table 2*: Introduce the 7 unique compounds (Zeta-Cypermethrin shared across Pairs 1–2), INCB Schedule IV status (`Phenobarbital PP 008`, `Diazepam PD 006`), Flumazenil `AC50` separation, and explicitly explain **why** pyrethroid ChEMBL human `IC50/Ki/EC50/AC50` = 0 (insect/rodent pesticide assays) and why pyrethroids/Phenobarbital/Flumazenil = 0 in drug-focused `iLINCS L1000 LIB_5` (supplemented by 3 MoA/Target bridges: sodium channel, GABA, CYP3A4).
+- **Section 2. Cross-Database Identifier Linkage & Mechanistic Context**:
+  - *Intro paragraph + Figure 2 + Table 3*: Explain identifier bridges in natural prose (PubChem CID/CAS/InChIKey to ChEMBL/CTD NCBI GeneID/HGNC symbols, then via UniProt/ENSP to pathway/PPI/AOP/PGx/clinical DBs) without ASCII `->` chains, separating solid (DB-observed) from dashed (inferred) edges.
+  - *Section 2.1. Mechanistic Anchor Rationale, AOP-Wiki & Reactome Context*: Give the full DB- and literature-backed justification for all 3 anchors (Section 4.2 above), `n_aop_obs` observed events (`13`), developmental `AO 402` boundary, strict exclusion of `AOP 646` (`EXCLUDED_DO_NOT_CITE`), and Reactome IDs (`R-HSA-76494`, `R-HSA-211948, R-HSA-211897`, `R-HSA-977443`, `R-HSA-5576891`, `R-HSA-112315`).
+- **Section 3. Candidate Pair Convergence & Mechanistic Interaction Hypotheses**:
+  - *Intro paragraph + Figure 3 + Figure 4 + Table 4*: Highlight dynamic composite counts (`Pair 2` highest composite & CTD overlap), systematic pyrethroid 0-record human gaps in ChEMBL/iLINCS/ClinPGx, and 4-layer synthesis.
+  - *Section 3.1. Per-Pair Mechanistic Cards* (4 bold-lead cards, 2–3 crisp sentences each, all counts dynamically read from `table_2_pair_convergence.csv`):
+    - **Pair 1 (`Zeta-Cypermethrin + Phenobarbital`)**: KEGG 10M/7N, CTD 35, dynamic psych/composite counts; INCB Schedule IV barbiturate inducing `CYP2B6/CYP3A4` + GABA-A PAM opposing `AOP 10 AO 613` (`Mixed PK Induction + PD Opposing`); caveat: pyrethroid lacks human ChEMBL/iLINCS/ClinPGx/NCT data and Phenobarbital suppresses seizures.
+    - **Pair 2 (`Zeta-Cypermethrin + Carbamazepine`)**: Highest CTD (`59`), KEGG 7M/9N, dynamic psych/composite counts; direct `SCN1A` VGSC convergence with opposing gating (pyrethroid prolongs opening [`Soderlund, 2012`] vs. Carbamazepine stabilizes inactivated state) + `CYP3A4` induction + `ClinPGx` `HLA-B*15:02` L1A & `SCN1A rs3812718` L2B; caveat: net direction depends on exposure ratio and CYP3A4 auto-induction.
+    - **Pair 3 (`Deltamethrin + Fluoxetine`)**: KEGG 6M/9N, CTD 15, dynamic psych/composite counts (`ABCB1, BCL2, BDNF, CASP3, CYP2D6, SCN2A`); strong `CYP2D6/CYP2C19` inhibition (phenoconversion) creating plausible PK-inhibition synergy risk; caveat: CPIC 2023 (`PMID:37032427`) assigns no genotype-only dosing change for Fluoxetine monotherapy and Deltamethrin lacks human ChEMBL `IC50`.
+    - **Pair 4 (`Diazepam + Flumazenil`)**: KEGG 0M/1N, CTD 3, dynamic psych/composite counts centered on `GABRG2` and nanomolar human ChEMBL `Ki` (`6.60 nM` vs. `0.60 nM`); competitive benzodiazepine-site reversal (`Skielboe et al., 1989`); counter-evidence: high micromolar Diazepam bypasses Flumazenil via low-affinity sites (`Wang et al., 2021, PMID:35008465`).
+- **Section 4. Physicality Audit, Tissue Context, Extra-Credit PGx & Literature**:
+  - *Section 4.1. STRING Physical vs. Functional Audit & Human Tissue Expression + Figure 5*: Contrast `GABRA1–GABRB2` / `GABRA1–GABRG2` (`>= 0.99`) vs. `CYP3A4–POR` (`0.979` to `0.597`, below `0.700`) and `CYP2C19–CYP3A4` / `AKT1–BCL2` (`0` physical); report `E-MTAB-513` brain segregation (`GABRA1` `45.0`, `GABRB2` `27.0`, `SCN2A` `18.0`, `SCN1A` `14.0` TPM; Liver `0.0`) vs. liver `CYP2D6` (`20.0` vs. `0.2` TPM); report `GEO GSE251778` top whole-blood MDD DEG dynamically (`GPR18`, `log2FC = -0.493`, `padj = 3.73e-07`) strictly as peripheral psychiatric context.
+  - *Section 4.2. Extra Credit: Inter-Individual PGx (ClinPGx) & ClinicalTrials.gov Audit + Figure 6 + Table 5*: Note ordinal ClinPGx tiers (`Carbamazepine` 11 annotations led by `HLA-B*15:02` L1A & `SCN1A rs3812718` L2B; L3 for Fluoxetine `CYP2D6`, Diazepam `CYP2C19`, Phenobarbital `HLA-B*51:01`) and `ClinicalTrials.gov armsInterventionsModule` audit excluding non-intervention text matches (`NCT07004257`, `NCT04230161` -> `EXCLUDED_TEXT_MATCH`).
+  - *Section 4.3. External Peer-Reviewed Literature Anchors + Table 6*: Summarize the 5 verified PubMed references.
+- **Section 5. Documented Attempts, Limitations & Reproducibility**:
+  - *Intro + Table 7*: Summarize all 6 documented iterations from `experiment/attempt_log.md` in crisp English: (1) manual 46-gene panel -> official KEGG pathways; (2) automated `2026-12-17` CTD ALTCHA block -> official `2026-12-19` web UI export of all 15 drugs (`3,650` human rows); (3) AOP-Wiki JSON 0-event failure -> BeautifulSoup HTML parse (`14` rows, `AOP 646` excluded); (4) iLINCS `perturbagen` filter bug -> `treatment` key + 3 MoA bridges; (5) raw Deltamethrin ClinicalTrials count (`13`) -> `armsInterventionsModule` audit; (6) STRING `CYP3A4–POR` `0.979` misinterpretation -> parallel functional/physical subnetwork dumbbell audit.
+  - *Section 5.1. Core Limitations & Reproducibility*: State the **3 scientific boundaries** (no mixture assays / PK-PD plausibility only; pyrethroid 0-record human clinical/PGx/iLINCS gaps; `AOP 442` developmental `AO 402` & `GEO` whole-blood tissue boundary) followed by 1 concise reproducibility paragraph referencing `data/`, `experiment/build_analysis.py`, `report/build_report.py`, `skill/evidence-report/SKILL.md`, and `experiment/check_numbers.py`.
+  - *Section 5.2. References*: List all **18 individual numbered references** (8.4pt hanging indent):
+    1. Soderlund DM (2012), *Arch Toxicol*, `PMID:21710279`, `DOI:10.1007/s00204-011-0726-x`
+    2. Phillips EJ et al. (2018), *Clin Pharmacol Ther*, `PMID:29392710`, `DOI:10.1002/cpt.1004`
+    3. Bousman CA, Hicks JK et al. (2023), *Clin Pharmacol Ther*, `PMID:37032427`, `PMCID:PMC10564324`
+    4. Skielboe M et al. (1989), *Br J Anaesth*, `PMID:2513859`
+    5. Wang N et al. (2021), *Int J Mol Sci*, `PMID:35008465`
+    6. PubChem (`https://pubchem.ncbi.nlm.nih.gov/`, retrieved `2026-12-17`)
+    7. INCB Green List (`https://www.incb.org/`, cross-checked `2026-12-17`)
+    8. ChEMBL (`https://www.ebi.ac.uk/chembl/`, retrieved `2026-12-17`)
+    9. CTD (`https://ctdbase.org/`, snapshots `2026-09-21`, `2026-11-13`; web export `2026-12-19`)
+    10. AOP-Wiki AOP 10 (`https://aopwiki.org/aops/10`, retrieved `2026-12-17`)
+    11. AOP-Wiki AOP 442 (`https://aopwiki.org/aops/442`, retrieved `2026-12-17`)
+    12. Expression Atlas E-MTAB-513 (`https://www.ebi.ac.uk/gxa/experiments/E-MTAB-513/Results`, retrieved `2026-10-07`)
+    13. GEO GSE251778 (`https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE251778`, retrieved `2026-11-13`)
+    14. iLINCS L1000 LIB_5 (`http://www.ilincs.org/ilincs/signatures/main`, retrieved `2026-12-17`)
+    15. STRING v12.5 (`https://string-db.org/`, TaxID 9606, retrieved `2026-12-17`)
+    16. KEGG (`https://www.kegg.jp/`, `hsa00980/982/983` & `hsa04724-28`, retrieved `2026-12-17`)
+    17. Reactome (`https://reactome.org/`, `R-HSA-76494, R-HSA-211948, R-HSA-211897, R-HSA-977443, R-HSA-5576891, R-HSA-112315`, retrieved `2026-12-17`)
+    18. ClinPGx (`https://www.clinpgx.org/`) and ClinicalTrials.gov API v2 (`https://clinicaltrials.gov/`, retrieved `2026-12-17`)
+
+---
+
+# 7. Output, Automated Verification & Completion Checklist
+1. Save the generator script as `report/build_report.py`, run it to generate `report/report.docx`, and export `report/report.pdf` (when Word/LibreOffice is available).
+2. Run all mandatory post-build audits:
+   - `python experiment/check_numbers.py --report report/report.docx --data . --ignore-small-ints` -> **MUST PASS (`Unmatched candidates: 0`)**.
+   - Confirm programmatically: `len(tables) == 7` (all `<= 6` columns), `len(inline_shapes) == 6`, `'stitch' not in text.lower()`, zero Korean characters, and `PDF pages <= 20` (target `8–10` pages).
+3. In your final response, include a **Completion Checklist** mapping all 6 mandatory requirements + extra-credit items (Psychiatric disease & Inter-individual PGx) to their exact report sections, tables, and figures.
