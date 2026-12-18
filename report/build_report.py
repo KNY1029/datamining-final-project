@@ -482,11 +482,13 @@ def main():
         f"voltage-gated sodium channel target established as the primary pyrethroid site (Soderlund, 2012, PMID:21710279) "
         f"and shared with Carbamazepine in CTD (SCN1A) and ChEMBL (SCN9A IC50 = 22.0 uM); because AO 402 is developmental, "
         f"only MIE 1353 and early electrophysiology KEs are used here, while draft AOP 646 is strictly excluded "
-        f"(EXCLUDED_DO_NOT_CITE). Third, hepatic cytochrome P450 metabolism (KEGG hsa00980, hsa00982, hsa00983; "
-        f"E-MTAB-513 liver CYP2D6 20.0 vs. brain 0.2 TPM; Bousman et al., 2023, PMID:37032427) anchors enzyme induction and "
-        f"inhibition across insecticide–drug pairs, complemented by expert-curated Reactome reactions for POR-mediated CYP450 "
-        f"reduction (R-HSA-76494), CYP3A4 substrate metabolism (R-HSA-211948, R-HSA-211897), GABA receptor activation "
-        f"(R-HSA-977443), VGSC conduction (R-HSA-5576891), and chemical synaptic transmission (R-HSA-112315).",
+        f"(EXCLUDED_DO_NOT_CITE). Third, hepatic cytochrome P450 metabolism (KEGG hsa00980, hsa00982, hsa00983) was "
+        f"selected because the 120-pair CTD x KEGG screen concentrated its largest shared-gene overlaps in CYP2B6, "
+        f"CYP2C9, CYP2C19, CYP2D6, and CYP3A4 pathways (up to 10 shared genes per pair; E-MTAB-513 liver CYP2D6 20.0 vs. "
+        f"brain 0.2 TPM; Bousman et al., 2023, PMID:37032427), complemented by expert-curated Reactome reactions for "
+        f"POR-mediated CYP450 reduction (R-HSA-76494), CYP3A4 substrate metabolism (R-HSA-211948, R-HSA-211897), GABA "
+        f"receptor activation (R-HSA-977443), VGSC conduction (R-HSA-5576891), and chemical synaptic transmission "
+        f"(R-HSA-112315).",
     )
 
     # ===================== Section 3 =====================
