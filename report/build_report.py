@@ -415,8 +415,11 @@ def main():
         f"Compound identities were verified via PubChem CID, ChEMBL ID, CAS number, 14-character InChIKey, and INCB Green "
         f"List control status (Schedule IV: Phenobarbital PP 008, Diazepam PD 006). Table 2 consolidates identity with "
         f"quantitative Homo sapiens ChEMBL bioactivity (keeping Flumazenil functional CYP AC50 separate from IC50/Ki/EC50 "
-        f"potency) and iLINCS L1000 transcriptomic coverage; three additional MoA/Target L1000 bridges (sodium channel, "
-        f"GABA, CYP3A4) supplement pathway context where direct compound signatures are absent.",
+        f"potency) and iLINCS L1000 transcriptomic coverage. Both pyrethroids are registered in ChEMBL (CHEMBL373204, "
+        f"CHEMBL1593566) but return 0 quantitative Homo sapiens IC50/Ki/EC50/AC50 records because pesticide bioassays are "
+        f"predominantly non-human (insect/rodent); likewise, both pyrethroids, Phenobarbital, and Flumazenil are absent "
+        f"from the drug-focused iLINCS L1000 LIB_5 library, so three MoA/Target bridges (sodium channel, GABA, CYP3A4) "
+        f"supplement pathway context.",
         space_after=Pt(3),
     )
 
