@@ -637,8 +637,8 @@ nodes = {
     "AOP442":       (10.5, 7.6, OI_PURPLE, "#F8F5F9", "AOP 442 (MIE 1353)\nVGSC Disruption"),
     "AOP10":        (10.5, 3.6, OI_PURPLE, "#F8F5F9", "AOP 10 (AO 613)\nEpileptic Seizure"),
 
-    # Col 4 (x=14.2): 2 Extra Credit nodes
-    "Psych":        (14.2, 6.2, OI_VERM,   "#FBF4F1", "Psychiatric Disorders\n(Bipolar/MDD/Epilepsy)"),
+    # Col 4 (x=14.2): 2 Extra Credit nodes (Semantic consistency: Psych=Plum, PGx=Ochre)
+    "Psych":        (14.2, 6.2, OI_PURPLE, "#F8F5F9", "Psychiatric Disorders\n(Bipolar/MDD/Epilepsy)"),
     "PGx":          (14.2, 1.8, OI_ORANGE, "#FBF8F1", "ClinPGx Variants\nHLA-B*15:02, CYP2D6"),
 }
 
@@ -668,22 +668,22 @@ clean_edge("Flumazenil", "GABRG2", False, OI_ORANGE)
 clean_edge("Deltamethrin", "CYP2D6/2C19", False, OI_GREEN)
 clean_edge("Fluoxetine", "CYP2D6/2C19", False, OI_BLUE)
 
-# Target -> Clinical/PGx solid edges
-clean_edge("SCN1A", "Psych", False, OI_VERM)
-clean_edge("GABRG2", "Psych", False, OI_VERM)
+# Target -> Clinical/PGx solid edges (Semantic consistency: Psych=Plum, PGx=Ochre)
+clean_edge("SCN1A", "Psych", False, OI_PURPLE)
+clean_edge("GABRG2", "Psych", False, OI_PURPLE)
 clean_edge("CYP3A4", "PGx", False, OI_ORANGE)
 clean_edge("CYP2D6/2C19", "PGx", False, OI_ORANGE)
 
 # Dashed analyst-inferred edges (Target -> AOP)
-clean_edge("SCN1A", "AOP442", True, OI_PURPLE)
-clean_edge("GABRG2", "AOP10", True, OI_PURPLE)
-clean_edge("AOP442", "AOP10", True, OI_PURPLE)
+clean_edge("SCN1A", "AOP442", True, OI_GRAY)
+clean_edge("GABRG2", "AOP10", True, OI_GRAY)
+clean_edge("AOP442", "AOP10", True, OI_GRAY)
 
 ax.legend(handles=[
     Line2D([0], [0], color=OI_BLUE, lw=1.5, label="Solid: DB-observed interaction"),
-    Line2D([0], [0], color=OI_PURPLE, lw=1.5, ls="--", label="Dashed: Analyst-inferred AOP link"),
-    Patch(fc="#FFF5F0", ec=OI_VERM, label="Psychiatric Disease Hub"),
-    Patch(fc="#FFFBEB", ec=OI_ORANGE, label="ClinPGx / Antidote Hub"),
+    Line2D([0], [0], color=OI_GRAY, lw=1.5, ls="--", label="Dashed: Analyst-inferred AOP link"),
+    Patch(fc="#F8F5F9", ec=OI_PURPLE, label="Psychiatric Disease Hub"),
+    Patch(fc="#FBF8F1", ec=OI_ORANGE, label="ClinPGx / Antidote Hub"),
 ], loc="lower center", bbox_to_anchor=(0.5, -0.05), ncol=4, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=7.0)
 fig.savefig(OUT / "fig3_integrated_network.png", dpi=300)
 plt.close(fig)
@@ -759,7 +759,7 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.6), layout="constrained")
 
 pgx_order = ["Carbamazepine", "Phenobarbital", "Fluoxetine", "Diazepam", "Flumazenil", "Zeta-Cypermethrin", "Deltamethrin"]
 pgx_counts = [sum(1 for r in clinpgx if r["compound"]==c and r["evidence_status"]=="OBSERVED") for c in pgx_order]
-pgx_colors = [OI_VERM if c=="Carbamazepine" else (OI_BLUE if cnt>0 else "#D1D5DB") for c, cnt in zip(pgx_order, pgx_counts)]
+pgx_colors = [OI_ORANGE if c=="Carbamazepine" else (OI_BLUE if cnt>0 else "#D1D5DB") for c, cnt in zip(pgx_order, pgx_counts)]
 yy1 = np.arange(len(pgx_order))[::-1]
 ax1.barh(yy1, pgx_counts, color=pgx_colors, height=0.58)
 ax1.set_yticks(yy1); ax1.set_yticklabels([c.replace("Zeta-Cypermethrin","Zeta-Cyp.") for c in pgx_order], fontsize=7.8)
