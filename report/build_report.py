@@ -470,19 +470,23 @@ def main():
         font_size=Pt(7.7),
     )
 
-    heading(doc, "2.1. AOP-Wiki & Reactome Mechanistic Anchors", 2)
+    heading(doc, "2.1. Mechanistic Anchor Rationale, AOP-Wiki & Reactome Context", 2)
     body(
         doc,
-        f"Parsing official AOP-Wiki HTML pages secured {n_aop_obs} observed key events across two mechanistic pathways: "
-        f"OECD-endorsed AOP 10, progressing from picrotoxin-site iGABAR binding (MIE 667) through reduced chloride "
-        f"conductance and synaptic inhibition (KEs 64, 669, 682, and 616) to adult epileptic seizure (AO 613), and "
-        f"AOP 442, linking VGSC binding (MIE 1353) through gating and action-potential disruption (KEs 1977 and 1983) "
-        f"to decreased cognitive function (AO 402). Because AOP 442's downstream adverse outcome is developmental, only "
-        f"MIE 1353 and early electrophysiology KEs are used here for VGSC target context, and draft AOP 646 is strictly "
-        f"excluded (EXCLUDED_DO_NOT_CITE). Expert-curated Reactome reactions anchor the catalytic and synaptic layers: "
-        f"POR-mediated CYP450 reduction (R-HSA-76494), CYP3A4 substrate metabolism (R-HSA-211948, R-HSA-211897), GABA "
-        f"receptor activation (R-HSA-977443), VGSC conduction (R-HSA-5576891), and chemical synaptic transmission "
-        f"(R-HSA-112315).",
+        f"Three mechanistic anchors were selected directly from database records and peer-reviewed literature to span both "
+        f"pharmacodynamic neurotoxicity and pharmacokinetic metabolism. First, OECD-endorsed AOP 10 (MIE 667 picrotoxin-site "
+        f"iGABAR binding through KEs 64, 669, 682, and 616 to adult epileptic seizure AO 613; {n_aop_obs} observed AOP-Wiki "
+        f"events across AOP 10 and AOP 442) provides the validated adult seizure benchmark matching our GABAergic compounds "
+        f"(Diazepam ChEMBL Ki = 6.60 nM, Flumazenil Ki = 0.60 nM; Skielboe et al., 1989; Wang et al., 2021). Second, "
+        f"AOP 442 (MIE 1353 VGSC binding through KEs 1977 and 1983 to developmental cognitive decrease AO 402) anchors the "
+        f"voltage-gated sodium channel target established as the primary pyrethroid site (Soderlund, 2012, PMID:21710279) "
+        f"and shared with Carbamazepine in CTD (SCN1A) and ChEMBL (SCN9A IC50 = 22.0 uM); because AO 402 is developmental, "
+        f"only MIE 1353 and early electrophysiology KEs are used here, while draft AOP 646 is strictly excluded "
+        f"(EXCLUDED_DO_NOT_CITE). Third, hepatic cytochrome P450 metabolism (KEGG hsa00980, hsa00982, hsa00983; "
+        f"E-MTAB-513 liver CYP2D6 20.0 vs. brain 0.2 TPM; Bousman et al., 2023, PMID:37032427) anchors enzyme induction and "
+        f"inhibition across insecticide–drug pairs, complemented by expert-curated Reactome reactions for POR-mediated CYP450 "
+        f"reduction (R-HSA-76494), CYP3A4 substrate metabolism (R-HSA-211948, R-HSA-211897), GABA receptor activation "
+        f"(R-HSA-977443), VGSC conduction (R-HSA-5576891), and chemical synaptic transmission (R-HSA-112315).",
     )
 
     # ===================== Section 3 =====================
