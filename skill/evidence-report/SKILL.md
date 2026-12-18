@@ -1,13 +1,13 @@
 ---
 name: evidence-report
-description: Audit multi-database extracts in data/ and experiment/, enforce strict provenance, controlled terminology, and analytical decision rules, and synthesize a reproducible English final report (target 8-10 pages, hard cap <= 20 pages) in report/.
+description: Audit multi-database extracts in data/ and experiment/, enforce strict provenance, controlled terminology, and analytical decision rules, and synthesize a reproducible English final report (hard cap <= 20 pages; written for a second-year undergraduate who took this course) in report/.
 recommended_model: solar-pro4
 reasoning_effort: medium
 context_window: max
 ---
 
 # Purpose & Core Reproducibility Principle
-This skill instructs an AI agent to independently audit the repository's extracted database tables (`data/*.csv`) and analytical outputs (`experiment/*`), then synthesize a complete, publication-grade English report (`report/report.docx` and `report/report.pdf`) from scratch.
+This skill instructs an AI agent to independently audit the repository's extracted database tables (`data/*.csv`) and analytical outputs (`experiment/*`), then synthesize a complete, clear, evidence-traceable English report (`report/report.docx` and `report/report.pdf`) from scratch.
 - **Never fabricate numbers, PMIDs, URLs, or assay findings.** Every quantitative figure, gene symbol, variant ID, and NCT number must come directly from `data/*.csv` or `experiment/table_*.csv`.
 - **Never blindly copy stale text.** Always regenerate `experiment/table_*.csv` and `experiment/fig*.png` from `data/*.csv` first, inspect all data files, and write a clean, self-contained `report/build_report.py` that builds `report/report.docx` dynamically from the CSVs according to every specification below.
 - **Never hand-edit `report/report.docx`.** If wording, layout, page count, or analytical conclusions need revision, update this `SKILL.md` and `report/build_report.py`, then regenerate.
@@ -89,32 +89,49 @@ Justify the three mechanistic anchors purely from database evidence and peer-rev
 
 # 5. Page Budget (Per-Section Allocation), Layout & Visual Design Rules
 
-## 5.1. Total & Per-Section Page Budget (Hard Cap <= 20 Pages; Target 8–10 Pages)
-No Table of Contents (omitted to keep the report concise; references are included inside the page count). Allocate space cleanly across sections:
-| Section | Target Length | Required Elements |
+## 5.1. Section Scope and Length Control (Hard Cap <= 20 Pages)
+The English report must be understandable to a second-year undergraduate who has taken this data-mining course. There is no 8-10-page target. References, figures and tables count toward the 20-page cap. Keep the existing analytical order and required displays, but allocate explanation by the question each subsection answers.
+
+| Part | Main-text word guide | What the reader should understand |
 |---|---|---|
-| Title & Executive Summary | ~0.3 page | Title, subtitle, 1 crisp 4-sentence summary paragraph |
-| Section 1 (1, 1.1, 1.2) | ~1.8 pages | 3-layer DB intro + Table 1; 1.1 screening + Figure 1; 1.2 7 compounds + Table 2 |
-| Section 2 (2, 2.1) | ~1.5 pages | Identifier linkage prose + Figure 2 + Table 3; 2.1 anchor rationale, AOP & Reactome |
-| Section 3 (3, 3.1) | ~2.0 pages | Multi-layer convergence + Figure 3 + Figure 4 + Table 4; 3.1 Pairs 1–4 cards |
-| Section 4 (4.1, 4.2, 4.3) | ~2.2 pages | 4.1 STRING/Expression + Figure 5; 4.2 ClinPGx/Trials + Figure 6 + Table 5; 4.3 Table 6 |
-| Section 5 (5, 5.1, 5.2) | ~1.2 pages | Table 7 (6 attempts); 5.1 3 limitations + reproducibility; 5.2 18 individual references |
-| **Total** | **~9.0 pages** | **Exactly 7 tables (<= 6 cols), 6 embedded figures, 18 references** |
+| Title and summary | 130-190 | Research question, scope, selected pairs and what the evidence can establish. |
+| Section 1 introduction | 60-120 | What each group of databases contributes and what archived record counts mean. |
+| Section 1.1 | 240-340 | Input universe, shared genes, KEGG score, tie-break, distinct-drug rule, three-pair budget and separate control. |
+| Section 1.2 | 180-280 | Identity checks, assay measures and units, signatures and genuine query gaps. |
+| Section 2 introduction | 120-200 | Identifier links, nodes and edges, observed relationships and inferred links. |
+| Section 2.1 | 260-380 | AOP terminology and why adult seizure, sodium channels and metabolism help answer the question; one short paragraph per mechanism after the introduction. |
+| Section 3 introduction | 120-210 | Shared versus contextual genes, separate counts, and the PK/PD distinction. |
+| Section 3.1 | 380-560 total | Each pair: important result, plain-language mechanism, possible direction and concrete counter-evidence or limitation. |
+| Section 4.1 | 260-380 | Functional versus physical evidence, missing scores, baseline RNA/TPM, blood versus brain, log2FC and adjusted p-values. |
+| Section 4.2 | 190-320 | PGx and evidence tiers, genetic variant notation, actual interventions and limits of trial registration. |
+| Section 4.3 | 25-60 | What the literature adds; retain detailed references in Table 6 and the reference list. |
+| Section 5 introduction | 15-45 | Purpose of the historical attempts table without repeating its contents. |
+| Section 5.1 | 200-320 | Scientific limits and practical reproduction commands; distinguish code regeneration from independent model generation. |
+| Section 5.2 | As needed | The 18 source references, with source IDs and retrieval dates preserved. |
+
+These ranges guide comparable depth, not word-for-word reproduction or mandatory padding. Count narrative prose separately from headings, captions, table cells and references. A justified local deviation is acceptable if the question is answered and the total stays within 20 pages. Inspect the actual document rather than estimating pages from word counts. Cut repeated values and generic background before cutting an explanation needed to interpret a result.
+
+### Reader-Level Writing Rules
+- Define unfamiliar terms and abbreviations briefly at first use, then use the same term consistently. Explain PK/PD, induction/inhibition, phenoconversion, PGx tiers, assay measures, RNA/TPM and plot transformations where they affect interpretation. Do not repeat definitions in every section.
+- Keep scientific identifiers so claims remain traceable, but place supporting record lists in tables/references. Explain what a gene or pathway contributes before listing IDs.
+- Prefer direct sentences with one main claim. Break a dense paragraph by its question or mechanism. Do not impose a fixed sentence count that forces several ideas into one sentence.
+- For a result that needs interpretation, explain what it means for the candidate pair and state the relevant limit. Preserve evidence strength, uncertainty and alternative directions; simple wording must not turn an association into a direct mechanism or a possible interaction into measured synergy.
+- Use tables and figures for comparisons, not as substitutes for explaining unfamiliar measures. Captions should explain non-obvious scales and missing values. Never add unsupported results or a long textbook glossary to make the prose easier.
 
 ## 5.2. Typography, Table Styling & Pagination Rules
-- **Body font & margins**: `Calibri 9.8pt` (line spacing `1.12`), `0.65"` page margins on all sides (`7.20"` content width), centered page-number footer.
+- **Body font & margins**: `Calibri 10.5pt` (line spacing `1.12`), `0.65"` page margins on all sides (`7.20"` content width), centered page-number footer.
 - **Headings**: Dark charcoal (`#1A1A1A` Title `15.5pt` bold; `#1A1A1A` H1 `13.5pt` bold with thin `#D1D5DB` bottom border; `#2D3748` H2 `10.8pt` bold). Never use bright blue headings.
 - **Tables (Clean Academic / Non-AI Look)**:
   - Produce **exactly 7 compact, non-redundant tables** — every table MUST have **<= 6 columns**.
   - **Never duplicate data already plotted in figures** (no separate tables for Step 1 Top 10 already in Figure 1, STRING scores already in Figure 5a, E-MTAB-513 TPM already in Figure 5b, or raw unrelated GEO MDD gene dumps).
   - Use **1-row-per-compound aggregated summary tables** (`table_compound_summary.csv` and `table_pgx_trials_summary.csv`) rather than multi-page raw CSV dumps.
   - Header row: light neutral gray fill (`#E8EAED`), dark charcoal bold text (`#1A1A1A`), `#9CA3AF` bottom border, repeating header XML (`w:tblHeader`), `keep_with_next = True`.
-  - Body rows: pure white fill (`#FFFFFF`), `7.6–8.0pt` Calibri, subtle `#D1D5DB` horizontal rules only (no vertical borders, no dark-blue headers, no zebra striping).
+  - Body rows: pure white fill (`#FFFFFF`), `8.0–8.2pt` Calibri, subtle `#D1D5DB` horizontal rules only (no vertical borders, no dark-blue headers, no zebra striping).
   - Pagination integrity: NO manual `add_page_break()` calls; apply `w:cantSplit` on every table row and `keep_with_next = True` on headings, table titles, figure paragraphs, and rows `0..n-2` of small tables (`<= 8` rows) so small tables never split awkwardly across pages.
   - Numeric formatting: round long floats (`log2FC` to 3 decimals, `padj` to `%.2e`).
 - **Figures (`scientific-visualization` standard)**:
   - Embed **ALL 6 PNGs** from `experiment/` (verify `embedded image count == 6`) centered at `6.20"–6.55"` width with italicized `8.6pt` gray captions below.
-  - Palette (Nature / Paul Tol muted colorblind-safe): Deep Navy `#2B4C7E` (KEGG Metabolism / CNS Drugs), Warm Terracotta `#C85A32` (KEGG Synaptic / Alert Drop), Deep Sage Teal `#2A7B6F` (Insecticides / Physical PPI / Selected Highlights), Dusty Plum `#7D5A82` (Psychiatric Disease / Brain TPM), Warm Ochre `#C99738` (ClinPGx / Liver TPM / Antidote), `PuBu` sequential heatmap, `#F5F5F4` neutral gray labeled `0` for zero-record cells. Maintain strict semantic color consistency across all 6 figures (`300 DPI`, `despine`, `layout="constrained"`).
+  - Palette (muted editorial; check contrast at the delivered size): Deep Navy `#2B4C7E` (KEGG Metabolism / CNS Drugs), Warm Terracotta `#C85A32` (KEGG Synaptic / Alert Drop), Deep Sage Teal `#2A7B6F` (Insecticides / Physical PPI / Selected Highlights), Dusty Plum `#7D5A82` (Psychiatric Disease / Brain TPM), Warm Ochre `#C99738` (ClinPGx / Liver TPM / Antidote), `PuBu` sequential heatmap, `#F5F5F4` neutral gray labeled `0` for zero-record cells. Maintain strict semantic color consistency across all 6 figures (`300 DPI`, `despine`, `layout="constrained"`).
 
 ---
 
@@ -139,7 +156,7 @@ No Table of Contents (omitted to keep the report concise; references are include
 | **Figure 3** | `fig2_pair_shared_nodes.png` | `6.30"` | `(a)` Grouped counts of shared KEGG genes, shared psychiatric genes, and separate PGx context across 4 pairs; never stack or sum these overlapping layers; `(b)` Compound × DB coverage matrix showing observed counts vs. `0` (gray) cells. |
 | **Figure 4** | `fig3_integrated_network.png` | `6.25"` | 4-layer integrated mechanistic network (Compounds, Shared Targets/CYPs, AOP Events, Psychiatric & ClinPGx Outcomes); solid = DB-observed, dashed = inferred AOP links. |
 | **Figure 5** | `fig4_string_and_expression.png` | `6.35"` | `(a)` Dumbbell comparison of STRING v12.5 full functional vs. physical scores (`CYP3A4–POR` `0.979` to `0.597` drop vs. `GABRA1–GABRB2` `>= 0.99`); `(b)` `E-MTAB-513` adult human brain vs. liver baseline `log10(TPM + 1)`. |
-| **Figure 6** | `fig5_pgx_and_trials_audit.png` | `6.35"` | `(a)` ClinPGx variant annotation counts and top ordinal evidence levels per compound (`0 (No DB entry)` / `0 (No PGx annotations)`); `(b)` Registered human studies in ClinicalTrials.gov (log scale). |
+| **Figure 6** | `fig5_pgx_and_trials_audit.png` | `6.35"` | `(a)` ClinPGx variant annotation counts and top ordinal evidence levels per compound (`0 (No DB entry)` / `0 (No PGx annotations)`); `(b)` Registered human studies in ClinicalTrials.gov (log scale); use points for positive counts and text only for zero, with no invented positive bar. |
 
 ## 6.3. Section-by-Section & Paragraph-by-Paragraph Blueprint
 - **Title, Subtitle & Executive Summary**: State the 12 standardized DB extracts, 4 candidate pairs spanning 7 unique compounds (2 Type II pyrethroids, 4 CNS/INCB drugs, 1 antidote), target adverse-outcome anchors (`AOP 10 AO 613`, `AOP 442 MIE 1353`, hepatic `CYP` metabolism), official KEGG screening of 120 pairs + antagonism control, and explicit bound that the archive contains no mixture assay for Pairs 1-3.
@@ -152,13 +169,13 @@ No Table of Contents (omitted to keep the report concise; references are include
   - *Section 2.1. Mechanistic Anchor Rationale, AOP-Wiki & Reactome Context*: Give the brief DB- and literature-backed justification for all 3 anchors in separate bold-lead paragraphs (Section 4.2 above), `n_aop_obs` observed events (`13`), developmental `AO 402` boundary, strict exclusion of `AOP 646` (`EXCLUDED_DO_NOT_CITE`), and Reactome IDs (`R-HSA-76494`, `R-HSA-211948, R-HSA-211897`, `R-HSA-977443`, `R-HSA-5576891`, `R-HSA-112315`).
 - **Section 3. Candidate Pair Convergence & Mechanistic Interaction Hypotheses**:
   - *Intro paragraph + Figure 3 + Figure 4 + Table 4*: Highlight CTD overlap (`Pair 2` highest); compare separate overlapping evidence layers without a composite total, systematic pyrethroid 0-record human gaps in ChEMBL/iLINCS/ClinPGx, and 4-layer synthesis.
-  - *Section 3.1. Per-Pair Mechanistic Cards* (4 bold-lead cards, 2–3 crisp sentences each, all counts dynamically read from `table_2_pair_convergence.csv`):
+  - *Section 3.1. Per-Pair Mechanistic Cards* (4 bold-lead cards, short explanations sized by the Section 5.1 guide, all counts dynamically read from `table_2_pair_convergence.csv`):
     - **Pair 1 (`Zeta-Cypermethrin + Phenobarbital`)**: KEGG 10M/7N, CTD 35, dynamically computed shared psychiatric genes and separate PGx context; INCB Schedule IV barbiturate inducing `CYP2B6/CYP3A4` + GABA-A PAM opposing `AOP 10 AO 613` (`Mixed PK Induction + PD Opposing`); caveat: pyrethroid lacks human ChEMBL/iLINCS/ClinPGx/NCT data and Phenobarbital suppresses seizures.
     - **Pair 2 (`Zeta-Cypermethrin + Carbamazepine`)**: Highest CTD (`59`), KEGG 7M/9N, dynamically computed shared psychiatric genes and separate PGx context; CTD `SCN1A` associations with VGSC-family interpretation with opposing gating (pyrethroid prolongs opening [`Soderlund, 2012`] vs. Carbamazepine stabilizes inactivated state) + `CYP3A4` induction + `ClinPGx` `HLA-B*15:02` L1A & `SCN1A rs3812718` L2B; caveat: net direction depends on exposure ratio and CYP3A4 auto-induction.
     - **Pair 3 (`Deltamethrin + Fluoxetine`)**: KEGG 6M/9N, CTD 15, dynamically computed shared psychiatric genes and separate PGx context (`BCL2, CASP3, CYP2D6, SLC6A3`); strong `CYP2D6/CYP2C19` inhibition (phenoconversion) motivating a conditional PK-inhibition hypothesis, with enzyme contributions and mixture exposure-response unresolved; caveat: CPIC 2023 (`PMID:37032427`) assigns no genotype-only dosing change for Fluoxetine monotherapy and Deltamethrin lacks human ChEMBL `IC50`.
     - **Pair 4 (`Diazepam + Flumazenil`)**: KEGG 0M/2N, CTD 3, dynamically computed shared psychiatric genes and separate PGx context centered on `GABRG2` and nanomolar human ChEMBL `Ki` (`6.60 nM` vs. `0.60 nM`); competitive benzodiazepine-site reversal (`Skielboe et al., 1989`); counter-evidence: high micromolar Diazepam bypasses Flumazenil via low-affinity sites (`Wang et al., 2021, PMID:35008465`).
 - **Section 4. Physicality Audit, Tissue Context, Extra-Credit PGx & Literature**:
-  - *Section 4.1. STRING Physical vs. Functional Audit & Human Tissue Expression + Figure 5*: Contrast `GABRA1–GABRB2` / `GABRA1–GABRG2` (`>= 0.99`) vs. `CYP3A4–POR` (`0.979` to `0.597`, below `0.700`) and `CYP2C19–CYP3A4` / `AKT1–BCL2` (not returned in the archived physical query; display at zero only as a missing-edge convention); report `E-MTAB-513` higher recorded brain expression, without asserting tissue exclusivity (`GABRA1` `45.0`, `GABRB2` `27.0`, `SCN2A` `18.0`, `SCN1A` `14.0` TPM; Liver `0.0`) vs. liver `CYP2D6` (`20.0` vs. `0.2` TPM); report `GEO GSE251778` top whole-blood MDD DEG dynamically (`GPR18`, `log2FC = -0.493`, `padj = 3.73e-07`) strictly as peripheral psychiatric context.
+  - *Section 4.1. STRING Physical vs. Functional Audit & Human Tissue Expression + Figure 5*: Contrast `GABRA1–GABRB2` / `GABRA1–GABRG2` (`>= 0.99`) vs. `CYP3A4–POR` (`0.979` to `0.597`, below `0.700`) and `CYP2C19–CYP3A4` / `AKT1–BCL2` (not returned in the archived physical query; label as missing without plotting a zero score); report `E-MTAB-513` higher recorded brain expression, without asserting tissue exclusivity (`GABRA1` `45.0`, `GABRB2` `27.0`, `SCN2A` `18.0`, `SCN1A` `14.0` TPM; Liver `0.0`) vs. liver `CYP2D6` (`20.0` vs. `0.2` TPM); report `GEO GSE251778` top whole-blood MDD DEG dynamically (`GPR18`, `log2FC = -0.493`, `padj = 3.73e-07`) strictly as peripheral psychiatric context.
   - *Section 4.2. Extra Credit: Inter-Individual PGx (ClinPGx) & ClinicalTrials.gov Audit + Figure 6 + Table 5*: Note ordinal ClinPGx tiers (`Carbamazepine` 11 annotations led by `HLA-B*15:02` L1A & `SCN1A rs3812718` L2B; L3 for Fluoxetine `CYP2D6`, Diazepam `CYP2C19`, Phenobarbital `HLA-B*51:01`) and `ClinicalTrials.gov armsInterventionsModule` audit excluding non-intervention text matches (`NCT07004257`, `NCT04230161` -> `EXCLUDED_TEXT_MATCH`).
   - *Section 4.3. External Peer-Reviewed Literature Anchors + Table 6*: Summarize the 5 verified PubMed references.
 - **Section 5. Documented Attempts, Limitations & Reproducibility**:
@@ -190,7 +207,7 @@ No Table of Contents (omitted to keep the report concise; references are include
 1. Save the generator script as `report/build_report.py`, run it to generate `report/report.docx`, and export `report/report.pdf` (when Word/LibreOffice is available).
 2. Run all mandatory post-build audits:
    - `python experiment/check_numbers.py --report report/report.docx --data . --ignore-small-ints` -> **MUST PASS (`Unmatched candidates: 0`)**.
-   - Confirm programmatically: `len(tables) == 7` (all `<= 6` columns), `len(inline_shapes) == 6`, `'stitch' not in text.lower()`, zero Korean characters, and `PDF pages <= 20` (target `8–10` pages).
+   - Confirm programmatically: `len(tables) == 7` (all `<= 6` columns), `len(inline_shapes) == 6`, `'stitch' not in text.lower()`, zero Korean characters, and `PDF pages <= 20` .
 3. In your final response, include a **Completion Checklist** mapping all 6 mandatory requirements + extra-credit items (Psychiatric disease & Inter-individual PGx) to their exact report sections, tables, and figures.
 4. A failed check starts the repair-and-rebuild procedure in Section 8. Do not treat an error message, an unverified draft, or a list of failures as the completed deliverable.
 
@@ -238,7 +255,7 @@ No Table of Contents (omitted to keep the report concise; references are include
 - A CTD gene association is not a binding assay or proof of a causal adverse direction. Carbamazepine's archived ChEMBL sodium-channel assay concerns SCN9A, not SCN1A; use CTD and ClinPGx for SCN1A links.
 - Use AOP 10 for adult seizure context; benzodiazepine-site pharmacology does not establish MIE 667 picrotoxin-site initiation. Do not draw a causal AOP 442 to AOP 10 edge without archived shared-event or KER evidence.
 - Zero-record claims are bounded to archived queries. Deltamethrin NCT07838701 concerns vector-control spraying and dengue, not direct therapeutic dosing or mixture neurotoxicity. Trial registration and completion do not establish efficacy, safety, or posted results.
-- Missing STRING physical edges are not measured zero scores. Label their plotting convention and query scope; a physical network is not direct pairwise binding proof. Baseline RNA does not establish tissue exclusivity or enzyme activity.
+- Missing STRING physical edges are not measured zero scores. Label them without score markers or connecting lines, and state the query scope; a physical network is not direct pairwise binding proof. Baseline RNA does not establish tissue exclusivity or enzyme activity.
 - Separate Sections 1.1, 2.1, 4.1, 4.2 and 5.1 into short paragraphs by analytical question. Keep detailed potency and expression values in their dedicated table/section. Explain iLINCS precursor-cell signatures as coverage context, not adult CNS observations.
 - Run `python experiment/verify_evidence.py` in addition to `check_numbers.py`; numeric occurrence alone does not verify the correct compound, relation, or meaning.
 

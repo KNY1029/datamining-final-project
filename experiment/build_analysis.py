@@ -1,6 +1,6 @@
 """Build integrated cross-database network, dynamically computed shared-node metrics,
-tables, and publication-ready matplotlib figures following K-Dense scientific-visualization standards
-(Okabe-Ito colorblind-safe palette, despine, layout='constrained', 300 DPI).
+tables, and matplotlib figures with a muted editorial palette, explicit missing values,
+despine, layout='constrained', and 300 DPI exports.
 Reads only from data/*.csv so every number is directly reproducible.
 Run from repository root: python experiment/build_analysis.py
 """
@@ -15,7 +15,7 @@ from matplotlib.patches import FancyBboxPatch, Patch, Rectangle
 from matplotlib.lines import Line2D
 import numpy as np
 
-# K-Dense scientific-visualization: clean sans-serif, despine, Okabe-Ito palette
+# Clean sans-serif, despine and consistent semantic colours
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
     "font.size": 8.5,
@@ -34,7 +34,7 @@ plt.rcParams.update({
     "axes.facecolor": "white",
 })
 
-# Modern editorial journal palette (Nature / Paul Tol muted, colorblind-safe)
+# Muted editorial palette; inspect contrast at the final report size
 OI_BLUE = "#2B4C7E"    # Deep slate navy
 OI_VERM = "#C85A32"    # Warm muted terracotta
 OI_GREEN = "#2A7B6F"   # Deep sage teal
@@ -754,23 +754,24 @@ for r in string_ppi:
         phys_map[(a, b)] = phys_map[(b, a)] = sc
 
 e_labels = [f"{a}-{b}" for a, b in key_edges][::-1]
-f_vals = [func_map.get((a, b), 0.0) for a, b in key_edges][::-1]
-p_vals = [phys_map.get((a, b), 0.0) for a, b in key_edges][::-1]
+f_vals = [func_map.get((a, b), np.nan) for a, b in key_edges][::-1]
+p_vals = [phys_map.get((a, b), np.nan) for a, b in key_edges][::-1]
 yy = np.arange(len(e_labels))
 
 ax1.axvline(0.700, color=OI_VERM, ls="--", lw=1.2, zorder=1, label="High-confidence cutoff (0.700)")
 for i, (lbl, fv, pv) in enumerate(zip(e_labels, f_vals, p_vals)):
     dropped = (fv >= 0.700 and pv < 0.700)
     seg_col = OI_VERM if dropped else "#9CA3AF"
-    ax1.plot([pv, fv], [i, i], color=seg_col, lw=2.2 if dropped else 1.6, zorder=2)
+    if np.isfinite(pv) and np.isfinite(fv):
+        ax1.plot([pv, fv], [i, i], color=seg_col, lw=2.2 if dropped else 1.6, zorder=2)
     if lbl == "CYP3A4-POR":
         ax1.annotate(f"Drop: {fv:.3f} -> {pv:.3f}", xy=((pv + fv) / 2, i), xytext=(0.48, i + 0.34),
                      fontsize=7.1, fontweight="bold", color=OI_VERM, ha="center",
                      arrowprops=dict(arrowstyle="->", color=OI_VERM, lw=0.9))
     elif lbl == "GABRA1-GABRB2":
         ax1.text(0.92, i, "Both >= 0.99", fontsize=6.9, color=OI_GREEN, fontweight="bold", ha="right", va="center")
-    elif pv == 0.0:
-        ax1.text(pv + 0.04, i + 0.24, "Not returned (shown at 0)", fontsize=6.5, color="#6B7280", ha="left")
+    elif not np.isfinite(pv):
+        ax1.text(0.02, i + 0.24, "Physical: not returned", fontsize=6.5, color="#6B7280", ha="left")
 
 ax1.scatter(f_vals, yy, color=OI_BLUE, s=56, zorder=4, label="Full STRING (Functional)")
 ax1.scatter(p_vals, yy, color=OI_GREEN, marker="D", s=46, zorder=4, label="Physical Subnetwork")
@@ -828,8 +829,9 @@ ct_counts = []
 for c in pgx_order:
     matches = [int(r["total_registered_studies"]) for r in trials if r["compound"]==c and r["total_registered_studies"]]
     ct_counts.append(matches[0] if matches else 0)
-ax2.barh(yy1, [max(v, 0.8) for v in ct_counts],
-         color=[OI_BLUE if v>20 else (OI_ORANGE if v>0 else "#D1D5DB") for v in ct_counts], height=0.58)
+positive = np.array(ct_counts) > 0
+ax2.scatter(np.array(ct_counts)[positive], yy1[positive],
+            color=[OI_BLUE if v > 20 else OI_ORANGE for v in np.array(ct_counts)[positive]], s=48)
 ax2.set_xscale("log")
 ax2.set_yticks(yy1); ax2.set_yticklabels([c.replace("Zeta-Cypermethrin","Zeta-Cyp.") for c in pgx_order], fontsize=7.8)
 ax2.set_xlabel("Registered Human Studies (log scale)")

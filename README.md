@@ -44,3 +44,7 @@ python experiment/verify_evidence.py
 ```
 
 The first check detects numeric occurrence with report rounding; the second verifies pair-specific CTD/KEGG intersections, psychiatric shared genes, PGx context and report structure. A separate clean Solar Pro 4 generation is still required to establish model-based reproducibility; running the existing report script alone does not establish that requirement.
+
+## Reader level and length
+
+Write for a second-year undergraduate who has taken this course. Define unfamiliar terms briefly at first use and explain what each result means without repeating table contents. Section-specific word guides in SKILL.md control explanatory depth; the only overall page limit is 20 pages, including tables, figures and references.
