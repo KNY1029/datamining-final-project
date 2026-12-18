@@ -381,30 +381,6 @@ def main():
         alignments=[None, None, WD_ALIGN_PARAGRAPH.RIGHT, WD_ALIGN_PARAGRAPH.CENTER, None],
     )
 
-    body(
-        doc,
-        f"Compound identities for the {n_comps} unique compounds were verified via PubChem CID, ChEMBL ID, CAS number, "
-        f"14-character InChIKey, and INCB Green List control status (Schedule IV: Phenobarbital PP 008, Diazepam PD 006). "
-        f"Table 2 consolidates compound identity with quantitative Homo sapiens ChEMBL bioactivity (keeping Flumazenil "
-        f"functional CYP AC50 separate from IC50/Ki/EC50 potency) and iLINCS L1000 transcriptomic coverage; three "
-        f"additional MoA/Target L1000 bridges (sodium channel, GABA, CYP3A4) supplement pathway context where direct "
-        f"compound signatures are absent.",
-        space_after=Pt(3),
-    )
-
-    table_title(doc, "Table 2. Compound identity, INCB schedule, human ChEMBL potency, and iLINCS L1000 signature coverage.")
-    t2_rows = [
-        [r["compound"], r["pubchem_chembl_cas"], r["role_incb"], r["chembl_hits"], r["chembl_best_human"], r["ilincs_l1000"]]
-        for r in comp_summary
-    ]
-    add_table(
-        doc,
-        ["Compound", "PubChem / ChEMBL / CAS", "Role / INCB Status", "ChEMBL Hits", "Top Human Potency", "iLINCS L1000"],
-        t2_rows,
-        col_widths=[Inches(1.02), Inches(1.45), Inches(1.30), Inches(0.76), Inches(1.57), Inches(1.00)],
-        font_size=Pt(7.8),
-    )
-
     heading(doc, "1.1. Objective Step 1 Screening (120 Pairs via Official KEGG Pathways)", 2)
     body(
         doc,
@@ -427,6 +403,31 @@ def main():
         "Synaptic 330; emerald boxes mark the 3 selected insecticide–drug pairs). (b) Top 10 pairs ranked by official "
         "KEGG sum, CTD tie-breaker, and unique drug class (solid bars = selected Pairs 1–3; faded bars = skipped with reason).",
         width=Inches(6.55),
+    )
+
+    heading(doc, "1.2. Selected Compound Identity, Bioactivity & Signature Coverage", 2)
+    body(
+        doc,
+        f"The four selected pairs comprise {n_comps} unique compounds (with Zeta-Cypermethrin shared across Pairs 1 and 2). "
+        f"Compound identities were verified via PubChem CID, ChEMBL ID, CAS number, 14-character InChIKey, and INCB Green "
+        f"List control status (Schedule IV: Phenobarbital PP 008, Diazepam PD 006). Table 2 consolidates identity with "
+        f"quantitative Homo sapiens ChEMBL bioactivity (keeping Flumazenil functional CYP AC50 separate from IC50/Ki/EC50 "
+        f"potency) and iLINCS L1000 transcriptomic coverage; three additional MoA/Target L1000 bridges (sodium channel, "
+        f"GABA, CYP3A4) supplement pathway context where direct compound signatures are absent.",
+        space_after=Pt(3),
+    )
+
+    table_title(doc, "Table 2. Compound identity, INCB schedule, human ChEMBL potency, and iLINCS L1000 signature coverage.")
+    t2_rows = [
+        [r["compound"], r["pubchem_chembl_cas"], r["role_incb"], r["chembl_hits"], r["chembl_best_human"], r["ilincs_l1000"]]
+        for r in comp_summary
+    ]
+    add_table(
+        doc,
+        ["Compound", "PubChem / ChEMBL / CAS", "Role / INCB Status", "ChEMBL Hits", "Top Human Potency", "iLINCS L1000"],
+        t2_rows,
+        col_widths=[Inches(1.02), Inches(1.45), Inches(1.30), Inches(0.76), Inches(1.57), Inches(1.00)],
+        font_size=Pt(7.8),
     )
 
     # ===================== Section 2 =====================
