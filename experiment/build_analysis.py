@@ -245,11 +245,13 @@ t1_rows = []
 for db_n, q, rows, scope, fpath in db_specs:
     obs = sum(1 for r in rows if r.get("evidence_status", "").startswith("OBSERVED"))
     gap = len(rows) - obs
+    ret_dates = sorted({r.get("retrieved", "").strip() for r in rows if r.get("retrieved", "").strip()})
     t1_rows.append({
         "database": db_n,
         "question_answered": q,
         "observed_rows": obs,
         "gap_or_excluded_rows": gap,
+        "retrieved": ", ".join(ret_dates),
         "data_scope": scope,
         "total_rows": len(rows),
         "file_path": fpath,

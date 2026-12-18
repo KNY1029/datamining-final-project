@@ -365,18 +365,18 @@ def main():
         f"question it answered and separates observed records from zero-hit or excluded rows.",
     )
 
-    table_title(doc, "Table 1. Public databases extracted, analytical questions answered, and observed vs. excluded row counts.")
+    table_title(doc, "Table 1. Public databases extracted, analytical questions answered, retrieval dates, and repository files.")
     t1_rows = [
-        [r["database"], r["question_answered"], r["observed_rows"], r["gap_or_excluded_rows"], r["data_scope"]]
+        [r["database"], r["question_answered"], f"{r['observed_rows']} / {r['gap_or_excluded_rows']}", r["retrieved"], r["file_path"]]
         for r in db_summary
     ]
     add_table(
         doc,
-        ["Database", "Analytical Question Answered", "Observed", "No-Hit / Excl.", "Source / Scope"],
+        ["Database", "Analytical Question Answered", "Obs. / Excl.", "Retrieved", "File"],
         t1_rows,
-        col_widths=[Inches(1.25), Inches(2.90), Inches(0.62), Inches(0.78), Inches(1.55)],
-        font_size=Pt(8.0),
-        alignments=[None, None, WD_ALIGN_PARAGRAPH.RIGHT, WD_ALIGN_PARAGRAPH.RIGHT, None],
+        col_widths=[Inches(1.20), Inches(2.55), Inches(0.75), Inches(0.95), Inches(1.65)],
+        font_size=Pt(7.9),
+        alignments=[None, None, WD_ALIGN_PARAGRAPH.RIGHT, WD_ALIGN_PARAGRAPH.CENTER, None],
     )
 
     body(

@@ -19,7 +19,7 @@ context_window: max
 5. **CTD provenance**: Insecticide human interactions come from `CTD_All_Ingredients_Human_Interactions.xlsx` (`2026-09-21`), and all 15 screening drugs (`3,650` curated human rows in `data/ctd_chemical_genes.csv` and all 120 pairs in `data/step1_ctd_screening_120pairs.csv`) come from the official CTD web UI batch export (`2026-12-19`, resolving the automated `2026-12-17` ALTCHA block without bypassing anti-bot controls).
 
 # 3. Mandatory Report Content (All 6 Required)
-1. **Database Summary Table (`experiment/table_1_db_summary.csv`)**: List all 12 DBs, the analytical question each answered, observed vs no-hit/excluded row counts, and `data_scope` (do **NOT** put raw repository file paths like `data/*.csv` inside report table columns or table captions; state repository locations once in Section 5.1 Reproducibility).
+1. **Database Summary Table (`experiment/table_1_db_summary.csv`)**: List all 12 DBs, the analytical question each answered, observed vs no-hit/excluded row counts, exact `retrieved` dates, and `file_path` in Table 1 (matching the course repository template; keep Tables 2–7 and all table captions clean without raw file paths).
 2. **Cross-DB Linkage Map (`experiment/fig1_db_linkage_map.png`)**: Explain deterministic identifier bridges (`CAS/CID/InChIKey -> GeneSymbol/NCBI GeneID -> UniProt/ENSP -> KEGG/Reactome/AOP/ClinPGx/NCT`) and explicitly separate **solid lines (DB-observed)** from **dashed lines (analyst-inferred)**.
 3. **Final 4 Candidate Pairs & Interaction Rationale (`experiment/table_2_pair_convergence.csv`, `fig2`, `fig3`)**:
    - Pair 1: `Zeta-Cypermethrin + Phenobarbital` (INCB Green x Pyrethroid, Official KEGG Rank #1)
@@ -54,7 +54,7 @@ context_window: max
 Follow this exact structure when generating `report/report.docx`:
 - **Title & Executive Summary** (1 paragraph, <= 4 sentences): State the target adverse-outcome focus first (adult seizure `AOP 10 AO 613`, VGSC disruption `AOP 442 MIE 1353`, hepatic `CYP` metabolism), then summarize the 12 DB extracts, 7 unique compounds across 4 candidate pairs, objective KEGG screening of 120 pairs, and mechanistic scope (no mixture assay claim).
 - **Section 1 — Databases Extracted, Compound Scope & Step 1 Screening**:
-  - *Paragraph + Table 1* (12 rows x 5 cols from `experiment/table_1_db_summary.csv`): `Database | Analytical Question Answered | Observed | No-Hit / Excl. | Source / Scope`.
+  - *Paragraph + Table 1* (12 rows x 5 cols from `experiment/table_1_db_summary.csv`): `Database | Analytical Question Answered | Obs. / Excl. | Retrieved | File`.
   - *Paragraph + Table 2* (7 rows x 6 cols from `experiment/table_compound_summary.csv`): `Compound | PubChem / ChEMBL / CAS | Role / INCB Status | ChEMBL Hits | Top Human Potency | iLINCS L1000` (note AC50 kept separate and 3 MoA/Target bridges in prose).
   - *Section 1.1 + Figure 1*: Explain the 3-step objective selection rule (official KEGG sum [126 metab + 330 synaptic], CTD tie-break, and 1 top pair per distinct drug class; Quetiapine 0-hit dropped) with `fig0_kegg_screening.png` (`(a)` 8x14 official KEGG score matrix + `(b)` Top-10 ranked selection waterfall with explicit skip reasons).
 - **Section 2 — Cross-Database Identifier Linkage & Mechanistic Context**:
