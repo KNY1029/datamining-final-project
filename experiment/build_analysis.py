@@ -368,7 +368,7 @@ write_csv("table_2_pair_convergence.csv", list(t2_rows[0].keys()), t2_rows)
 t3_rows = [
     {"edge_id": "E01", "source_node": "Zeta-Cypermethrin", "target_node": "SCN1A", "edge_type": "OBSERVED_SOLID", "relation": "CTD chemical-gene interaction + Pyrethroid VGSC target", "db_name": "CTD;Literature", "record_id": "C017160|PMID:21710279", "species": "Homo sapiens"},
     {"edge_id": "E02", "source_node": "Carbamazepine", "target_node": "SCN1A", "edge_type": "OBSERVED_SOLID", "relation": "ChEMBL target + ClinPGx Level 2B (rs3812718)", "db_name": "ChEMBL;ClinPGx", "record_id": "CHEMBL108|PA166134040", "species": "Homo sapiens"},
-    {"edge_id": "E03", "source_node": "SCN1A", "target_node": "AOP 442 (MIE 1353)", "edge_type": "INFERRED_DASHED", "relation": "Analyst-proposed mapping: VGSC subunit to AOP 442 MIE 1353", "db_name": "AOP-Wiki", "record_id": "events/1353", "species": "Mammalian"},
+    {"edge_id": "E03", "source_node": "SCN1A", "target_node": "AOP 442 (MIE 1353)", "edge_type": "INFERRED_DASHED", "relation": "Inferred mapping: VGSC subunit to AOP 442 MIE 1353", "db_name": "AOP-Wiki", "record_id": "events/1353", "species": "Mammalian"},
     {"edge_id": "E04", "source_node": "Phenobarbital", "target_node": "AOP 10 (iGABAR / AO 613)", "edge_type": "INFERRED_DASHED", "relation": "Pharmacological PAM opposing AOP 10 seizure outcome", "db_name": "AOP-Wiki;KEGG", "record_id": "aops/10|hsa04727", "species": "Homo sapiens"},
     {"edge_id": "E05", "source_node": "Diazepam", "target_node": "GABRG2", "edge_type": "OBSERVED_SOLID", "relation": "CTD curated interaction + ChEMBL GABA-A receptor", "db_name": "CTD;ChEMBL", "record_id": "D003975|CHEMBL12", "species": "Homo sapiens"},
     {"edge_id": "E06", "source_node": "Flumazenil", "target_node": "GABRG2", "edge_type": "OBSERVED_SOLID", "relation": "Competitive antagonist at GABA-A benzodiazepine site", "db_name": "CTD;Literature", "record_id": "D015743|PMID:2513859", "species": "Homo sapiens"},
@@ -573,7 +573,7 @@ ax.text(8.35, -0.12,
 
 ax.legend(handles=[
     Line2D([0], [0], color=OI_GREEN, lw=1.6, label="Solid: DB-recorded identifier join"),
-    Line2D([0], [0], color=OI_GRAY, lw=1.6, ls="--", label="Dashed: Analyst-proposed link (Target -> AOP)")
+    Line2D([0], [0], color=OI_GRAY, lw=1.6, ls="--", label="Dashed: Inferred link (Target -> AOP)")
 ], loc="lower center", bbox_to_anchor=(0.5, -0.07), ncol=2, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=7.3)
 fig.savefig(OUT / "fig1_db_linkage_map.png", dpi=300)
 plt.close(fig)
@@ -710,7 +710,7 @@ clean_edge("AOP442", "AOP10", True, OI_GRAY)
 
 ax.legend(handles=[
     Line2D([0], [0], color=OI_BLUE, lw=1.5, label="Solid: DB-observed interaction"),
-    Line2D([0], [0], color=OI_GRAY, lw=1.5, ls="--", label="Dashed: Analyst-inferred AOP link"),
+    Line2D([0], [0], color=OI_GRAY, lw=1.5, ls="--", label="Dashed: Inferred AOP link"),
     Patch(fc="#F8F5F9", ec=OI_PURPLE, label="Psychiatric Disease Hub"),
     Patch(fc="#FBF8F1", ec=OI_ORANGE, label="ClinPGx / Antidote Hub"),
 ], loc="lower center", bbox_to_anchor=(0.5, -0.05), ncol=4, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=7.0)

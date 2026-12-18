@@ -445,18 +445,18 @@ def main():
         "human gene records in ChEMBL and CTD (NCBI GeneID and HGNC symbols), which then map via UniProt and ENSP "
         "identifiers to pathway, protein-interaction, AOP, pharmacogenomic, and clinical-trial databases. "
         "Figure 2 illustrates every identifier join and strictly separates database-observed edges (solid lines) from "
-        "analyst-proposed mappings onto AOP events (dashed lines).",
+        "inferred mappings onto AOP events (dashed lines).",
     )
 
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig1_db_linkage_map.png"),
         "Figure 2. Multi-database identifier linkage architecture. Solid arrows denote database-recorded identifier joins; "
-        "dashed arrows denote analyst-inferred mappings from molecular targets to AOP-Wiki events.",
+        "dashed arrows denote inferred mappings from molecular targets to AOP-Wiki events.",
         width=Inches(6.20),
     )
 
-    table_title(doc, "Table 3. Core mechanistic evidence edges distinguishing database-observed (solid) from analyst-inferred (dashed) links.")
+    table_title(doc, "Table 3. Core mechanistic evidence edges distinguishing database-observed (solid) from inferred (dashed) links.")
     t3_rows = [
         [
             r["edge_id"],
@@ -522,7 +522,7 @@ def main():
         doc,
         os.path.join(EXPERIMENT, "fig3_integrated_network.png"),
         "Figure 4. Integrated four-layer mechanistic network linking compounds, shared targets and CYPs, AOP events, "
-        "and psychiatric or ClinPGx outcomes. Solid lines = DB-observed interactions; dashed lines = analyst-inferred AOP links.",
+        "and psychiatric or ClinPGx outcomes. Solid lines = DB-observed interactions; dashed lines = inferred AOP links.",
         width=Inches(6.25),
     )
 
