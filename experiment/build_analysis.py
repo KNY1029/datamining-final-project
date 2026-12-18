@@ -503,11 +503,15 @@ for c in ident:
 write_csv("table_pgx_trials_summary.csv", list(t_pgx_rows[0].keys()), t_pgx_rows)
 
 # ---------------------------------------------------------------------------
-# Figure 1: Clean Publication-Grade Database Linkage Map (Zero Clutter)
+# Figure 1: Clean Publication-Grade Database Linkage Map (3-Stage + Concrete Trace)
 # ---------------------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(8.4, 4.4), layout="constrained")
-ax.set_xlim(0, 15.5); ax.set_ylim(0, 8.2); ax.axis("off")
+fig, ax = plt.subplots(figsize=(8.8, 4.9), layout="constrained")
+ax.set_xlim(0, 15.5); ax.set_ylim(-0.7, 8.8); ax.axis("off")
 ax.set_title("Multi-Database Identifier Linkage Map (Solid = DB-Observed, Dashed = Analyst-Inferred)", loc="left", pad=6)
+
+# 3-Stage Column Headers
+for cx, ch in [(1.9, "1. Chemical & Activity Sources"), (7.45, "2. Human Gene / Protein Hub"), (13.3, "3. AOP, Disease & Clinical Outcomes")]:
+    ax.text(cx, 8.35, ch, ha="center", va="center", fontsize=8.0, fontweight="bold", color=OI_GRAY)
 
 def pub_box(ax, x, y, w, h, title, sub, edge_col, fill_col="#FFFFFF"):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.04,rounding_size=0.14",
@@ -517,7 +521,7 @@ def pub_box(ax, x, y, w, h, title, sub, edge_col, fill_col="#FFFFFF"):
 
 def pub_arrow(ax, x1, y1, x2, y2, label="", dashed=False, color=OI_BLUE):
     ax.annotate("", xy=(x2, y2), xytext=(x1, y1), zorder=2,
-                arrowprops=dict(arrowstyle="-|>", color=color, lw=1.2, ls=(0, (4, 3)) if dashed else "-"))
+                arrowprops=dict(arrowstyle="-|>", color=color, lw=1.25, ls=(0, (4, 3)) if dashed else "-"))
     if label:
         ax.text((x1+x2)/2, (y1+y2)/2 + 0.16, label, ha="center", va="center", fontsize=6.6, color=color, zorder=5,
                 bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.92))
@@ -531,23 +535,30 @@ pub_box(ax, 0.3, 0.8, 3.2, 1.6, "CTD (Chem-Gene)", f"Human curated genes\n({len(
 pub_box(ax, 5.4, 4.6, 4.1, 2.2, "Unified Human Gene / Protein Hub", "GeneSymbol | NCBI GeneID | UniProt | ENSP\nOfficial KEGG Metab (126) + Synaptic (330)", OI_BLUE, "#F4F7FB")
 pub_box(ax, 5.4, 1.2, 4.1, 1.9, "STRING v12.5 + Reactome", "PPI (50 functional / 50 physical)\nCYP3A4-POR, GABA-A, VGSC", OI_BLUE, "#F4F7FB")
 
-# Column 3: Outcomes & Clinical Extra Credit
-pub_box(ax, 11.4, 5.8, 3.8, 1.6, "AOP-Wiki (AOP 10 & 442)", "MIE -> KE -> AO 613 / 402\n(AOP 646 excluded)", OI_PURPLE, "#F8F5F9")
-pub_box(ax, 11.4, 3.3, 3.8, 1.6, "Atlas + GEO + CTD Disease", "Adult Brain/Liver TPM\nMDD / Epilepsy / Bipolar", OI_BLUE, "#F4F7FB")
+# Column 3: Outcomes & Clinical Extra Credit (Semantically unified: Psych=Plum, PGx=Ochre)
+pub_box(ax, 11.4, 5.8, 3.8, 1.6, "AOP-Wiki (AOP 10 & 442)", "MIE -> KE -> AO 613 / 402\n(AOP 646 excluded)", OI_GRAY, "#F8FAFC")
+pub_box(ax, 11.4, 3.3, 3.8, 1.6, "Atlas + GEO + CTD Disease", "Adult Brain/Liver TPM\nMDD / Epilepsy / Bipolar", OI_PURPLE, "#F8F5F9")
 pub_box(ax, 11.4, 0.8, 3.8, 1.6, "ClinPGx + ClinicalTrials", "HLA-B*15:02, CYP2C19/2D6\nNCT active-arm audit", OI_ORANGE, "#FBF8F1")
 
 pub_arrow(ax, 3.5, 6.6, 5.4, 6.0, "CAS / InChIKey", False, OI_GREEN)
 pub_arrow(ax, 3.5, 4.1, 5.4, 5.4, "ChEMBL / MoA", False, OI_GREEN)
 pub_arrow(ax, 3.5, 1.6, 5.4, 4.9, "NCBI GeneID", False, OI_GREEN)
 pub_arrow(ax, 7.45, 4.6, 7.45, 3.1, "ENSP / UniProt", False, OI_BLUE)
-pub_arrow(ax, 9.5, 6.0, 11.4, 6.6, "Target -> MIE/AO", True, OI_PURPLE)
-pub_arrow(ax, 9.5, 5.4, 11.4, 4.1, "GeneSymbol", False, OI_BLUE)
+pub_arrow(ax, 9.5, 6.0, 11.4, 6.6, "Target -> MIE/AO", True, OI_GRAY)
+pub_arrow(ax, 9.5, 5.4, 11.4, 4.1, "GeneSymbol", False, OI_PURPLE)
 pub_arrow(ax, 9.5, 4.8, 11.4, 1.8, "PA ID / Gene", False, OI_ORANGE)
+
+# Concrete end-to-end trace banner
+ax.add_patch(FancyBboxPatch((0.3, -0.45), 14.9, 0.72, boxstyle="round,pad=0.03,rounding_size=0.10",
+                            fc="#F8FAFC", ec="#CBD5E1", lw=0.9, zorder=2))
+ax.text(7.75, -0.09,
+        "Concrete trace:  Carbamazepine (CID 2554 | CHEMBL108)  ->  SCN1A & CYP3A4 (KEGG/CTD)  ->  AOP 442 MIE 1353 (dashed)  |  HLA-B*15:02 L1A & NCT02707965 (solid)",
+        ha="center", va="center", fontsize=6.9, fontweight="bold", color=OI_DARK, zorder=3)
 
 ax.legend(handles=[
     Line2D([0], [0], color=OI_GREEN, lw=1.6, label="Solid: DB-recorded identifier join"),
-    Line2D([0], [0], color=OI_PURPLE, lw=1.6, ls="--", label="Dashed: Analyst-proposed link (Target -> AOP)")
-], loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=2, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=7.5)
+    Line2D([0], [0], color=OI_GRAY, lw=1.6, ls="--", label="Dashed: Analyst-proposed link (Target -> AOP)")
+], loc="lower center", bbox_to_anchor=(0.5, -0.07), ncol=2, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=7.4)
 fig.savefig(OUT / "fig1_db_linkage_map.png", dpi=300)
 plt.close(fig)
 
