@@ -246,7 +246,6 @@ def main():
         "identified four ranked pairs; CTD chemical-gene, psychiatric, and ClinPGx variant tables supply the shared-node "
         "and PGx evidence. No mixture assay data exist, so claims are limited to mechanistic convergence and PK/PD "
         "plausibility.")
-    doc.add_page_break()
 
     # ================= Section 1 — Databases Extracted & Step 1 Screening =================
     heading(doc, "Section 1 — Databases Extracted & Step 1 Screening", 1)
@@ -277,7 +276,7 @@ def main():
     heading(doc, "Section 1.1 — Compound Identity", 2)
     body(doc,
         "Compound identity was verified against PubChem CID, ChEMBL ID, and the 14-character InChIKey, and cross-checked "
-        "against the INCB control schedule. Table 2 lists the six compounds used across the four candidate pairs.")
+        f"against the INCB control schedule. Table 2 lists the {len(compounds)} compounds used across the four candidate pairs.")
     comp_rows = []
     for r in compounds:
         comp_rows.append([
@@ -326,7 +325,6 @@ def main():
     caption(doc, "Table 2B. Official KEGG screening top 10 (experiment/table_0_screening_top10.csv); 126 metabolism + 330 synaptic genes, 120 pairs.")
     add_figure(doc, os.path.join(EXPERIMENT, "fig0_kegg_screening.png"),
         "Figure 0. Official KEGG screening: top 10 insecticide–drug pairs by composite KEGG + CTD shared-node score. Four candidates (Pairs 1–4) were selected from the ranked list.")
-    doc.add_page_break()
 
     # ================= Section 2 — Cross-DB Linkage, Bioactivity, Signatures & AOP Chains =================
     heading(doc, "Section 2 — Cross-DB Linkage, Bioactivity, Signatures & AOP Chains", 1)
@@ -465,7 +463,6 @@ def main():
         col_widths=[Inches(0.55), Inches(0.55), Inches(0.6), Inches(2.6), Inches(1.0), Inches(0.7)],
     )
     caption(doc, "Table 5. AOP-Wiki observed event chains (data/aopwiki_pathways.csv); AOP 646 excluded (EXCLUDED_DO_NOT_CITE).")
-    doc.add_page_break()
 
     # ================= Section 3 — Candidate Pairs, Shared Nodes & Per-Pair Cards =================
     heading(doc, "Section 3 — Candidate Pairs, Shared Nodes & Per-Pair Cards", 1)
@@ -541,7 +538,6 @@ def main():
     for title_text, body_text in pair_cards:
         heading(doc, title_text, 2)
         body(doc, body_text)
-    doc.add_page_break()
 
     # ================= Section 4 — Physicality, Tissue Context, Extra Credit & Literature =================
     heading(doc, "Section 4 — Physicality, Tissue Context, Extra Credit & Literature", 1)
@@ -553,7 +549,7 @@ def main():
         "GABRA1–GABRB2 remains >= 0.98 in both. Figure 4 contrasts these channels, adult brain/liver TPM (E-MTAB-513), and "
         "reactome reactions.")
     add_figure(doc, os.path.join(EXPERIMENT, "fig4_string_and_expression.png"),
-        "Figure 4. (a) STRING functional vs physical scores for key pairs; (b) E-MTAB-513 adult brain vs liver baseline TPM for selected shared genes; (c) Reactome curated reactions.")
+        "Figure 4. (a) STRING functional vs physical scores for key pairs; (b) E-MTAB-513 adult brain vs liver baseline TPM for selected shared genes.")
 
     # Table 6B: STRING, expression, reactome combined (<=10 rows each, compact)
     heading(doc, "Table 6B — STRING, Expression & Reactome Context", 3)
@@ -611,11 +607,21 @@ def main():
     geo_top = geo_sorted[:10]
     geo_rows_out = []
     for r in geo_top:
+        raw_log2fc = cell_value(r, "log2fc")
+        raw_padj = cell_value(r, "padj")
+        try:
+            log2fc_str = f"{float(raw_log2fc):.3f}"
+        except (ValueError, TypeError):
+            log2fc_str = raw_log2fc
+        try:
+            padj_str = f"{float(raw_padj):.2e}"
+        except (ValueError, TypeError):
+            padj_str = raw_padj
         geo_rows_out.append([
             cell_value(r, "gene_symbol") or "—",
             r["record_id"],
-            cell_value(r, "log2fc"),
-            cell_value(r, "padj"),
+            log2fc_str,
+            padj_str,
             cell_value(r, "evidence_status"),
         ])
     add_table_from_rows(
@@ -720,7 +726,6 @@ def main():
         col_widths=[Inches(0.5), Inches(0.95), Inches(1.95), Inches(0.85), Inches(1.15), Inches(1.85)],
     )
     caption(doc, "Table 9. Verified peer-reviewed references (experiment/table_4_external_literature.csv).")
-    doc.add_page_break()
 
     # ================= Section 5 — Attempts, Limitations & References =================
     heading(doc, "Section 5 — Attempts, Limitations & References", 1)

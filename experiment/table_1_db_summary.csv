@@ -1,7 +1,7 @@
 ﻿database,question_answered,total_rows,observed_rows,gap_or_excluded_rows,file_path
 PubChem + INCB,Standard chemical IDs (CID/InChIKey/SMILES) & INCB control schedule,7,7,0,data/compounds_identity.csv
 ChEMBL,Quantitative human target bioactivity (IC50/Ki/EC50),43,41,2,data/chembl_bioactivity.csv
-CTD (Chemical-Gene),Curated human chemical-gene interactions (with 2026-12-01 screen),354,354,0,data/ctd_chemical_genes.csv
+CTD (Chemical-Gene),Curated human chemical-gene interactions (with 2026-12-01 screen),354,352,2,data/ctd_chemical_genes.csv
 CTD (Psychiatric/Neuro),Curated human psychiatric & seizure disease-gene links,33,33,0,data/ctd_psychiatric_genes.csv
 AOP-Wiki,Causal MIE -> KE -> AO chains (AOP 10 adult seizure; AOP 442 VGSC),14,13,1,data/aopwiki_pathways.csv
 Expression Atlas + GEO,Adult brain/liver baseline TPM (E-MTAB-513) & MDD DEGs (GSE251778),38,38,0,data/expression_context.csv
