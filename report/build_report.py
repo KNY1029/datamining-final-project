@@ -771,7 +771,19 @@ def main():
         "3. Bousman CA, Hicks JK et al. (2023). CPIC Guideline for CYP2D6, CYP2C19, CYP2B6, SLC6A4, and HTR2A Genotypes and SSRI Antidepressants. Clin Pharmacol Ther. PMID:37032427; PMCID:PMC10564324.",
         "4. Skielboe M et al. (1989). Antagonism of diazepam sedation by flumazenil. Br J Anaesth. PMID:2513859.",
         "5. Wang N et al. (2021). High-Dose Benzodiazepines Positively Modulate GABAA Receptors via a Flumazenil-Insensitive Mechanism. Int J Mol Sci. PMID:35008465.",
-        "6. Primary Databases (retrieved 2026-09-21 to 2026-12-19): PubChem (pubchem.ncbi.nlm.nih.gov); INCB Green List (incb.org); ChEMBL (ebi.ac.uk/chembl); CTD (ctdbase.org); AOP-Wiki AOP 10 & AOP 442 (aopwiki.org); Expression Atlas E-MTAB-513 (ebi.ac.uk/gxa); GEO GSE251778 (ncbi.nlm.nih.gov/geo); iLINCS (ilincs.org); STRING v12.5 (string-db.org); KEGG (kegg.jp); Reactome (reactome.org); ClinPGx (clinpgx.org); ClinicalTrials.gov (clinicaltrials.gov).",
+        "6. PubChem Compound Database (PUG REST), National Center for Biotechnology Information, https://pubchem.ncbi.nlm.nih.gov/ (retrieved 2026-12-17).",
+        "7. International Narcotics Control Board (INCB), Green List of Psychotropic Substances under International Control, https://www.incb.org/ (cross-checked 2026-12-17).",
+        "8. ChEMBL Bioactivity Database, European Bioinformatics Institute (EMBL-EBI), https://www.ebi.ac.uk/chembl/ (retrieved 2026-12-17).",
+        "9. Comparative Toxicogenomics Database (CTD), Chemical-Gene & Disease Interactions, https://ctdbase.org/ (snapshots 2026-09-21, 2026-11-13; web export 2026-12-19).",
+        "10. AOP-Wiki, AOP 10 (Binding to the picrotoxin site of ionotropic GABA receptors leading to epileptic seizures in adult brain), https://aopwiki.org/aops/10 (retrieved 2026-12-17).",
+        "11. AOP-Wiki, AOP 442 (Binding to voltage-gated sodium channels during development leads to cognitive impairment), https://aopwiki.org/aops/442 (retrieved 2026-12-17).",
+        "12. Expression Atlas, Illumina Body Map Baseline RNA-seq (E-MTAB-513), https://www.ebi.ac.uk/gxa/experiments/E-MTAB-513/Results (retrieved 2026-10-07).",
+        "13. NCBI Gene Expression Omnibus (GEO), Whole-Blood Major Depressive Disorder Cohort (GSE251778), https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE251778 (retrieved 2026-11-13).",
+        "14. iLINCS (Integrative LINCS Portal), L1000 Chemical Perturbagen Signatures (LIB_5), http://www.ilincs.org/ilincs/signatures/main (retrieved 2026-12-17).",
+        "15. STRING v12.5, Functional and Physical Protein-Protein Interaction Networks (Homo sapiens, TaxID 9606), https://string-db.org/ (retrieved 2026-12-17).",
+        "16. KEGG Pathway Database, Drug Metabolism (hsa00980, hsa00982, hsa00983) & Synaptic Neurotransmission (hsa04724-hsa04728), https://www.kegg.jp/ (retrieved 2026-12-17).",
+        "17. Reactome Pathway Database, Curated Human Catalytic & Synaptic Reactions (R-HSA-76494, R-HSA-211948, R-HSA-211897, R-HSA-977443, R-HSA-5576891, R-HSA-112315), https://reactome.org/ (retrieved 2026-12-17).",
+        "18. ClinPGx Pharmacogenomics Knowledgebase (https://www.clinpgx.org/) and ClinicalTrials.gov API v2 (https://clinicaltrials.gov/) (retrieved 2026-12-17).",
     ]
     for ref in refs:
         p = doc.add_paragraph()
