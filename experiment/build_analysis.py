@@ -34,16 +34,16 @@ plt.rcParams.update({
     "axes.facecolor": "white",
 })
 
-# Okabe-Ito colorblind-safe academic palette
-OI_BLUE = "#0072B2"
-OI_VERM = "#D55E00"
-OI_GREEN = "#009E73"
-OI_PURPLE = "#CC79A7"
-OI_ORANGE = "#E69F00"
-OI_SKY = "#56B4E9"
-OI_GRAY = "#6B7280"
-OI_DARK = "#1F2937"
-OI_LIGHT = "#F3F4F6"
+# Modern editorial journal palette (Nature / Paul Tol muted, colorblind-safe)
+OI_BLUE = "#2B4C7E"    # Deep slate navy
+OI_VERM = "#C85A32"    # Warm muted terracotta
+OI_GREEN = "#2A7B6F"   # Deep sage teal
+OI_PURPLE = "#7D5A82"  # Dusty plum
+OI_ORANGE = "#C99738"  # Warm muted ochre
+OI_SKY = "#5C8AB5"     # Soft steel blue
+OI_GRAY = "#64748B"    # Cool slate gray
+OI_DARK = "#1E293B"    # Deep charcoal slate
+OI_LIGHT = "#F8FAFC"   # Clean off-white
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -136,7 +136,7 @@ ins_order = sorted(ins_totals.keys(), key=lambda x: ins_totals[x], reverse=True)
 drg_order = sorted(drg_totals.keys(), key=lambda x: drg_totals[x], reverse=True)
 mat = np.array([[pair_val.get((ins, drg), 0) for drg in drg_order] for ins in ins_order])
 
-im = ax_hm.imshow(mat, cmap="Blues", aspect="auto", vmin=0, vmax=18)
+im = ax_hm.imshow(mat, cmap="PuBu", aspect="auto", vmin=0, vmax=19)
 ax_hm.spines["top"].set_visible(True); ax_hm.spines["right"].set_visible(True)
 ins_short = [x.replace("Zeta-Cypermethrin", "Zeta-Cyp.").replace("Lambda-cyhalothrin", "Lambda-Cyh.").replace("Piperonyl butoxide (PBO)", "PBO") for x in ins_order]
 drg_short = [x.replace("Carbamazepine", "Carbamaz.").replace("Phenobarbital", "Phenobarb.").replace("Amitriptyline", "Amitript.").replace("Fluoxetine", "Fluoxet.") for x in drg_order]
@@ -521,18 +521,18 @@ def pub_arrow(ax, x1, y1, x2, y2, label="", dashed=False, color=OI_BLUE):
                 bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.92))
 
 # Column 1: Chemical Sources
-pub_box(ax, 0.3, 5.8, 3.2, 1.6, "PubChem + INCB", "CID, CAS, InChIKey\n7 target compounds", OI_GREEN, "#F0FDF9")
-pub_box(ax, 0.3, 3.3, 3.2, 1.6, "ChEMBL + iLINCS", "Human IC50/Ki (43)\nL1000 Signatures (16)", OI_GREEN, "#F0FDF9")
-pub_box(ax, 0.3, 0.8, 3.2, 1.6, "CTD (Chem-Gene)", f"Human curated genes\n({len(ctd_chem):,} rows; 7 compounds)", OI_GREEN, "#F0FDF9")
+pub_box(ax, 0.3, 5.8, 3.2, 1.6, "PubChem + INCB", "CID, CAS, InChIKey\n7 target compounds", OI_GREEN, "#F3F8F7")
+pub_box(ax, 0.3, 3.3, 3.2, 1.6, "ChEMBL + iLINCS", "Human IC50/Ki (43)\nL1000 Signatures (16)", OI_GREEN, "#F3F8F7")
+pub_box(ax, 0.3, 0.8, 3.2, 1.6, "CTD (Chem-Gene)", f"Human curated genes\n({len(ctd_chem):,} rows; 7 compounds)", OI_GREEN, "#F3F8F7")
 
 # Column 2: Gene/Protein Hub
-pub_box(ax, 5.4, 4.6, 4.1, 2.2, "Unified Human Gene / Protein Hub", "GeneSymbol | NCBI GeneID | UniProt | ENSP\nOfficial KEGG Metab (126) + Synaptic (330)", OI_BLUE, "#F0F7FC")
-pub_box(ax, 5.4, 1.2, 4.1, 1.9, "STRING v12.5 + Reactome", "PPI (50 functional / 50 physical)\nCYP3A4-POR, GABA-A, VGSC", OI_BLUE, "#F0F7FC")
+pub_box(ax, 5.4, 4.6, 4.1, 2.2, "Unified Human Gene / Protein Hub", "GeneSymbol | NCBI GeneID | UniProt | ENSP\nOfficial KEGG Metab (126) + Synaptic (330)", OI_BLUE, "#F4F7FB")
+pub_box(ax, 5.4, 1.2, 4.1, 1.9, "STRING v12.5 + Reactome", "PPI (50 functional / 50 physical)\nCYP3A4-POR, GABA-A, VGSC", OI_BLUE, "#F4F7FB")
 
 # Column 3: Outcomes & Clinical Extra Credit
-pub_box(ax, 11.4, 5.8, 3.8, 1.6, "AOP-Wiki (AOP 10 & 442)", "MIE -> KE -> AO 613 / 402\n(AOP 646 excluded)", OI_PURPLE, "#FDF4F8")
-pub_box(ax, 11.4, 3.3, 3.8, 1.6, "Atlas + GEO + CTD Disease", "Adult Brain/Liver TPM\nMDD / Epilepsy / Bipolar", OI_BLUE, "#F0F7FC")
-pub_box(ax, 11.4, 0.8, 3.8, 1.6, "ClinPGx + ClinicalTrials", "HLA-B*15:02, CYP2C19/2D6\nNCT active-arm audit", OI_ORANGE, "#FFFBEB")
+pub_box(ax, 11.4, 5.8, 3.8, 1.6, "AOP-Wiki (AOP 10 & 442)", "MIE -> KE -> AO 613 / 402\n(AOP 646 excluded)", OI_PURPLE, "#F8F5F9")
+pub_box(ax, 11.4, 3.3, 3.8, 1.6, "Atlas + GEO + CTD Disease", "Adult Brain/Liver TPM\nMDD / Epilepsy / Bipolar", OI_BLUE, "#F4F7FB")
+pub_box(ax, 11.4, 0.8, 3.8, 1.6, "ClinPGx + ClinicalTrials", "HLA-B*15:02, CYP2C19/2D6\nNCT active-arm audit", OI_ORANGE, "#FBF8F1")
 
 pub_arrow(ax, 3.5, 6.6, 5.4, 6.0, "CAS / InChIKey", False, OI_GREEN)
 pub_arrow(ax, 3.5, 4.1, 5.4, 5.4, "ChEMBL / MoA", False, OI_GREEN)
@@ -589,7 +589,7 @@ for i, cp in enumerate(comps_7):
     cov_mat[i, 5] = sum(1 for r in trials if r["compound"]==cp and r["evidence_status"]=="OBSERVED")
 
 from matplotlib.colors import ListedColormap
-cmap_bin = ListedColormap(["#F3F4F6", "#D1FAE5"])
+cmap_bin = ListedColormap(["#F5F5F4", "#E2EEF0"])
 ax2.imshow((cov_mat > 0).astype(int), cmap=cmap_bin, vmin=0, vmax=1, aspect="auto")
 ax2.spines["top"].set_visible(True); ax2.spines["right"].set_visible(True)
 ax2.set_xticks(np.arange(len(dbs_6))); ax2.set_xticklabels(dbs_6, fontsize=7.6, rotation=20, ha="right")
@@ -601,7 +601,7 @@ for i in range(len(comps_7)):
         txt = "0" if val == 0 else str(val)
         ax2.text(j, i, txt, ha="center", va="center", fontsize=7.5,
                  fontweight="bold" if val > 0 else "normal",
-                 color="#065F46" if val > 0 else "#991B1B")
+                 color="#1E3A5F" if val > 0 else "#9CA3AF")
 
 fig.savefig(OUT / "fig2_pair_shared_nodes.png", dpi=300)
 plt.close(fig)
@@ -619,27 +619,27 @@ for cx, ch in [(1.8, "1. Compounds"), (6.1, "2. Shared Targets / CYPs"), (10.5, 
 
 nodes = {
     # Col 1 (x=1.8): 7 compounds evenly spaced
-    "Zeta-Cyp":     (1.8, 8.0, OI_GREEN,  "#F0FDF9", "Zeta-Cypermethrin\n(Pyrethroid)"),
-    "Carbamazepine":(1.8, 6.7, OI_BLUE,   "#F0F7FC", "Carbamazepine\n(Psych/Anticonv.)"),
-    "Phenobarbital":(1.8, 5.4, OI_BLUE,   "#F0F7FC", "Phenobarbital\n(INCB Green)"),
-    "Diazepam":     (1.8, 4.0, OI_BLUE,   "#F0F7FC", "Diazepam\n(INCB Green)"),
-    "Flumazenil":   (1.8, 2.7, OI_ORANGE, "#FFFBEB", "Flumazenil\n(Antidote)"),
-    "Deltamethrin": (1.8, 1.4, OI_GREEN,  "#F0FDF9", "Deltamethrin\n(Pyrethroid)"),
-    "Fluoxetine":   (1.8, 0.2, OI_BLUE,   "#F0F7FC", "Fluoxetine\n(SSRI)"),
+    "Zeta-Cyp":     (1.8, 8.0, OI_GREEN,  "#F3F8F7", "Zeta-Cypermethrin\n(Pyrethroid)"),
+    "Carbamazepine":(1.8, 6.7, OI_BLUE,   "#F4F7FB", "Carbamazepine\n(Psych/Anticonv.)"),
+    "Phenobarbital":(1.8, 5.4, OI_BLUE,   "#F4F7FB", "Phenobarbital\n(INCB Green)"),
+    "Diazepam":     (1.8, 4.0, OI_BLUE,   "#F4F7FB", "Diazepam\n(INCB Green)"),
+    "Flumazenil":   (1.8, 2.7, OI_ORANGE, "#FBF8F1", "Flumazenil\n(Antidote)"),
+    "Deltamethrin": (1.8, 1.4, OI_GREEN,  "#F3F8F7", "Deltamethrin\n(Pyrethroid)"),
+    "Fluoxetine":   (1.8, 0.2, OI_BLUE,   "#F4F7FB", "Fluoxetine\n(SSRI)"),
 
     # Col 2 (x=6.1): 4 hub targets aligned with their compounds
-    "SCN1A":        (6.1, 7.6, OI_DARK, "#F9FAFB", "SCN1A\n(VGSC)"),
-    "CYP3A4":       (6.1, 5.9, OI_DARK, "#F9FAFB", "CYP3A4 / POR\n(Phase I)"),
-    "GABRG2":       (6.1, 3.6, OI_DARK, "#F9FAFB", "GABRA1 / GABRG2\n(GABA-A)"),
-    "CYP2D6/2C19":  (6.1, 0.9, OI_DARK, "#F9FAFB", "CYP2D6 / CYP2C19\n(PK Enzymes)"),
+    "SCN1A":        (6.1, 7.6, OI_DARK, "#F8FAFC", "SCN1A\n(VGSC)"),
+    "CYP3A4":       (6.1, 5.9, OI_DARK, "#F8FAFC", "CYP3A4 / POR\n(Phase I)"),
+    "GABRG2":       (6.1, 3.6, OI_DARK, "#F8FAFC", "GABRA1 / GABRG2\n(GABA-A)"),
+    "CYP2D6/2C19":  (6.1, 0.9, OI_DARK, "#F8FAFC", "CYP2D6 / CYP2C19\n(PK Enzymes)"),
 
     # Col 3 (x=10.5): 2 AOP nodes
-    "AOP442":       (10.5, 7.6, OI_PURPLE, "#FDF4F8", "AOP 442 (MIE 1353)\nVGSC Disruption"),
-    "AOP10":        (10.5, 3.6, OI_PURPLE, "#FDF4F8", "AOP 10 (AO 613)\nEpileptic Seizure"),
+    "AOP442":       (10.5, 7.6, OI_PURPLE, "#F8F5F9", "AOP 442 (MIE 1353)\nVGSC Disruption"),
+    "AOP10":        (10.5, 3.6, OI_PURPLE, "#F8F5F9", "AOP 10 (AO 613)\nEpileptic Seizure"),
 
     # Col 4 (x=14.2): 2 Extra Credit nodes
-    "Psych":        (14.2, 6.2, OI_VERM,   "#FFF5F0", "Psychiatric Disorders\n(Bipolar/MDD/Epilepsy)"),
-    "PGx":          (14.2, 1.8, OI_ORANGE, "#FFFBEB", "ClinPGx Variants\nHLA-B*15:02, CYP2D6"),
+    "Psych":        (14.2, 6.2, OI_VERM,   "#FBF4F1", "Psychiatric Disorders\n(Bipolar/MDD/Epilepsy)"),
+    "PGx":          (14.2, 1.8, OI_ORANGE, "#FBF8F1", "ClinPGx Variants\nHLA-B*15:02, CYP2D6"),
 }
 
 for k, (x, y, ec, fc, lbl) in nodes.items():
