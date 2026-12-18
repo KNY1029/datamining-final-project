@@ -552,8 +552,8 @@ pub_arrow(ax, 9.5, 4.8, 11.4, 1.8, "PA ID / Gene", False, OI_ORANGE)
 ax.add_patch(FancyBboxPatch((0.3, -0.45), 14.9, 0.72, boxstyle="round,pad=0.03,rounding_size=0.10",
                             fc="#F8FAFC", ec="#CBD5E1", lw=0.9, zorder=2))
 ax.text(7.75, -0.09,
-        "Concrete trace:  Carbamazepine (CID 2554 | CHEMBL108)  ->  SCN1A & CYP3A4 (KEGG/CTD)  ->  AOP 442 MIE 1353 (dashed)  |  HLA-B*15:02 L1A & NCT02707965 (solid)",
-        ha="center", va="center", fontsize=6.9, fontweight="bold", color=OI_DARK, zorder=3)
+        "Example trace: Carbamazepine (CID 2554) -> SCN1A & CYP3A4 -> AOP 442 MIE 1353 (dashed) | HLA-B*15:02 L1A (solid)",
+        ha="center", va="center", fontsize=6.8, color=OI_DARK, zorder=3)
 
 ax.legend(handles=[
     Line2D([0], [0], color=OI_GREEN, lw=1.6, label="Solid: DB-recorded identifier join"),
