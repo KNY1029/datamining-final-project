@@ -752,8 +752,29 @@ def main():
         "recomputes all summary CSVs and 300-DPI figures directly from data/*.csv, and python report/build_report.py "
         "assembles report/report.docx following skill/evidence-report/SKILL.md (recommended model: upstage/solar-pro4, "
         "reasoning_effort: medium, context_window: max), verified by python experiment/check_numbers.py.",
-        space_after=Pt(2),
+        space_after=Pt(4),
     )
+
+    heading(doc, "5.2. References", 2)
+    refs = [
+        "1. Soderlund DM (2012). Molecular mechanisms of pyrethroid insecticide neurotoxicity: recent advances. Arch Toxicol. PMID:21710279; DOI:10.1007/s00204-011-0726-x.",
+        "2. Phillips EJ et al. (2018). CPIC Guideline for HLA Genotype and Use of Carbamazepine and Oxcarbazepine: 2017 Update. Clin Pharmacol Ther. PMID:29392710; DOI:10.1002/cpt.1004.",
+        "3. Bousman CA, Hicks JK et al. (2023). CPIC Guideline for CYP2D6, CYP2C19, CYP2B6, SLC6A4, and HTR2A Genotypes and SSRI Antidepressants. Clin Pharmacol Ther. PMID:37032427; PMCID:PMC10564324.",
+        "4. Skielboe M et al. (1989). Antagonism of diazepam sedation by flumazenil. Br J Anaesth. PMID:2513859.",
+        "5. Wang N et al. (2021). High-Dose Benzodiazepines Positively Modulate GABAA Receptors via a Flumazenil-Insensitive Mechanism. Int J Mol Sci. PMID:35008465.",
+        "6. Primary Databases (retrieved 2026-09-21 to 2026-12-19): PubChem (pubchem.ncbi.nlm.nih.gov); INCB Green List (incb.org); ChEMBL (ebi.ac.uk/chembl); CTD (ctdbase.org); AOP-Wiki AOP 10 & AOP 442 (aopwiki.org); Expression Atlas E-MTAB-513 (ebi.ac.uk/gxa); GEO GSE251778 (ncbi.nlm.nih.gov/geo); iLINCS (ilincs.org); STRING v12.5 (string-db.org); KEGG (kegg.jp); Reactome (reactome.org); ClinPGx (clinpgx.org); ClinicalTrials.gov (clinicaltrials.gov).",
+    ]
+    for ref in refs:
+        p = doc.add_paragraph()
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(2)
+        p.paragraph_format.line_spacing = 1.05
+        p.paragraph_format.left_indent = Inches(0.20)
+        p.paragraph_format.first_line_indent = Inches(-0.20)
+        run = p.add_run(ref)
+        run.font.size = Pt(8.4)
+        run.font.name = "Calibri"
+        run.font.color.rgb = TEXT_DARK
 
     doc.save(OUTPUT)
     print(f"Saved {OUTPUT}")

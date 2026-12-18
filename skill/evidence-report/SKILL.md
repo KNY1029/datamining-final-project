@@ -71,7 +71,8 @@ Follow this exact structure when generating `report/report.docx`:
   - *Section 4.3 + Table 6* (5 rows x 5 cols from `experiment/table_4_external_literature.csv`): `Ref | Authors (Year) | Title & Journal | PMID / DOI | Role in Synthesis`.
 - **Section 5 — Documented Attempts, Limitations & Reproducibility**:
   - *Paragraph + Table 7* (6 rows x 5 cols from `experiment/attempt_log.md`): `# | Attempt | Identified Pitfall | Lesson Learned | Implemented Fix`.
-  - *Section 5.1 — Core Limitations & Reproducibility*: State the 3 scientific boundaries (no mixture assay data; pyrethroid human clinical/PGx/iLINCS 0-record gaps; AOP 442 developmental AO & GEO whole-blood tissue boundary) plus 1 concise reproducibility paragraph referencing `data/`, `experiment/`, `skill/`, and `report/`.
+  - *Section 5.1. — Core Limitations & Reproducibility*: State the 3 scientific boundaries (no mixture assay data; pyrethroid human clinical/PGx/iLINCS 0-record gaps; AOP 442 developmental AO & GEO whole-blood tissue boundary) plus 1 concise reproducibility paragraph referencing `data/`, `experiment/`, `skill/`, and `report/`.
+  - *Section 5.2. — References*: List the 5 verified peer-reviewed publications (PMID/DOI) plus the primary database portal URLs with retrieval date range (`2026-09-21` to `2026-12-19`).
 
 # 6. Output, Numeric Audit & Reproducibility Loop
 - Generate `report/report.docx` (and convert to `report/report.pdf`) dynamically via `report/build_report.py` reading directly from `data/` and `experiment/`.
