@@ -384,10 +384,10 @@ def main():
     heading(doc, "1.1. Objective Step 1 Screening (120 Pairs via Official KEGG Pathways)", 2)
     body(
         doc,
-        "To avoid subjective gene-selection bias, candidate screening used official KEGG pathway gene sets: Drug "
+        "For reproducible, pathway-level candidate screening, we used official KEGG gene sets: Drug "
         "Metabolism (hsa00980, hsa00982, hsa00983; 126 genes) and Synaptic Neurotransmission (hsa04724–hsa04728; "
-        "330 genes). Across 8 insecticides x 15 CNS/INCB drugs (120 pairs; "
-        "Quetiapine dropped after returning 0 CTD hits), pairs were ranked by a three-step rule: (1) highest official "
+        "330 genes). Across 8 insecticides x 15 CNS/INCB drugs (120 pairs; excluding Quetiapine after 0 CTD hits, "
+        "leaving 8 x 14 active pairs), pairs were ranked by a three-step rule: (1) highest official "
         "KEGG sum (metabolism + synaptic), (2) raw CTD human overlap tie-breaker, and (3) one top representative pair "
         "per distinct drug class. Figure 1 contrasts the official KEGG pathway score matrix (Panel a) against this ranked "
         "selection waterfall (Panel b), yielding Pair 1 (Zeta-Cypermethrin + Phenobarbital, #1), Pair 2 "
