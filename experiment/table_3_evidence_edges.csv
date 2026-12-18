@@ -1,6 +1,6 @@
 ﻿edge_id,source_node,target_node,edge_type,relation,db_name,record_id,species
 E01,Zeta-Cypermethrin,SCN1A,OBSERVED_SOLID,CTD chemical-gene interaction + Pyrethroid VGSC target,CTD;Literature,C017160|PMID:21710279,Homo sapiens
-E02,Carbamazepine,SCN1A,OBSERVED_SOLID,ChEMBL target + ClinPGx Level 2B (rs3812718),ChEMBL;ClinPGx,CHEMBL108|PA166134040,Homo sapiens
+E02,Carbamazepine,SCN1A,OBSERVED_SOLID,"CTD gene association + ClinPGx Level 2B (rs3812718); ChEMBL assay targets SCN9A, not SCN1A",CTD;ClinPGx,D002220|PA166134040,Homo sapiens
 E03,SCN1A,AOP 442 (MIE 1353),INFERRED_DASHED,Inferred mapping: VGSC subunit to AOP 442 MIE 1353,AOP-Wiki,events/1353,Mammalian
 E04,Phenobarbital,AOP 10 (iGABAR / AO 613),INFERRED_DASHED,Pharmacological PAM opposing AOP 10 seizure outcome,AOP-Wiki;KEGG,aops/10|hsa04727,Homo sapiens
 E05,Diazepam,GABRG2,OBSERVED_SOLID,CTD curated interaction + ChEMBL GABA-A receptor,CTD;ChEMBL,D003975|CHEMBL12,Homo sapiens

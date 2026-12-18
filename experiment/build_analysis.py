@@ -102,6 +102,17 @@ screen_sorted = sorted(
     key=lambda r: (int(r["kegg_sum"]), int(r["ctd_shared_genes"])),
     reverse=True,
 )
+selected_pairs = []
+selected_drugs = set()
+for row in screen_sorted:
+    if row['drug'] not in selected_drugs:
+        selected_pairs.append((row['insecticide'], row['drug']))
+        selected_drugs.add(row['drug'])
+    if len(selected_pairs) == 3:
+        break
+assert selected_pairs == [('Zeta-Cypermethrin', 'Phenobarbital'),
+                          ('Zeta-Cypermethrin', 'Carbamazepine'),
+                          ('Deltamethrin', 'Fluoxetine')], 'Candidate selection changed; review evidence before reporting'
 top10_kegg_screen = []
 for idx, r in enumerate(screen_sorted[:10], 1):
     top10_kegg_screen.append({
@@ -287,7 +298,14 @@ kegg_screen_20261201 = {
     }
     for r in screen120
 }
-kegg_screen_20261201[("Diazepam", "Flumazenil")] = {"kegg_metab": 0, "kegg_neuro": 1, "ctd_total": 3}
+control_shared = ctd_genes_by_comp['Diazepam'] & ctd_genes_by_comp['Flumazenil']
+metabolism_genes = {r['gene_symbol'].upper() for r in kegg if r['evidence_status'] == 'OBSERVED' and r['pathway_group'] == 'Drug_Metabolism'}
+synaptic_genes = {r['gene_symbol'].upper() for r in kegg if r['evidence_status'] == 'OBSERVED' and r['pathway_group'] == 'Synaptic_Neuro'}
+kegg_screen_20261201[("Diazepam", "Flumazenil")] = {
+    'kegg_metab': len(control_shared & metabolism_genes),
+    'kegg_neuro': len(control_shared & synaptic_genes),
+    'ctd_total': len(control_shared),
+}
 
 PAIRS = [
     {
@@ -304,19 +322,19 @@ PAIRS = [
         "pair_id": "Pair 2",
         "compound_a": "Zeta-Cypermethrin",
         "compound_b": "Carbamazepine",
-        "role": "Psychiatric-Neuro x Pyrethroid (KEGG Rank #2 / CTD #1)",
+        "role": "Psychiatric-Neuro x Pyrethroid (KEGG Rank #3 / CTD #1)",
         "aop_link": "AOP 442 (MIE 1353 SCN1A shared) + KEGG Synaptic (9 genes)",
         "interaction_class": "PD Target Convergence (VGSC) + PK CYP3A4 Induction",
-        "classification_basis": "Both converge on SCN1A (VGSC) with opposing gating effects + Carbamazepine induces CYP3A4; 58 shared CTD genes, 16 KEGG genes.",
+        "classification_basis": "Both converge on SCN1A (VGSC) with opposing gating effects + Carbamazepine induces CYP3A4; 59 shared CTD genes, 16 KEGG genes.",
         "counter_evidence": "Carbamazepine blocks VGSC (anticonvulsant) whereas pyrethroids prolong opening; net effect depends on dose & induction.",
     },
     {
         "pair_id": "Pair 3",
         "compound_a": "Deltamethrin",
         "compound_b": "Fluoxetine",
-        "role": "Psychiatric SSRI x Pyrethroid (KEGG Rank #3)",
+        "role": "Psychiatric SSRI x Pyrethroid (KEGG Rank #5)",
         "aop_link": "KEGG hsa04726 Serotonergic + hsa00982 CYP2C19/2D6",
-        "interaction_class": "PK Inhibition Synergy Risk (CYP2D6/2C19)",
+        "interaction_class": "PK Inhibition Hypothesis (CYP2D6/2C19)",
         "classification_basis": "Fluoxetine & norfluoxetine inhibit CYP2D6/CYP2C19 (phenoconversion), potentially delaying pyrethroid clearance; 15 KEGG genes shared.",
         "counter_evidence": "CPIC 2023 assigns no genotype-based dosing change for Fluoxetine alone; Deltamethrin lacks human ChEMBL IC50 data.",
     },
@@ -336,12 +354,12 @@ t2_rows = []
 for p in PAIRS:
     a, b = p["compound_a"], p["compound_b"]
     ks = kegg_screen_20261201[(a, b)]
-    # Dynamically compute psychiatric CTD gene hits & verified psychiatric/seizure trials + ClinPGx genes
-    pair_ctd_union = ctd_genes_by_comp[a] | ctd_genes_by_comp[b]
-    psych_ctd_hits = sorted(pair_ctd_union & psych_gene_set)
-    n_psych_nodes = len(psych_ctd_hits) + psych_trials_by_comp[a] + psych_trials_by_comp[b]
+    # Shared disease genes are intersections; PGx and trial contexts stay separate.
+    psych_ctd_hits = sorted((ctd_genes_by_comp[a] & ctd_genes_by_comp[b]) & psych_gene_set)
+    n_psych_nodes = len(psych_ctd_hits)
     pair_pgx = sorted(pgx_genes_by_comp[a] | pgx_genes_by_comp[b])
-    total_composite = ks["ctd_total"] + n_psych_nodes + len(pair_pgx)
+    shared_genes = ctd_genes_by_comp[a] & ctd_genes_by_comp[b]
+    assert len(shared_genes) == ks["ctd_total"], (a, b, "CTD overlap mismatch")
     t2_rows.append({
         "pair_id": p["pair_id"],
         "compound_a": a,
@@ -353,8 +371,8 @@ for p in PAIRS:
         "pgx_variant_genes": ";".join(pair_pgx) or "None",
         "pgx_gene_count": len(pair_pgx),
         "psychiatric_nodes": n_psych_nodes,
-        "psychiatric_genes_detail": ";".join(psych_ctd_hits[:6]) or "Trial-only",
-        "total_composite_nodes": total_composite,
+        "psychiatric_genes_detail": ";".join(psych_ctd_hits) or "None",
+        "verified_trial_contexts": psych_trials_by_comp[a] + psych_trials_by_comp[b],
         "aop_pathway_link": p["aop_link"],
         "interaction_class": p["interaction_class"],
         "classification_basis": p["classification_basis"],
@@ -367,7 +385,7 @@ write_csv("table_2_pair_convergence.csv", list(t2_rows[0].keys()), t2_rows)
 # ---------------------------------------------------------------------------
 t3_rows = [
     {"edge_id": "E01", "source_node": "Zeta-Cypermethrin", "target_node": "SCN1A", "edge_type": "OBSERVED_SOLID", "relation": "CTD chemical-gene interaction + Pyrethroid VGSC target", "db_name": "CTD;Literature", "record_id": "C017160|PMID:21710279", "species": "Homo sapiens"},
-    {"edge_id": "E02", "source_node": "Carbamazepine", "target_node": "SCN1A", "edge_type": "OBSERVED_SOLID", "relation": "ChEMBL target + ClinPGx Level 2B (rs3812718)", "db_name": "ChEMBL;ClinPGx", "record_id": "CHEMBL108|PA166134040", "species": "Homo sapiens"},
+    {"edge_id": "E02", "source_node": "Carbamazepine", "target_node": "SCN1A", "edge_type": "OBSERVED_SOLID", "relation": "CTD gene association + ClinPGx Level 2B (rs3812718); ChEMBL assay targets SCN9A, not SCN1A", "db_name": "CTD;ClinPGx", "record_id": "D002220|PA166134040", "species": "Homo sapiens"},
     {"edge_id": "E03", "source_node": "SCN1A", "target_node": "AOP 442 (MIE 1353)", "edge_type": "INFERRED_DASHED", "relation": "Inferred mapping: VGSC subunit to AOP 442 MIE 1353", "db_name": "AOP-Wiki", "record_id": "events/1353", "species": "Mammalian"},
     {"edge_id": "E04", "source_node": "Phenobarbital", "target_node": "AOP 10 (iGABAR / AO 613)", "edge_type": "INFERRED_DASHED", "relation": "Pharmacological PAM opposing AOP 10 seizure outcome", "db_name": "AOP-Wiki;KEGG", "record_id": "aops/10|hsa04727", "species": "Homo sapiens"},
     {"edge_id": "E05", "source_node": "Diazepam", "target_node": "GABRG2", "edge_type": "OBSERVED_SOLID", "relation": "CTD curated interaction + ChEMBL GABA-A receptor", "db_name": "CTD;ChEMBL", "record_id": "D003975|CHEMBL12", "species": "Homo sapiens"},
@@ -590,20 +608,20 @@ k_n = np.array([r["kegg_neuro_shared"] for r in t2_rows])
 psy = np.array([r["psychiatric_nodes"] for r in t2_rows])
 pgx = np.array([r["pgx_gene_count"] for r in t2_rows])
 
-ax1.barh(y, k_m, color=OI_BLUE, height=0.56, label="KEGG Metabolism")
-ax1.barh(y, k_n, left=k_m, color=OI_VERM, height=0.56, label="KEGG Synaptic")
-ax1.barh(y, psy, left=k_m+k_n, color=OI_PURPLE, height=0.56, label="Psychiatric (CTD+NCT)")
-ax1.barh(y, pgx, left=k_m+k_n+psy, color=OI_ORANGE, height=0.56, label="ClinPGx Genes")
+# Counts describe separate layers; overlapping gene sets are never summed.
+for offset, values, color, label in [
+    (-0.27, k_m, OI_BLUE, "Shared KEGG metabolism"),
+    (-0.09, k_n, OI_VERM, "Shared KEGG synaptic"),
+    (0.09, psy, OI_PURPLE, "Shared psychiatric genes"),
+    (0.27, pgx, OI_ORANGE, "PGx genes (either compound)"),
+]:
+    ax1.barh(y + offset, values, color=color, height=0.17, label=label)
 ax1.set_yticks(y); ax1.set_yticklabels(p_names, fontsize=7.6)
-ax1.set_xlabel("Multi-Layer Node Count (dynamically computed)")
-ax1.set_title("(a) Candidate Pair Multi-Layer Convergence", loc="left", fontsize=9.2)
-max_x = max(k_m + k_n + psy + pgx) + 10
-ax1.set_xlim(0, max_x)
+ax1.set_xlabel("Gene count within each layer (not additive)")
+ax1.set_title("(a) Shared Genes and PGx Context", loc="left", fontsize=9.2)
+ax1.set_xlim(0, max(max(k_m), max(k_n), max(psy), max(pgx)) + 5)
 ax1.grid(axis="x", linestyle=":", color="#CCCCCC", alpha=0.8); ax1.set_axisbelow(True)
-for yi, r, km, kn, ps, px in zip(y, t2_rows, k_m, k_n, psy, pgx):
-    tot = km + kn + ps + px
-    ax1.text(tot + 0.5, yi, f"{tot} (CTD={r['ctd_human_shared']})", va="center", fontsize=7.5, fontweight="bold")
-ax1.legend(loc="lower right", fontsize=6.8, frameon=True, facecolor="white", edgecolor="#D1D5DB")
+ax1.legend(loc="lower right", fontsize=6.4, frameon=True, facecolor="white", edgecolor="#D1D5DB")
 
 # Right: Clean 2-color observed vs gap matrix (colorblind-safe Teal vs Light Gray-Red)
 comps_7 = [c["compound"] for c in ident]
@@ -706,7 +724,7 @@ clean_edge("CYP2D6/2C19", "PGx", False, OI_ORANGE)
 # Dashed analyst-inferred edges (Target -> AOP)
 clean_edge("SCN1A", "AOP442", True, OI_GRAY)
 clean_edge("GABRG2", "AOP10", True, OI_GRAY)
-clean_edge("AOP442", "AOP10", True, OI_GRAY)
+# No causal edge is asserted between AOP 442 and AOP 10: no shared-event/KER evidence is archived.
 
 ax.legend(handles=[
     Line2D([0], [0], color=OI_BLUE, lw=1.5, label="Solid: DB-observed interaction"),
@@ -752,7 +770,7 @@ for i, (lbl, fv, pv) in enumerate(zip(e_labels, f_vals, p_vals)):
     elif lbl == "GABRA1-GABRB2":
         ax1.text(0.92, i, "Both >= 0.99", fontsize=6.9, color=OI_GREEN, fontweight="bold", ha="right", va="center")
     elif pv == 0.0:
-        ax1.text(pv + 0.04, i + 0.24, "Physical = 0 (absent)", fontsize=6.5, color="#6B7280", ha="left")
+        ax1.text(pv + 0.04, i + 0.24, "Not returned (shown at 0)", fontsize=6.5, color="#6B7280", ha="left")
 
 ax1.scatter(f_vals, yy, color=OI_BLUE, s=56, zorder=4, label="Full STRING (Functional)")
 ax1.scatter(p_vals, yy, color=OI_GREEN, marker="D", s=46, zorder=4, label="Physical Subnetwork")

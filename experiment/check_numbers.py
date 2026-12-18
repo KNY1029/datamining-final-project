@@ -21,6 +21,9 @@ def extract_numbers(text: str) -> set[str]:
             val = float(cleaned)
             nums.add(f"{val:.2f}")
             nums.add(f"{val:.1f}")
+            # Report conventions include three-decimal fold changes and scientific p-values.
+            nums.add(f"{val:.3f}")
+            nums.add(f"{val:.2e}")
             if val.is_integer():
                 nums.add(str(int(val)))
         except ValueError:
