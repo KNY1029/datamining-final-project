@@ -411,7 +411,7 @@ def main():
         "Neurotransmission (hsa04724–hsa04728; 330 genes). Across 8 insecticides x 15 CNS/INCB drugs (120 pairs; "
         "Quetiapine dropped after returning 0 CTD hits), pairs were ranked by a three-step rule: (1) highest official "
         "KEGG sum (metabolism + synaptic), (2) raw CTD human overlap tie-breaker, and (3) one top representative pair "
-        "per distinct drug class. Figure 0 contrasts the pre-filter CTD overlap matrix (Panel a) against this ranked "
+        "per distinct drug class. Figure 1 contrasts the official KEGG pathway score matrix (Panel a) against this ranked "
         "selection waterfall (Panel b), yielding Pair 1 (Zeta-Cypermethrin + Phenobarbital, #1), Pair 2 "
         "(Zeta-Cypermethrin + Carbamazepine, #3; #1 CTD), and Pair 3 (Deltamethrin + Fluoxetine, #5; outranking "
         "Zeta-Cypermethrin + Fluoxetine at #8 because 15 vs. 12 genes map to KEGG pathways), alongside Pair 4 "
@@ -421,9 +421,9 @@ def main():
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig0_kegg_screening.png"),
-        "Figure 0. Step 1 candidate screening. (a) Full 8 x 14 official KEGG pathway score matrix (Drug Metabolism 126 + "
-        "Synaptic 330; emerald boxes mark the 3 selected insecticide–drug pairs). (b) Top 10 ranked by official KEGG sum "
-        "-> CTD tie-break -> unique drug class (solid bars = selected Pairs 1–3; faded bars = skipped with explicit reason).",
+        "Figure 1. Step 1 candidate screening. (a) Full 8 x 14 official KEGG pathway score matrix (Drug Metabolism 126 + "
+        "Synaptic 330; emerald boxes mark the 3 selected insecticide–drug pairs). (b) Top 10 pairs ranked by official "
+        "KEGG sum, CTD tie-breaker, and unique drug class (solid bars = selected Pairs 1–3; faded bars = skipped with reason).",
         width=Inches(6.55),
     )
 
@@ -432,16 +432,17 @@ def main():
 
     body(
         doc,
-        "Cross-database integration follows deterministic identifier bridges: CAS/CID/InChIKey -> ChEMBL/CTD -> "
-        "NCBI GeneID/HGNC Symbol -> UniProt/ENSP -> KEGG, Reactome, STRING, AOP-Wiki, ClinPGx, and ClinicalTrials.gov. "
-        "Figure 1 maps every join and strictly separates database-observed edges (solid lines) from analyst-proposed "
-        "mappings onto AOP events (dashed lines).",
+        "Cross-database integration links standardized chemical identifiers (PubChem CID, CAS, and InChIKey) to curated "
+        "human gene records in ChEMBL and CTD (NCBI GeneID and HGNC symbols), which then map via UniProt and ENSP "
+        "identifiers to pathway, protein-interaction, AOP, pharmacogenomic, and clinical-trial databases. "
+        "Figure 2 illustrates every identifier join and strictly separates database-observed edges (solid lines) from "
+        "analyst-proposed mappings onto AOP events (dashed lines).",
     )
 
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig1_db_linkage_map.png"),
-        "Figure 1. Multi-database identifier linkage architecture. Solid arrows denote database-recorded identifier joins; "
+        "Figure 2. Multi-database identifier linkage architecture. Solid arrows denote database-recorded identifier joins; "
         "dashed arrows denote analyst-inferred mappings from molecular targets to AOP-Wiki events.",
         width=Inches(6.20),
     )
@@ -470,13 +471,15 @@ def main():
     body(
         doc,
         f"Parsing official AOP-Wiki HTML pages secured {n_aop_obs} observed key events across two mechanistic pathways: "
-        f"OECD-endorsed AOP 10 (MIE 667 picrotoxin-site iGABAR binding -> KE 64/669/682/616 -> AO 613 adult epileptic "
-        f"seizure) and AOP 442 (MIE 1353 VGSC binding -> KE 1977 gating disruption -> KE 1983 action-potential disruption "
-        f"-> AO 402 cognitive decrease). Because AOP 442's downstream adverse outcome is developmental, only MIE 1353 and "
-        f"early electrophysiology KEs are used here for VGSC target context, and draft AOP 646 is strictly excluded "
-        f"(EXCLUDED_DO_NOT_CITE). Expert-curated Reactome reactions anchor the catalytic and synaptic layers: POR-mediated "
-        f"CYP450 reduction (R-HSA-76494), CYP3A4 substrate metabolism (R-HSA-211948, R-HSA-211897), GABA receptor activation "
-        f"(R-HSA-977443), VGSC conduction (R-HSA-5576891), and chemical synaptic transmission (R-HSA-112315).",
+        f"OECD-endorsed AOP 10, progressing from picrotoxin-site iGABAR binding (MIE 667) through reduced chloride "
+        f"conductance and synaptic inhibition (KEs 64, 669, 682, and 616) to adult epileptic seizure (AO 613), and "
+        f"AOP 442, linking VGSC binding (MIE 1353) through gating and action-potential disruption (KEs 1977 and 1983) "
+        f"to decreased cognitive function (AO 402). Because AOP 442's downstream adverse outcome is developmental, only "
+        f"MIE 1353 and early electrophysiology KEs are used here for VGSC target context, and draft AOP 646 is strictly "
+        f"excluded (EXCLUDED_DO_NOT_CITE). Expert-curated Reactome reactions anchor the catalytic and synaptic layers: "
+        f"POR-mediated CYP450 reduction (R-HSA-76494), CYP3A4 substrate metabolism (R-HSA-211948, R-HSA-211897), GABA "
+        f"receptor activation (R-HSA-977443), VGSC conduction (R-HSA-5576891), and chemical synaptic transmission "
+        f"(R-HSA-112315).",
     )
 
     # ===================== Section 3 =====================
@@ -485,17 +488,17 @@ def main():
     body(
         doc,
         f"Integrating KEGG metabolism, KEGG synaptic, psychiatric disease (CTD Disease + verified NCT trials), and "
-        f"ClinPGx variant layers highlights distinct mechanistic profiles across the four pairs (Figure 2a). Pair 2 "
+        f"ClinPGx variant layers highlights distinct mechanistic profiles across the four pairs (Figure 3a). Pair 2 "
         f"(Zeta-Cypermethrin + Carbamazepine) reaches the highest total composite convergence ({p2['total_composite_nodes']} "
-        f"nodes; {p2['ctd_human_shared']} shared CTD human genes), whereas Figure 2b reveals the systematic pesticide "
-        f"coverage gap: both pyrethroids return 0 observed human records in ChEMBL, iLINCS, and ClinPGx. Figure 3 "
+        f"nodes; {p2['ctd_human_shared']} shared CTD human genes), whereas Figure 3b reveals the systematic pesticide "
+        f"coverage gap: both pyrethroids return 0 observed human records in ChEMBL, iLINCS, and ClinPGx. Figure 4 "
         f"synthesizes all four pairs into a single four-layer compound-to-clinical network.",
     )
 
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig2_pair_shared_nodes.png"),
-        "Figure 2. (a) Dynamically computed multi-layer shared-node convergence across the four candidate pairs. "
+        "Figure 3. (a) Dynamically computed multi-layer shared-node convergence across the four candidate pairs. "
         "(b) Compound x database coverage matrix showing observed human record counts vs. zero-record cells (gray).",
         width=Inches(6.30),
     )
@@ -503,8 +506,8 @@ def main():
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig3_integrated_network.png"),
-        "Figure 3. Integrated four-layer mechanistic network (Compounds -> Shared Targets/CYPs -> AOP Events -> "
-        "Psychiatric & ClinPGx Outcomes). Solid lines = DB-observed interactions; dashed lines = analyst-inferred AOP links.",
+        "Figure 4. Integrated four-layer mechanistic network linking compounds, shared targets and CYPs, AOP events, "
+        "and psychiatric or ClinPGx outcomes. Solid lines = DB-observed interactions; dashed lines = analyst-inferred AOP links.",
         width=Inches(6.25),
     )
 
@@ -582,10 +585,10 @@ def main():
     body(
         doc,
         f"Querying STRING v12.5 in parallel for functional vs. physical subnetworks prevents over-interpreting integrated "
-        f"channel scores as direct binding (Figure 4a). Whereas GABA-A receptor subunits (GABRA1–GABRB2, GABRA1–GABRG2) "
+        f"channel scores as direct binding (Figure 5a). Whereas GABA-A receptor subunits (GABRA1–GABRB2, GABRA1–GABRG2) "
         f"retain scores >= 0.99 in both networks, CYP3A4–POR drops from 0.979 (functional) to 0.597 (physical, below the "
         f"0.700 high-confidence cutoff), and CYP2C19–CYP3A4 and AKT1–BCL2 drop to 0 in the physical subnetwork. In adult "
-        f"human baseline RNA-seq (Expression Atlas E-MTAB-513; Figure 4b), synaptic targets segregate strictly to brain "
+        f"human baseline RNA-seq (Expression Atlas E-MTAB-513; Figure 5b), synaptic targets segregate strictly to brain "
         f"(GABRA1 45.0, GABRB2 27.0, SCN2A 18.0, SCN1A 14.0 TPM; Liver = 0.0) while CYP2D6 localizes predominantly to "
         f"liver (20.0 vs. 0.2 TPM). To connect psychiatric disease transcriptomics without conflating tissue compartments, "
         f"significant whole-blood Major Depressive Disorder (MDD) DEGs from GEO GSE251778 (top hit: {geo_top['gene_symbol']}, "
@@ -596,8 +599,8 @@ def main():
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig4_string_and_expression.png"),
-        "Figure 4. (a) Dumbbell comparison of STRING v12.5 full functional vs. physical subnetwork scores showing the "
-        "CYP3A4–POR drop (0.979 -> 0.597) vs. stable GABA-A complexes. (b) E-MTAB-513 adult human brain vs. liver "
+        "Figure 5. (a) Dumbbell comparison of STRING v12.5 full functional vs. physical subnetwork scores showing the "
+        "CYP3A4–POR drop (0.979 to 0.597) vs. stable GABA-A complexes. (b) E-MTAB-513 adult human brain vs. liver "
         "baseline expression [log10(TPM + 1)].",
         width=Inches(6.35),
     )
@@ -606,7 +609,7 @@ def main():
     body(
         doc,
         "Inter-individual genetic susceptibility and human clinical evidence were audited jointly across ClinPGx and "
-        "ClinicalTrials.gov (Figure 5; Table 5). ClinPGx evidence levels are ordinal annotations (not effect-size ratios): "
+        "ClinicalTrials.gov (Figure 6; Table 5). ClinPGx evidence levels are ordinal annotations (not effect-size ratios): "
         "Carbamazepine carries the strongest clinical PGx profile (11 annotations, led by Level 1A HLA-B*15:02 for "
         "SJS/TEN and Level 2B SCN1A rs3812718), followed by Level 3 metabolic/immune annotations for Fluoxetine (CYP2D6), "
         "Diazepam (CYP2C19), and Phenobarbital (HLA-B*51:01). Auditing ClinicalTrials.gov armsInterventionsModule "
@@ -617,7 +620,7 @@ def main():
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig5_pgx_and_trials_audit.png"),
-        "Figure 5. Extra-credit clinical audit. (a) ClinPGx variant annotation counts and top ordinal evidence levels per "
+        "Figure 6. Extra-credit clinical audit. (a) ClinPGx variant annotation counts and top ordinal evidence levels per "
         "compound. (b) Total registered human studies in ClinicalTrials.gov (log scale), highlighting insecticide gaps.",
         width=Inches(6.35),
     )
@@ -721,7 +724,7 @@ def main():
             "Treating STRING CYP3A4–POR (0.979) as direct binding",
             "Physical subnetwork score fell to 0.597 (< 0.700 high-confidence cutoff)",
             "STRING default combines 7 association channels, not direct binding alone",
-            "Queried functional & physical subnetworks in parallel and visualized drops in Figure 4a",
+            "Queried functional & physical subnetworks in parallel and visualized drops in Figure 5a",
         ],
     ]
     add_table(

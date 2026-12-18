@@ -45,7 +45,7 @@ context_window: max
   - Set `w:cantSplit` on every table row, `w:tblHeader` on every table header row, `keep_with_next = True` on all headings, table titles, figure paragraphs, and table header-row paragraphs (and keep small tables `<= 8 rows` intact on a single page via `keep_with_next` on rows `0..n-2`).
   - Round long floating-point decimals in prose/tables (`log2FC` to 3 decimals, `padj` to `%.2e`).
 - **Table styling (Clean Academic / Non-AI Look)**: Neutral light-gray header (`#E8EAED`) with dark charcoal bold text (`#1A1A1A`), pure white body rows (`#FFFFFF`), and subtle horizontal borders (`#D1D5DB`). Do **NOT** use dark blue headers (`#1F4E79`) or alternating blue zebra-striped rows.
-- **Visual-first compression**: Embed **ALL 6 figures** (`fig0_kegg_screening.png` through `fig5_pgx_and_trials_audit.png`; verify `embedded image count == 6`) centered at `6.2"-6.55"` width with italicized captions below. Match every caption strictly to the panels actually drawn in the PNG.
+- **Visual-first compression**: Embed **ALL 6 figures** (`fig0_kegg_screening.png` through `fig5_pgx_and_trials_audit.png`; verify `embedded image count == 6`) numbered cleanly **`Figure 1` through `Figure 6`** (never start at `Figure 0`), centered at `6.2"-6.55"` width with italicized captions below. Match every caption strictly to the panels actually drawn in the PNG. Write prose in natural academic sentences (avoid ASCII `->` chains inside body paragraphs).
 - **Dynamic counts**: Compute all entity counts dynamically from `data/*.csv` and `experiment/*.csv` in Python (never hardcode prose counts).
 - **No hype**: State only what the CSVs and verified literature support. Never claim proven clinical synergy without mixture assay data.
 
@@ -55,18 +55,18 @@ Follow this exact structure when generating `report/report.docx`:
 - **Section 1 — Databases Extracted, Compound Scope & Step 1 Screening**:
   - *Paragraph + Table 1* (12 rows x 5 cols from `experiment/table_1_db_summary.csv`): `Database | Analytical Question Answered | Observed | No-Hit / Excl. | Source / Scope`.
   - *Paragraph + Table 2* (7 rows x 6 cols from `experiment/table_compound_summary.csv`): `Compound | PubChem / ChEMBL / CAS | Role / INCB Status | ChEMBL Hits | Top Human Potency | iLINCS L1000` (note AC50 kept separate and 3 MoA/Target bridges in prose).
-  - *Section 1.1 + Figure 0*: Explain the 3-step objective selection rule (`(1) Official KEGG sum [126 metab + 330 synaptic] -> (2) CTD tie-break -> (3) 1 top pair per distinct drug class`; Quetiapine 0-hit dropped) with `fig0_kegg_screening.png` (`(a)` 8x14 official KEGG score matrix + `(b)` Top-10 ranked selection waterfall with explicit skip reasons).
+  - *Section 1.1 + Figure 1*: Explain the 3-step objective selection rule (official KEGG sum [126 metab + 330 synaptic], CTD tie-break, and 1 top pair per distinct drug class; Quetiapine 0-hit dropped) with `fig0_kegg_screening.png` (`(a)` 8x14 official KEGG score matrix + `(b)` Top-10 ranked selection waterfall with explicit skip reasons).
 - **Section 2 — Cross-Database Identifier Linkage & Mechanistic Context**:
-  - *Paragraph + Figure 1* (`fig1_db_linkage_map.png`): Identifier bridges and solid (DB-observed) vs dashed (analyst-inferred) rule.
+  - *Paragraph + Figure 2* (`fig1_db_linkage_map.png`): Explain identifier bridges in natural prose (no ASCII `->` chains) and separate solid (DB-observed) vs dashed (analyst-inferred) edges.
   - *Table 3* (10 rows x 6 cols from `experiment/table_3_evidence_edges.csv`): `Edge | Source -> Target | Link Type | Mechanistic Relation | DB & Record ID | Species`.
-  - *Section 2.1* (1 concise paragraph): Summarize `AOP 10` (`MIE 667 -> AO 613`), `AOP 442` (`MIE 1353 -> KE 1977/1983 -> AO 402`, developmental AO caveat), `AOP 646` exclusion (`EXCLUDED_DO_NOT_CITE`), and key `Reactome` reactions (`R-HSA-76494`, `R-HSA-211948/211897`, `R-HSA-977443`, `R-HSA-5576891`, `R-HSA-112315`).
+  - *Section 2.1* (1 concise paragraph): Summarize `AOP 10` (`MIE 667` to `AO 613`), `AOP 442` (`MIE 1353`, `KE 1977/1983`, `AO 402` developmental caveat), `AOP 646` exclusion (`EXCLUDED_DO_NOT_CITE`), and key `Reactome` reactions (`R-HSA-76494`, `R-HSA-211948, R-HSA-211897`, `R-HSA-977443`, `R-HSA-5576891`, `R-HSA-112315`).
 - **Section 3 — Candidate Pair Convergence & Mechanistic Interaction Hypotheses**:
-  - *Paragraph + Figure 2* (`fig2_pair_shared_nodes.png`) + *Figure 3* (`fig3_integrated_network.png`).
+  - *Paragraph + Figure 3* (`fig2_pair_shared_nodes.png`) + *Figure 4* (`fig3_integrated_network.png`).
   - *Table 4* (4 rows x 6 cols from `experiment/table_2_pair_convergence.csv`): `Pair & Compounds | KEGG & CTD Overlap | Psych & PGx Nodes | AOP / Pathway Anchor | Interaction Class | Counter-Evidence / Gap`.
   - *Section 3.1 — Per-Pair Mechanistic Cards* (Pairs 1–4, 2–3 crisp sentences each): Dynamic shared counts, PK/PD directionality, and counter-evidence/missingness.
 - **Section 4 — Physicality Audit, Tissue Context, Extra-Credit PGx & Literature**:
-  - *Section 4.1 + Figure 4* (`fig4_string_and_expression.png`): Contrast `STRING` functional vs physical dumbbell (`CYP3A4-POR` `0.979 -> 0.597` drop vs `GABRA1-GABRB2` `>=0.99`), `E-MTAB-513` adult Brain vs Liver TPM, and `GEO GSE251778` whole-blood MDD context (top hit `GPR18`, `log2FC = -0.493`, `padj = 3.73e-07`, transparently separated from CNS targets).
-  - *Section 4.2 + Figure 5* (`fig5_pgx_and_trials_audit.png`) + *Table 5* (7 rows x 6 cols from `experiment/table_pgx_trials_summary.csv`): `Compound | ClinPGx Hits | Key Variants (Ordinal Level) | Total NCTs | Verified Active-Arm Exemplars | Audit Exclusions`.
+  - *Section 4.1 + Figure 5* (`fig4_string_and_expression.png`): Contrast `STRING` functional vs physical dumbbell (`CYP3A4-POR` `0.979` to `0.597` drop vs `GABRA1-GABRB2` `>=0.99`), `E-MTAB-513` adult Brain vs Liver TPM, and `GEO GSE251778` whole-blood MDD context (top hit `GPR18`, `log2FC = -0.493`, `padj = 3.73e-07`, transparently separated from CNS targets).
+  - *Section 4.2 + Figure 6* (`fig5_pgx_and_trials_audit.png`) + *Table 5* (7 rows x 6 cols from `experiment/table_pgx_trials_summary.csv`): `Compound | ClinPGx Hits | Key Variants (Ordinal Level) | Total NCTs | Verified Active-Arm Exemplars | Audit Exclusions`.
   - *Section 4.3 + Table 6* (5 rows x 5 cols from `experiment/table_4_external_literature.csv`): `Ref | Authors (Year) | Title & Journal | PMID / DOI | Role in Synthesis`.
 - **Section 5 — Documented Attempts, Limitations & Reproducibility**:
   - *Paragraph + Table 7* (6 rows x 5 cols from `experiment/attempt_log.md`): `# | Attempt | Identified Pitfall | Lesson Learned | Implemented Fix`.
