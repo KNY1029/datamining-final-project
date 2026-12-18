@@ -360,9 +360,9 @@ def main():
 
     body(
         doc,
-        f"Each of the {n_dbs} database extracts was curated with uniform provenance fields (database identifier, "
-        f"source URL, retrieval date, species, and evidence status). Table 1 maps each source to the specific analytical "
-        f"question it answered and separates observed records from zero-hit or excluded rows.",
+        f"Between 2026-09-21 and 2026-12-19, we extracted human chemical, pathway, protein-interaction, transcriptomic, "
+        f"pharmacogenomic, and clinical-trial records from {n_dbs} public databases, storing the source URL and retrieval "
+        f"date with every record (Table 1).",
     )
 
     table_title(doc, "Table 1. Public databases extracted, analytical questions answered, retrieval dates, and repository files.")
