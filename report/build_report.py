@@ -360,9 +360,11 @@ def main():
 
     body(
         doc,
-        f"Between 2026-09-21 and 2026-12-19, we extracted human chemical, pathway, protein-interaction, transcriptomic, "
-        f"pharmacogenomic, and clinical-trial records from {n_dbs} public databases, storing the source URL and retrieval "
-        f"date with every record (Table 1).",
+        f"Between 2026-09-21 and 2026-12-19, we extracted human records across three complementary layers from {n_dbs} "
+        f"public databases: (1) chemical identity and bioactivity (PubChem/INCB, ChEMBL, CTD), (2) pathways, protein "
+        f"interactions, and tissue expression (KEGG, Reactome, STRING, AOP-Wiki, Expression Atlas/GEO, iLINCS), and "
+        f"(3) clinical and pharmacogenomic evidence (ClinPGx, ClinicalTrials.gov). Every extracted record stores its "
+        f"source URL and retrieval date (Table 1).",
     )
 
     table_title(doc, "Table 1. Public databases extracted, analytical questions answered, retrieval dates, and repository files.")
