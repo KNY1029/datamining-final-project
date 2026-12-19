@@ -118,6 +118,12 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
+def display_text(value):
+    return (str(value).replace(" uM", " µM")
+            .replace("a2/b3/g2", "α2/β3/γ2").replace("a5/b3/g2", "α5/β3/γ2")
+            .replace("Ca2+/Cl-", "Ca²⁺/Cl⁻"))
+
+
 def add_table(doc, headers, rows, col_widths, font_size=Pt(8.2), alignments=None, keep_together=True):
     table = doc.add_table(rows=1, cols=len(headers))
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -165,7 +171,7 @@ def add_table(doc, headers, rows, col_widths, font_size=Pt(8.2), alignments=None
                 p.paragraph_format.keep_with_next = True
             if alignments and alignments[i]:
                 p.alignment = alignments[i]
-            run = p.add_run(str(val))
+            run = p.add_run(display_text(val))
             run.font.size = font_size
             run.font.name = "Calibri"
             run.font.color.rgb = TEXT_DARK
@@ -353,7 +359,7 @@ def main():
     srun.font.color.rgb = H2_COLOR
 
     body(doc, f'We compared {n_pairs} chemical pairs using extracts from {n_dbs} public database sources. The {n_comps} compounds include two pyrethroid insecticides, four medicines acting on the central nervous system (CNS) or listed by the International Narcotics Control Board (INCB), and one medicine that reverses benzodiazepine sedation. We asked whether each pair affects some of the same genes, proteins or biological pathways, which could make the effects of combined exposure different from those of either substance alone.')
-    body(doc, f"Screening 120 insecticide-drug pairs with official KEGG gene sets selected three pairs for follow-up. Diazepam + Flumazenil was added as a known antagonism control: one drug reverses the other's effect. Shared genes help identify interactions worth testing, but the archived data contain no mixture-toxicity assay for Pairs 1-3. We therefore distinguish a possible mechanism from a demonstrated mixture effect.")
+    body(doc, f'Screening 120 insecticide-drug pairs with official KEGG gene sets selected three pairs for follow-up. Diazepam + Flumazenil was added as an antagonism control. Shared genes help identify interactions worth testing, but the archived data contain no mixture-toxicity assay for Pairs 1-3. We therefore distinguish a possible mechanism from a demonstrated mixture effect.')
 
     # ===================== Section 1 =====================
     heading(doc, '1. Data sources, compounds and candidate screening', 1)
@@ -375,9 +381,9 @@ def main():
     )
 
     heading(doc, '1.1. How the candidate pairs were selected', 2)
-    body(doc, f'We began with 8 insecticides and 15 CNS/INCB drugs, giving 120 pairs. Quetiapine had 0 curated human CTD gene hits in the screening extract, so we excluded it and retained an 8 x 14 matrix. CTD records chemical-gene relationships; a shared gene is a gene recorded for both members of a pair. A pathway is a set of genes or proteins involved in a biological process.')
+    body(doc, f'We began with 8 insecticides and 15 CNS/INCB drugs, giving 120 pairs. The CTD extract contains chemical-gene records reviewed by database curators from published studies. Quetiapine had 0 matching human gene records in the screening extract, so we excluded it and retained an 8 x 14 matrix. A shared gene is recorded for both members of a pair. A pathway is a set of genes or proteins involved in a biological process.')
     body(doc, f'For reproducible, pathway-level candidate screening, we used official KEGG gene sets for drug metabolism (hsa00980, hsa00982, hsa00983; 126 genes) and signalling between nerve cells (hsa04724 to hsa04728; 330 genes). For each pair, we counted shared CTD genes in each group and added the two counts as the KEGG screening score. This is a count of pathway matches, not a measured toxicity value; a gene in both groups can contribute to both counts.')
-    body(doc, f'We ranked pairs by KEGG score, used total shared CTD genes to break ties, and selected the first three pairs with different drugs. Three pairs kept the follow-up analysis manageable; drug class did not determine the ranking. Skipping repeated drugs at ranks #2 and #4 selected Pair 1 at #1, Pair 2 at #3 and Pair 3 at #5 (Figure 1). Deltamethrin + Fluoxetine ranked above Zeta-Cypermethrin + Fluoxetine because their KEGG scores were 15 and 12, respectively.')
+    body(doc, f'We ranked pairs by KEGG score, used total shared CTD genes to break ties, and selected the first three pairs with different drugs. Follow-up was limited to three pairs. Ranks #2 and #4 repeated drugs already selected at higher ranks, so the retained candidates were Pair 1 at #1, Pair 2 at #3 and Pair 3 at #5 (Figure 1). Deltamethrin + Fluoxetine ranked above Zeta-Cypermethrin + Fluoxetine because their KEGG scores were 15 and 12, respectively.')
     body(doc, f'Pair 4 (Diazepam + Flumazenil) was added outside this matrix. Diazepam is an INCB Schedule IV benzodiazepine; Flumazenil competes at its receptor binding site and can reverse sedation (Skielboe et al., 1989, PMID:2513859). This control illustrates why a shared target can support opposing effects, so overlap alone cannot tell us whether a mixture will increase toxicity.')
 
     add_figure(
@@ -390,8 +396,8 @@ def main():
     )
 
     heading(doc, '1.2. Compound identity and available activity data', 2)
-    body(doc, f'The pairs contain {n_comps} different compounds because Zeta-Cypermethrin appears in Pairs 1 and 2. We checked chemical identifiers (PubChem CID, ChEMBL ID, CAS number and InChIKey) to reduce errors caused by different names for a substance. These identifiers do not by themselves establish that records describe exactly the same stereoisomer composition. INCB control codes are Phenobarbital PP 008 and Diazepam PD 006, both Schedule IV.')
-    body(doc, f"Table 2 separates laboratory activity from transcriptomic coverage. Ki describes binding affinity; IC50 and EC50 describe concentrations producing half-maximal inhibition and response, respectively. AC50 is a half-maximal activity measure whose meaning depends on the assay, so Flumazenil's CYP AC50 values are kept separate. The units nM and uM mean nanomolar and micromolar concentrations. Within a comparable binding assay, a lower Ki means tighter binding. Labels such as a2/b3/g2 identify the receptor subunits tested. These measurements describe different targets and conditions; a smaller value in one assay does not automatically mean greater toxicity.")
+    body(doc, f'The pairs contain {n_comps} different compounds because Zeta-Cypermethrin appears in Pairs 1 and 2. We cross-referenced PubChem CID, ChEMBL ID, CAS number and InChIKey to identify each compound across databases. For pyrethroids, this also requires checking which stereoisomer mixture a record describes; matching identifiers alone does not establish identical stereoisomer composition. Phenobarbital PP 008 and Diazepam PD 006 are Schedule IV entries in the INCB Green List, an international control list for psychotropic substances.')
+    body(doc, f"Table 2 separates laboratory activity from transcriptomic coverage. Ki describes binding affinity; IC50 and EC50 describe concentrations producing half-maximal inhibition and response, respectively. AC50 is a half-maximal activity measure whose meaning depends on the assay, so Flumazenil's CYP AC50 values are kept separate. Labels such as α2/β3/γ2 identify the receptor subunits tested. These measurements describe different targets and conditions; a smaller value in one assay does not automatically mean greater toxicity.")
     body(doc, f'A transcriptomic signature records a pattern of gene-expression changes after treatment. Both pyrethroids have 0 human quantitative ChEMBL records in this extraction; they, Phenobarbital and Flumazenil also have 0 exact-name matches in the archived iLINCS L1000 LIB_5 query. We supplemented these gaps with searches by mechanism of action (MoA) or target: sodium channels, GABA and CYP3A4. A mechanism-based match provides related biological context, not a measured signature for the missing compound.')
 
     table_title(doc, "Table 2. Compound identity, INCB schedule, human ChEMBL potency, and iLINCS L1000 signature coverage. Main counts are IC50/Ki/EC50 records; AC50 records are listed separately.")
@@ -410,7 +416,7 @@ def main():
     # ===================== Section 2 =====================
     heading(doc, '2. Linking records across databases', 1)
 
-    body(doc, f'We linked records by identifiers rather than by similar-looking names. Chemical IDs connect a compound to ChEMBL activity records and CTD gene records; gene symbols and NCBI GeneIDs then connect those records to pathways and disease annotations. UniProt and STRING protein identifiers connect the relevant protein records. ClinicalTrials.gov adds study conditions and interventions, while ClinPGx adds drug-response variants. Figure 2 shows the links; Table 3 gives example records supporting them.')
+    body(doc, f'We joined records using compound, gene and protein identifiers. Chemical IDs connect a compound to ChEMBL activity records and CTD gene records; gene symbols and NCBI GeneIDs then connect those records to pathways and disease annotations. UniProt and STRING protein identifiers connect the relevant protein records. ClinicalTrials.gov adds study conditions and interventions, while ClinPGx adds drug-response variants. Figure 2 shows the links; Table 3 gives example records supporting them.')
     body(doc, f'In these networks, a node is an item such as a compound, gene or biological event, and an edge is a relationship between items. Solid lines show relationships recorded by a database; dashed lines show our interpretation connecting a target to an AOP event. A recorded chemical-gene relationship may concern expression or activity and does not necessarily mean direct binding. We retain the relationship type when interpreting a link.')
 
     add_figure(
@@ -444,7 +450,7 @@ def main():
     heading(doc, '2.1. Why seizure, sodium channels and liver metabolism were examined', 2)
     body(doc, f'An Adverse Outcome Pathway (AOP) connects an initial molecular change to later biological events and an adverse outcome. Its molecular initiating event (MIE) is the starting change; key events (KEs) are intermediate steps; the adverse outcome (AO) is the harmful result. We use adult seizure as the outcome of interest, with sodium-channel effects and liver metabolism as related mechanisms. The {n_aop_obs} observed AOP-Wiki event records describe these pathways, not experiments on our mixtures.')
     add_pair_card(doc, 'Adult seizure (AOP 10).', f'GABA-A receptors help reduce nerve-cell excitation. AOP 10 starts with picrotoxin-site binding (MIE 667), which reduces this inhibition and can lead to seizure (AO 613). Diazepam and Flumazenil act at a different, benzodiazepine binding site. Their affinities in Table 2 therefore do not show that they trigger MIE 667. Their known sedation-reversal relationship is a separate control (Skielboe et al., 1989; Wang et al., 2021); Reactome R-HSA-977443 describes GABA receptor activation.')
-    add_pair_card(doc, 'Sodium channels (AOP 442).', f"Voltage-gated sodium channels (VGSCs) help carry electrical signals in nerves. Pyrethroids alter channel opening, so we use AOP 442's sodium-channel starting event, MIE 1353 (Soderlund, 2012). CTD associates the selected pair with SCN1A, while Carbamazepine's archived ChEMBL assay measures SCN9A, a different channel subtype. We use the early electrical events (KE 1977, KE 1983), not developmental cognitive impairment (AO 402), to interpret adult effects. Draft AOP 646 is excluded; Reactome R-HSA-5576891 describes channel function.")
+    add_pair_card(doc, 'Sodium channels (AOP 442).', f"Voltage-gated sodium channels (VGSCs) help carry electrical signals in nerves. Pyrethroids alter channel opening, so we use AOP 442's sodium-channel starting event, MIE 1353 (Soderlund, 2012). CTD associates the selected pair with SCN1A, while Carbamazepine's archived ChEMBL assay measures SCN9A, a different channel subtype. We use the early electrical events (KE 1977, KE 1983), not developmental cognitive impairment (AO 402), to interpret adult effects. Reactome R-HSA-5576891 describes channel function.")
     add_pair_card(doc, 'Liver metabolism (KEGG and Reactome).', f"Cytochrome P450 (CYP) enzymes help process drugs and other chemicals. Induction increases an enzyme's amount or activity; inhibition reduces its activity. Either can change exposure to a chemical when that enzyme contributes to its clearance. Shared genes in KEGG hsa00980, hsa00982 and hsa00983 justify examining these mechanisms. Reactome records CYP electron supply from POR (R-HSA-76494), CYP3A4 reactions (R-HSA-211948, R-HSA-211897) and broader synaptic signalling (R-HSA-112315). These are possible routes of interaction, not mixture-toxicity measurements.")
 
     # ===================== Section 3 =====================
