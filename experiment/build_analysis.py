@@ -413,17 +413,22 @@ t3_rows = [
 write_csv("table_3_evidence_edges.csv", list(t3_rows[0].keys()), t3_rows)
 
 # ---------------------------------------------------------------------------
-# Table 4: Verified External Peer-Reviewed Literature (Essential Item 4)
+# Table 4: Verified External Peer-Reviewed Literature & FDA Labels (from data/)
 # ---------------------------------------------------------------------------
+ext_lit_src = read_csv("external_literature_evidence.csv")
 t4_rows = [
-    {"ref_id": "LIT-01", "authors_year": "Soderlund DM (2012)", "title": "Molecular mechanisms of pyrethroid insecticide neurotoxicity: recent advances", "journal": "Arch Toxicol", "pmid_or_doi": "PMID:21710279 | DOI:10.1007/s00204-011-0726-x", "url": "https://pubmed.ncbi.nlm.nih.gov/21710279/", "key_finding_for_project": "Establishes VGSC as primary pyrethroid target & secondary Ca2+/Cl- channel actions."},
-    {"ref_id": "LIT-02", "authors_year": "Phillips EJ et al. (2018)", "title": "CPIC Guideline for HLA Genotype and Use of Carbamazepine and Oxcarbazepine: 2017 Update", "journal": "Clin Pharmacol Ther", "pmid_or_doi": "PMID:29392710 | DOI:10.1002/cpt.1004", "url": "https://pubmed.ncbi.nlm.nih.gov/29392710/", "key_finding_for_project": "Provides Level 1A evidence avoiding Carbamazepine in HLA-B*15:02 carriers (SJS/TEN)."},
-    {"ref_id": "LIT-03", "authors_year": "Bousman CA, Hicks JK et al. (2023)", "title": "CPIC Guideline for CYP2D6, CYP2C19, CYP2B6, SLC6A4, and HTR2A Genotypes and SSRI Antidepressants", "journal": "Clin Pharmacol Ther", "pmid_or_doi": "PMID:37032427 | PMCID:PMC10564324", "url": "https://pubmed.ncbi.nlm.nih.gov/37032427/", "key_finding_for_project": "Documents Fluoxetine CYP2D6/2C19 phenoconversion while noting no genotype-only dosing change."},
-    {"ref_id": "LIT-04", "authors_year": "Skielboe M et al. (1989)", "title": "Antagonism of diazepam sedation by flumazenil", "journal": "Br J Anaesth", "pmid_or_doi": "PMID:2513859", "url": "https://pubmed.ncbi.nlm.nih.gov/2513859/", "key_finding_for_project": "Clinical proof of Flumazenil competitive reversal of Diazepam sedation."},
-    {"ref_id": "LIT-05", "authors_year": "Wang N et al. (2021)", "title": "High-Dose Benzodiazepines Positively Modulate GABAA Receptors via a Flumazenil-Insensitive Mechanism", "journal": "Int J Mol Sci", "pmid_or_doi": "PMID:35008465", "url": "https://pubmed.ncbi.nlm.nih.gov/35008465/", "key_finding_for_project": "Counter-evidence: high micromolar Diazepam bypasses Flumazenil block via low-affinity sites."},
-    {"ref_id": "LIT-06", "authors_year": "Li L et al. (2019)", "title": "Mechanistic Insights of Phenobarbital-Mediated Activation of Human but Not Mouse Pregnane X Receptor", "journal": "Mol Pharmacol", "pmid_or_doi": "PMID:31436536 | DOI:10.1124/mol.119.116616", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6701513/", "key_finding_for_project": "In human liver models, Phenobarbital induced CYP2B6 and CYP3A4 expression."},
-    {"ref_id": "LIT-07", "authors_year": "Loscher W, Rogawski MA (2012)", "title": "How Theories Evolved Concerning the Mechanism of Action of Barbiturates", "journal": "Epilepsia", "pmid_or_doi": "DOI:10.1111/epi.12025", "url": "https://doi.org/10.1111/epi.12025", "key_finding_for_project": "Reviews positive modulation of GABA-mediated inhibition as a likely anticonvulsant mechanism of Phenobarbital."},
-    {"ref_id": "LIT-08", "authors_year": "Harvey AT, Preskorn SH (2001)", "title": "Fluoxetine pharmacokinetics and effect on CYP2C19 in young and elderly volunteers", "journal": "J Clin Psychopharmacol", "pmid_or_doi": "PMID:11270912 | DOI:10.1097/00004714-200104000-00007", "url": "https://pubmed.ncbi.nlm.nih.gov/11270912/", "key_finding_for_project": "Clinical probe study found Fluoxetine substantially inhibited metabolism of a CYP2C19 substrate."},
+    {
+        "ref_id": r["ref_id"],
+        "authors_year": r["authors_year"],
+        "title": r["title"],
+        "journal": r["journal_or_agency"],
+        "pmid_or_doi": r["record_id"],
+        "url": r["source_url"],
+        "applies_to": r["applies_to"],
+        "key_finding_for_project": r["key_extracted_finding"],
+        "interpretation_limit": r["interpretation_limit"],
+    }
+    for r in ext_lit_src
 ]
 write_csv("table_4_external_literature.csv", list(t4_rows[0].keys()), t4_rows)
 
