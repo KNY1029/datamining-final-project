@@ -115,25 +115,37 @@ def main():
     col_counts = [len(t.columns) for t in doc.tables]
     gate(11, "Exactly 6 tables, all <= 6 columns", len(doc.tables) == 6 and all(c <= 6 for c in col_counts), f"tables={len(doc.tables)}, cols={col_counts}")
 
-    # Gate 12: Clean academic table styling (#E8EAED header, #FFFFFF body, no zebra/dark-blue, tblHeader, cantSplit)
+    # Gate 12: Clean academic table styling (#E8EAED header, #FFFFFF body, tblHeader, explicit cell padding, <=8.5pt body, Col 0 bold)
     bad_tbl_style = []
     for ti, t in enumerate(doc.tables, 1):
         hdr_shd = [c._tc.find(".//" + qn("w:shd")) for c in t.rows[0].cells]
         hdr_fills = {s.get(qn("w:fill")) for s in hdr_shd if s is not None}
         body_fills = {s.get(qn("w:fill")) for r in t.rows[1:] for c in r.cells for s in [c._tc.find(".//" + qn("w:shd"))] if s is not None}
         has_tblhdr = t.rows[0]._tr.find(".//" + qn("w:tblHeader")) is not None
-        if hdr_fills != {"E8EAED"} or body_fills != {"FFFFFF"} or not has_tblhdr:
-            bad_tbl_style.append((ti, hdr_fills, body_fills, has_tblhdr))
-    gate(12, "Academic table styling (#E8EAED header, #FFFFFF body, tblHeader)", not bad_tbl_style, f"issues={bad_tbl_style}")
+        has_pad = (
+            t._tbl.tblPr.find(qn("w:tblCellMar")) is not None
+            or t.rows[0].cells[0]._tc.find(".//" + qn("w:tcMar")) is not None
+        )
+        col0_bold = bool(len(t.rows) > 1 and t.rows[1].cells[0].paragraphs[0].runs and t.rows[1].cells[0].paragraphs[0].runs[0].bold)
+        body_fs = (
+            t.rows[1].cells[0].paragraphs[0].runs[0].font.size.pt
+            if (len(t.rows) > 1 and t.rows[1].cells[0].paragraphs[0].runs and t.rows[1].cells[0].paragraphs[0].runs[0].font.size)
+            else None
+        )
+        ok_fs = body_fs is not None and body_fs <= 8.5
+        if hdr_fills != {"E8EAED"} or body_fills != {"FFFFFF"} or not has_tblhdr or not has_pad or not col0_bold or not ok_fs:
+            bad_tbl_style.append((ti, hdr_fills, body_fills, has_tblhdr, f"pad={has_pad}", f"col0_bold={col0_bold}", f"fs={body_fs}"))
+    gate(12, "Academic table styling (#E8EAED header, #FFFFFF body, tblHeader, padding, 8pt, Col0 bold)", not bad_tbl_style, f"issues={bad_tbl_style}")
 
     # Gate 13: All 6 tables have clean descriptive Table 1..6 captions
     tbl_titles = [p.text.strip() for p in paras if re.match(r"^Table\s+\d+\.", p.text.strip())]
     missing_caps = [f"Table {n}" for n in range(1, 7) if not any(t.startswith(f"Table {n}.") for t in tbl_titles)]
     gate(13, "All 6 tables have descriptive Table 1-6 captions", not missing_caps, f"missing={missing_caps}")
 
-    # Gate 14: All 8 figures embedded with 8 matching captions
-    fig_caps = [p.text.strip() for p in paras if re.match(r"^Figure\s+\d+\.", p.text.strip())]
-    gate(14, "All 8 figures embedded with 8 captions", len(doc.inline_shapes) == 8 and len(fig_caps) == 8, f"imgs={len(doc.inline_shapes)}, caps={len(fig_caps)}")
+    # Gate 14: All 8 figures embedded with 8 italic non-bold captions
+    fig_cap_paras = [p for p in paras if re.match(r"^Figure\s+\d+\.", p.text.strip())]
+    bold_fig_caps = [p.text[:30] for p in fig_cap_paras if any(r.bold for r in p.runs if r.text.strip())]
+    gate(14, "All 8 figures embedded with 8 non-bold captions", len(doc.inline_shapes) == 8 and len(fig_cap_paras) == 8 and not bold_fig_caps, f"imgs={len(doc.inline_shapes)}, caps={len(fig_cap_paras)}, bold_caps={bold_fig_caps}")
 
     # Gate 15: Full compound names included on first Pair mention
     req_pair_names = [
@@ -150,10 +162,22 @@ def main():
     missing_defs = [d for d in req_defs if d.lower() not in full_prose.lower()]
     gate(16, "Key technical terms & Schedule IV defined on first use", not missing_defs, f"missing={missing_defs}")
 
-    # Gate 17: All 4 Pair cards present with uniform bold lead-in + mechanistic hypothesis
+    # Gate 17: All 4 Pair cards & 5.1 cards have bold lead-in ONLY (never all-bold body paragraphs)
     pair_cards = [p for p in paras if re.match(r"^Pair\s+[1-4]\b", p.text.strip()) and p.runs and p.runs[0].bold]
-    uniform_bold = len(pair_cards) == 4
-    gate(17, "All 4 Pair cards have uniform bold lead-ins", uniform_bold, f"cards={len(pair_cards)}")
+    bad_pair_bold = [
+        p.text[:35] for p in pair_cards
+        if not any((not r.bold) and r.text.strip() for r in p.runs[1:])
+    ]
+    sec51_cards = [
+        p for p in paras
+        if any(p.text.strip().startswith(pfx) for pfx in ("Significance and candidate", "Absence of direct mixture", "Biological context boundaries"))
+    ]
+    bad_51_bold = [
+        p.text[:35] for p in sec51_cards
+        if not (p.runs and p.runs[0].bold and any((not r.bold) and r.text.strip() for r in p.runs[1:]))
+    ]
+    uniform_bold = len(pair_cards) == 4 and not bad_pair_bold and not bad_51_bold
+    gate(17, "All 4 Pair cards & 5.1 cards have bold lead-in ONLY (non-bold body)", uniform_bold, f"cards={len(pair_cards)}, bad_pair={bad_pair_bold}, bad_51={bad_51_bold}")
 
     # Gate 18: verify_evidence.py PASS
     r18 = subprocess.run([sys.executable, str(EXP_DIR / "verify_evidence.py")], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -162,9 +186,9 @@ def main():
     # Gate 19: check_numbers.py PASS (0 unmatched)
     r19 = subprocess.run(
         [sys.executable, str(EXP_DIR / "check_numbers.py"), "--report", str(REPORT_DOCX), "--data", ".", "--ignore-small-ints"],
-        cwd=str(ROOT), capture_output=True, text=True,
+        cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
-    gate(19, "experiment/check_numbers.py PASS (0 unmatched)", r19.returncode == 0 and "Unmatched candidates: 0" in r19.stdout, "0 unmatched" if r19.returncode == 0 else r19.stdout.strip())
+    gate(19, "experiment/check_numbers.py PASS (0 unmatched)", r19.returncode == 0 and "Unmatched candidates: 0" in (r19.stdout or ""), "0 unmatched" if r19.returncode == 0 else (r19.stdout or "").strip())
 
     # Gate 20: Page count <= 20 (checked via PDF if available, else Word COM)
     pages = None

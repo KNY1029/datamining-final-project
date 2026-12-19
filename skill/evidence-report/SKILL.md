@@ -179,6 +179,11 @@ Apply these exact formatting specifications in `report/build_report.py` so the r
 | **Page Footer** | `Calibri 8.0pt` Regular + dynamic `PAGE` field | `#4B5563` | **Centered** | `before=0pt`, `after=0pt` | Short project title + `| Page <PAGE>` |
 | **References (Sec 6)** | `Calibri 8.4pt` Regular, numbered `1.`–`26.` | `#1A1A1A` | Left, `left_indent=0.20"`, `first_line=-0.20"` | `before=0pt`, `after=2pt`, `line_spacing=1.05` | Only references actually cited in body/tables |
 
+### Strict Bold-Placement & Table-Padding Rules (Enforced by `audit_report_quality.py`)
+- **Where Bold IS allowed**: Report Title, H1/H2 headings, Table Titles (`Table N.`), Table Header Row, **Table Col 0 only**, and ONLY the short **lead-in phrase** (`run[0].bold = True`) of Topic/Pair/5.1 cards.
+- **Where Bold is FORBIDDEN**: Normal narrative paragraphs, **body text of Topic/Pair/5.1 cards** (MUST be a separate run with `run[1].bold = False` — NEVER bold an entire card paragraph!), **Figure captions** (`Figure N.` MUST be `8.6pt Italic, bold = False`), Table body columns `1..n`, and `6. References`.
+- **Mandatory Table Cell Padding (`w:tcMar`) & Font**: Never leave default Word table cell margins (`none`) or default `11pt` cell font. Explicitly set XML `w:tcMar` (`top=46, bottom=46, left=70, right=70` dxa on header cells; `top=34, bottom=34, left=70, right=70` dxa on body cells), explicit `8.0pt` Calibri on every table run, and `Col 0` bold + `Col 1..n` regular.
+
 ## 5.3. Naming, First-Mention & Caption Rules
 Apply these exact conventions consistently across the entire report:
 1. **Candidate Pair Naming Rule**:
