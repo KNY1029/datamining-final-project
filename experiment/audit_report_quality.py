@@ -91,14 +91,37 @@ def main():
     ko = re.findall(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]", all_text)
     gate(6, "Zero Korean characters in English report", not ko, f"count={len(ko)}")
 
-    # Gate 07: Zero prohibited strings
-    banned = ["stitch", "figure 0", "analyst-inferred", "100%", "composite nodes", "archived", "evidence ledger", "strict endpoint", "Search-for-signature"]
+    # Gate 07: Zero prohibited strings, course meta-commentary, raw ASCII units, or SCN9A-Ki slips
+    banned = [
+        "stitch", "figure 0", "analyst-inferred", "100%", "composite nodes", "archived",
+        "evidence ledger", "strict endpoint", "search-for-signature",
+        "class ppt", "from class slides", "assignment rubric", "a2/b3/g2", "a5/b3/g2",
+    ]
     found_banned = [b for b in banned if b.lower() in all_text.lower()]
-    gate(7, "Zero prohibited terms or uncited help URLs", not found_banned, f"found={found_banned}")
+    if re.search(r"\b\d+(?:\.\d+)?\s*uM\b", all_text):
+        found_banned.append("ASCII uM (use µM)")
+    if re.search(r"SCN9A[^.\n]{0,25}\bKi\b", all_text):
+        found_banned.append("SCN9A Ki (ChEMBL assay is IC50)")
+    gate(7, "Zero prohibited terms, ASCII units, SCN9A-Ki slips, or uncited URLs", not found_banned, f"found={found_banned}")
 
-    # Gate 08: Zero ASCII arrow chains (->) or unspaced CSV semicolons (;A-Z) inside narrative prose
+    # Gate 08: Zero ASCII arrow chains (->), unspaced CSV semicolons, or table cross-reference / factual consistency slips
     arrows = [p.text[:50] for p in paras if ("->" in p.text or re.search(r";[A-Za-z]", p.text)) and not re.match(r"^(Table|Figure)\s+\d+", p.text)]
-    gate(8, "Zero inline ASCII '->' chains or unspaced CSV semicolons in prose", not arrows, f"found={arrows[:3]}")
+    if len(doc.tables) >= 4:
+        for r in doc.tables[3].rows[1:]:
+            for c in r.cells:
+                if re.search(r";[A-Za-z]", c.text):
+                    arrows.append(f"Table4:{c.text[:35]}")
+    if re.search(r"Table 3 summarizes the seven|recorded in Table 3", full_prose, re.I):
+        arrows.append("Table2-misnamed-as-Table3")
+    if re.search(r"Table 5 synthesizes all four", full_prose, re.I):
+        arrows.append("Table4-misnamed-as-Table5")
+    if re.search(r"10 core links from Table 4", full_prose, re.I):
+        arrows.append("Table3-misnamed-as-Table4")
+    if "GABRB3" not in full_prose or "GABRG2" not in full_prose:
+        arrows.append("Pair4-missing-GABRB3-or-GABRG2")
+    if re.search(r"only one with a verified ClinicalTrials", full_prose, re.I):
+        arrows.append("False-only-one-ClinicalTrials-claim")
+    gate(8, "Zero inline '->', unspaced ';', or table cross-reference / fact slips", not arrows, f"found={arrows[:5]}")
 
     # Gate 09: All H1/H2 headings are concise noun phrases (no How/Why/What clauses)
     headings = [p.text.strip() for p in paras if re.match(r"^[1-6](\.\d+)?\.\s+[A-Z]", p.text.strip())]
@@ -166,7 +189,7 @@ def main():
     missing_caps = [f"Table {n}" for n in range(1, 7) if not any(t.startswith(f"Table {n}.") for t in tbl_titles)]
     gate(13, "All 6 tables have descriptive Table 1-6 captions", not missing_caps, f"missing={missing_caps}")
 
-    # Gate 14: All 8 figures embedded with 8 descriptive non-bold captions ((a)/(b) for Figs 1, 3, 7, 8)
+    # Gate 14: All 8 figures embedded with 8 descriptive non-bold captions ((a)/(b) for Figs 1, 3, 7, 8), no consecutive figures, Fig 2 after Sec 2
     fig_cap_paras = [p for p in paras if re.match(r"^Figure\s+\d+\.", p.text.strip())]
     bold_fig_caps = [p.text[:30] for p in fig_cap_paras if any(r.bold for r in p.runs if r.text.strip())]
     short_caps = [p.text[:25] for p in fig_cap_paras if len(p.text.strip()) < 85]
@@ -175,9 +198,19 @@ def main():
         matched = [p.text for p in fig_cap_paras if p.text.strip().startswith(f"Figure {fn}.")]
         if not matched or "(a)" not in matched[0] or "(b)" not in matched[0]:
             missing_ab.append(f"Figure {fn}")
-    ok14 = len(doc.inline_shapes) == 8 and len(fig_cap_paras) == 8 and not bold_fig_caps and not short_caps and not missing_ab
-    gate(14, "All 8 figures embedded with 8 descriptive non-bold (a)/(b) captions", ok14,
-         f"imgs={len(doc.inline_shapes)}, caps={len(fig_cap_paras)}, bold={bold_fig_caps}, short={short_caps}, missing_ab={missing_ab}")
+    cap_idxs = [i for i, p in enumerate(paras) if re.match(r"^Figure\s+\d+\.", p.text.strip())]
+    consec_figs = []
+    for a_i, b_i in zip(cap_idxs, cap_idxs[1:]):
+        between = [paras[k].text.strip() for k in range(a_i + 1, b_i) if paras[k].text.strip() and not re.match(r"^(Table|Figure)\s+\d+\.", paras[k].text.strip())]
+        if not between:
+            consec_figs.append(f"{paras[a_i].text[:8]}->{paras[b_i].text[:8]}")
+    sec2_idx = next((i for i, p in enumerate(paras) if p.text.strip().startswith("2. ")), None)
+    fig2_idx = next((i for i, p in enumerate(paras) if p.text.strip().startswith("Figure 2.")), None)
+    fig2_misplaced = (sec2_idx is not None and fig2_idx is not None and fig2_idx < sec2_idx)
+    ok14 = (len(doc.inline_shapes) == 8 and len(fig_cap_paras) == 8 and not bold_fig_caps
+            and not short_caps and not missing_ab and not consec_figs and not fig2_misplaced)
+    gate(14, "All 8 figures with descriptive non-bold (a)/(b) captions & proper placement", ok14,
+         f"imgs={len(doc.inline_shapes)}, caps={len(fig_cap_paras)}, bold={bold_fig_caps}, short={short_caps}, missing_ab={missing_ab}, consec={consec_figs}, fig2_before_sec2={fig2_misplaced}")
 
     # Gate 15: Full compound names included on first Pair mention
     req_pair_names = [
@@ -236,7 +269,21 @@ def main():
     )
     gate(19, "experiment/check_numbers.py PASS (0 unmatched)", r19.returncode == 0 and "Unmatched candidates: 0" in (r19.stdout or ""), "0 unmatched" if r19.returncode == 0 else (r19.stdout or "").strip())
 
-    # Gate 20: Page count <= 20 (checked via PDF if available, else Word COM)
+    # Gate 20: Page count <= 20 (auto-export PDF via DispatchEx if missing or stale so agent never wastes tool calls searching for Office)
+    if (not REPORT_PDF.exists()) or (REPORT_PDF.stat().st_mtime < REPORT_DOCX.stat().st_mtime):
+        try:
+            import win32com.client as win32
+            word = win32.DispatchEx("Word.Application")
+            word.Visible = False
+            word.DisplayAlerts = 0
+            try:
+                wdoc = word.Documents.Open(str(REPORT_DOCX.resolve()), ReadOnly=True)
+                wdoc.SaveAs(str(REPORT_PDF.resolve()), FileFormat=17)
+                wdoc.Close(False)
+            finally:
+                word.Quit()
+        except Exception:
+            pass
     pages = None
     if REPORT_PDF.exists():
         try:

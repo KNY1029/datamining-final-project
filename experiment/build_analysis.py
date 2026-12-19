@@ -384,11 +384,11 @@ for p in PAIRS:
         "kegg_metab_shared": ks["kegg_metab"],
         "kegg_neuro_shared": ks["kegg_neuro"],
         "ctd_human_shared": ks["ctd_total"],
-        "pgx_variant_genes": ";".join(pair_pgx) or "None",
+        "pgx_variant_genes": ", ".join(pair_pgx) or "None",
         "pgx_gene_count": len(pair_pgx),
         "psychiatric_nodes": n_psych_nodes,
-        "psychiatric_genes_detail": ";".join(psych_ctd_hits) or "None",
-        "shared_condition_terms": ";".join(sorted({term for gene in psych_ctd_hits for term in condition_terms_by_gene.get(gene.upper(), set())})) or "None",
+        "psychiatric_genes_detail": ", ".join(psych_ctd_hits) or "None",
+        "shared_condition_terms": ", ".join(sorted({term for gene in psych_ctd_hits for term in condition_terms_by_gene.get(gene.upper(), set())})) or "None",
         "verified_trial_contexts": psych_trials_by_comp[a] + psych_trials_by_comp[b],
         "aop_pathway_link": p["aop_link"],
         "interaction_class": p["interaction_class"],
@@ -456,8 +456,8 @@ for c in ident:
         best = min(pool, key=lambda r: float(r["standard_value"]))
         t_short = (best["target_name"]
                    .replace("Sodium-dependent serotonin transporter", "SLC6A4 (SERT)")
-                   .replace("GABA-A receptor; alpha-5/beta-3/gamma-2", "GABA-A a5/b3/g2")
-                   .replace("GABA-A receptor; alpha-2/beta-3/gamma-2", "GABA-A a2/b3/g2")
+                   .replace("GABA-A receptor; alpha-5/beta-3/gamma-2", "GABA-A α5/β3/γ2")
+                   .replace("GABA-A receptor; alpha-2/beta-3/gamma-2", "GABA-A α2/β3/γ2")
                    .replace("Sodium channel protein type 9 subunit alpha", "SCN9A (VGSC)")
                    .replace("Sodium channel alpha subunits; brain (Types I, II, III)", "Brain VGSC")
                    .replace("Voltage-gated inwardly rectifying potassium channel KCNH2", "KCNH2"))
@@ -465,14 +465,14 @@ for c in ident:
         if val_num >= 1_000_000:
             val_str = f"{val_num / 1e6:.1f} mM"
         elif val_num >= 1000:
-            val_str = f"{val_num / 1e3:.1f} uM"
+            val_str = f"{val_num / 1e3:.1f} µM"
         elif val_num >= 10:
             val_str = f"{val_num:,.1f} nM"
         else:
             val_str = f"{val_num:.2f} nM"
         ch_best = f"{t_short}: {best['standard_type']}{best['standard_relation']}{val_str}"
         if name == "Phenobarbital":
-            ch_best += " (Brain VGSC IC50>10 uM)"
+            ch_best += " (Brain VGSC IC50>10 µM)"
         if ch_ac50:
             ch_best += " (+CYP AC50 sep.)"
 
