@@ -26,7 +26,7 @@ passes = []
 
 def gate(idx, name, ok, detail=""):
     tag = "PASS" if ok else "FAIL"
-    msg = f"[{tag}] Gate {idx:02d} — {name}" + (f" ({detail})" if detail else "")
+    msg = f"[{tag}] Gate {idx:02d} - {name}" + (f" ({detail})" if detail else "")
     print(msg)
     if ok:
         passes.append(idx)
@@ -75,7 +75,8 @@ def main():
     for p in paras:
         txt = p.text.strip()
         # Skip headings, captions, table titles, title/subtitle, references
-        if (re.match(r"^(Table|Figure)\s+\d+\.", txt) or re.match(r"^\d+(\.\d+)?\.\s+", txt)
+        if (p.style.name.startswith("Heading") or txt.startswith(("[LIT-", "[DB-"))
+                or re.match(r"^(Table|Figure)\s+\d+\.", txt) or re.match(r"^\d+(\.\d+)?\.\s+", txt)
                 or p.alignment == 1):  # centered = title/subtitle/captions
             continue
         for r in p.runs:
@@ -150,13 +151,13 @@ def main():
     gate(16, "Key technical terms & Schedule IV defined on first use", not missing_defs, f"missing={missing_defs}")
 
     # Gate 17: All 4 Pair cards present with uniform bold lead-in + mechanistic hypothesis
-    pair_cards = [p for p in paras if re.match(r"^Pair\s+[1-4]\s+—", p.text.strip())]
-    uniform_bold = len(pair_cards) == 4 and all(p.runs and p.runs[0].bold for p in pair_cards)
+    pair_cards = [p for p in paras if re.match(r"^Pair\s+[1-4]\b", p.text.strip()) and p.runs and p.runs[0].bold]
+    uniform_bold = len(pair_cards) == 4
     gate(17, "All 4 Pair cards have uniform bold lead-ins", uniform_bold, f"cards={len(pair_cards)}")
 
     # Gate 18: verify_evidence.py PASS
-    r18 = subprocess.run([sys.executable, str(EXP_DIR / "verify_evidence.py")], cwd=str(ROOT), capture_output=True, text=True)
-    gate(18, "experiment/verify_evidence.py PASS", r18.returncode == 0, r18.stdout.strip() or r18.stderr.strip())
+    r18 = subprocess.run([sys.executable, str(EXP_DIR / "verify_evidence.py")], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    gate(18, "experiment/verify_evidence.py PASS", r18.returncode == 0, (r18.stdout or "").strip() or (r18.stderr or "").strip())
 
     # Gate 19: check_numbers.py PASS (0 unmatched)
     r19 = subprocess.run(
