@@ -868,4 +868,171 @@ for yi, v in zip(yy1, ct_counts):
 fig.savefig(OUT / "fig5_pgx_and_trials_audit.png", dpi=300)
 plt.close(fig)
 
-print("All dynamically computed tables and 6 publication-grade figures (300 DPI) generated!")
+# ---------------------------------------------------------------------------
+# Figure 6 (Report Figure 5): Per-Pair Exact Shared-Gene & PGx Membership Matrix
+# ---------------------------------------------------------------------------
+psych_terms_by_gene = defaultdict(list)
+for r in ctd_psych:
+    if r["evidence_status"] == "OBSERVED":
+        g = r["gene_symbol"].upper()
+        dn = r["disease_name"].strip()
+        short_dn = (
+            dn.replace("Attention Deficit Disorder with Hyperactivity", "ADHD")
+              .replace("Neurotoxicity Syndromes", "Neurotox.")
+              .replace("Neurodevelopmental Disorders", "Neurodev.")
+              .replace("Parkinson Disease", "Parkinson")
+              .replace("Alzheimer Disease", "Alzheimer")
+        )
+        if short_dn not in psych_terms_by_gene[g]:
+            psych_terms_by_gene[g].append(short_dn)
+
+pgx_level_map = {}
+for r in clinpgx:
+    if r["evidence_status"] == "OBSERVED" and r["gene_symbol"]:
+        key = (r["compound"], r["gene_symbol"].upper())
+        lvl = r.get("evidence_level", "").strip().replace("Level ", "").strip()
+        order_rank = {"1A": 1, "1B": 2, "2A": 3, "2B": 4, "3": 5, "4": 6}
+        cur = pgx_level_map.get(key)
+        if cur is None or order_rank.get(lvl, 9) < order_rank.get(cur, 9):
+            pgx_level_map[key] = lvl
+
+fig = plt.figure(figsize=(9.2, 6.5), layout="constrained")
+gs = fig.add_gridspec(2, 2, height_ratios=[1.22, 1.0], hspace=0.22, wspace=0.10)
+
+pair_specs_gm = [
+    ("Pair 1", "Zeta-Cypermethrin", "Phenobarbital", "(a) Pair 1: Zeta-Cyp. + Phenobarbital"),
+    ("Pair 2", "Zeta-Cypermethrin", "Carbamazepine", "(b) Pair 2: Zeta-Cyp. + Carbamazepine"),
+    ("Pair 3", "Deltamethrin", "Fluoxetine", "(c) Pair 3: Deltamethrin + Fluoxetine"),
+    ("Pair 4", "Diazepam", "Flumazenil", "(d) Pair 4: Diazepam + Flumazenil (Control)"),
+]
+col_x = [0, 1, 2, 3]
+col_labels = ["KEGG\nMetab", "KEGG\nSynap", "CTD\nCond.", "ClinPGx\n(Drug)"]
+col_colors = [OI_BLUE, OI_VERM, OI_PURPLE, OI_ORANGE]
+
+for idx, (pid, ca, cb, title_txt) in enumerate(pair_specs_gm):
+    ax = fig.add_subplot(gs[idx // 2, idx % 2])
+    shared = ctd_genes_by_comp[ca] & ctd_genes_by_comp[cb]
+    pgx_u = pgx_genes_by_comp[ca] | pgx_genes_by_comp[cb]
+
+    sh_m = shared & metabolism_genes
+    sh_n = shared & synaptic_genes
+    sh_c = shared & psych_gene_set
+    sh_ann = sh_m | sh_n | sh_c
+    other_ctd = len(shared - sh_ann)
+
+    def sort_key(g):
+        hits = int(g in sh_m) + int(g in sh_n) + int(g in sh_c) + int(g in pgx_u)
+        return (-hits, -(g in sh_c), -(g in pgx_u), -(g in sh_m), -(g in sh_n), g)
+
+    genes_shared = sorted(sh_ann, key=sort_key)
+    genes_pgx_only = sorted(pgx_u - shared)
+    all_genes = genes_shared + genes_pgx_only
+
+    # Use fixed top-aligned slots for Pair 4 so legend fits neatly underneath
+    n_slots = 11 if pid == "Pair 4" else len(all_genes)
+    y_positions = [n_slots - 1 - i for i in range(len(all_genes))]
+
+    # Subtle alternating row band for readability
+    for y_pos in y_positions:
+        if y_pos % 2 == 0:
+            ax.axhspan(y_pos - 0.46, y_pos + 0.46, color="#F8FAFC", zorder=0)
+
+    # Dashed divider before drug-only PGx genes
+    if genes_pgx_only and genes_shared:
+        div_y = y_positions[len(genes_shared) - 1] - 0.5
+        ax.axhline(div_y, color="#9CA3AF", ls="--", lw=0.8, zorder=1)
+        ax.text(5.55, div_y - 0.08, "Drug-only PGx", fontsize=6.0, color="#6B7280",
+                ha="right", va="top", style="italic")
+
+    for g, yp in zip(all_genes, y_positions):
+        is_pgx_only = g in genes_pgx_only
+        active = [
+            (not is_pgx_only) and (g in sh_m),
+            (not is_pgx_only) and (g in sh_n),
+            (not is_pgx_only) and (g in sh_c),
+            g in pgx_u,
+        ]
+        # Empty placeholder dots
+        for cx in col_x:
+            ax.scatter(cx, yp, s=22, color="#E5E7EB", zorder=2)
+
+        act_xs = [cx for cx, fl in zip(col_x, active) if fl]
+        if len(act_xs) >= 2:
+            ax.plot([min(act_xs), max(act_xs)], [yp, yp], color="#4B5563", lw=1.25, zorder=3)
+
+        for cx, fl, col in zip(col_x, active, col_colors):
+            if fl:
+                if cx == 3 and is_pgx_only:
+                    ax.scatter(cx, yp, s=56, color=col, marker="D", edgecolor=OI_DARK, lw=0.55, zorder=4)
+                else:
+                    ax.scatter(cx, yp, s=60, color=col, marker="o", edgecolor=OI_DARK, lw=0.45, zorder=4)
+
+        # Concise contextual tag on right for Condition / PGx genes
+        tags = []
+        if (not is_pgx_only) and (g in sh_c):
+            t_list = psych_terms_by_gene.get(g, [])
+            if "ADHD" in t_list:
+                tags.append("ADHD, Park.")
+            elif "Neurodev." in t_list:
+                tags.append("Neurodev.")
+            elif "Neurotox." in t_list:
+                tags.append("Neurotox.")
+            elif "Parkinson" in t_list and "Tremor" in t_list:
+                tags.append("Park., Tremor")
+            elif t_list:
+                tags.append(t_list[0])
+        if g in pgx_u:
+            lvl = pgx_level_map.get((ca, g)) or pgx_level_map.get((cb, g)) or ""
+            if lvl:
+                tags.append(f"L{lvl}")
+        if tags:
+            ax.text(3.42, yp, " | ".join(tags), va="center", ha="left", fontsize=6.4,
+                    color="#374151", fontweight="bold" if any("L1A" in t or "ADHD" in t or "L2B" in t for t in tags) else "normal")
+
+    ax.set_yticks(y_positions)
+    ax.set_yticklabels(all_genes, fontsize=7.2)
+    for tick, g in zip(ax.get_yticklabels(), all_genes):
+        if g in genes_pgx_only:
+            tick.set_color("#6B7280")
+            tick.set_style("italic")
+        else:
+            tick.set_color("#1A1A1A")
+            if (g in sh_m and g in sh_n) or (g in sh_c) or (g in pgx_u):
+                tick.set_fontweight("bold")
+
+    ax.set_xticks(col_x)
+    ax.set_xticklabels(col_labels, fontsize=6.9)
+    ax.xaxis.tick_top()
+    ax.tick_params(axis="x", length=0, pad=3)
+    ax.set_xlim(-0.55, 5.65)
+    ax.set_ylim(-0.65, n_slots - 0.35)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["bottom"].set_visible(False)
+
+    sub_txt = f"CTD shared={len(shared)} ({len(sh_m)}M, {len(sh_n)}N, {len(sh_c)} Cond; +{other_ctd} other) | PGx={len(pgx_u)}"
+    ax.set_title(f"{title_txt}\n{sub_txt}", loc="left", fontsize=8.0, pad=18, color=OI_DARK)
+
+    if pid == "Pair 4":
+        # Clean legend & reading guide in lower whitespace of Panel (d)
+        ax.add_patch(FancyBboxPatch((-0.42, -0.35), 5.88, 6.95, boxstyle="round,pad=0.04,rounding_size=0.16",
+                                    fc="#F8FAFC", ec="#D1D5DB", lw=0.85, zorder=1))
+        ax.text(-0.18, 6.05, "Legend & Reading Guide", fontsize=7.6, fontweight="bold", color=OI_DARK, va="center")
+        leg_items = [
+            (OI_BLUE, "o", "KEGG Drug Metabolism (hsa00980/982/983)"),
+            (OI_VERM, "o", "KEGG Synaptic Neurotransmission (hsa04724-28)"),
+            (OI_PURPLE, "o", "CTD Neuro/Psychiatric Condition Panel (shared)"),
+            (OI_ORANGE, "o", "ClinPGx Variant Gene (shared by both compounds)"),
+            (OI_ORANGE, "D", "ClinPGx Variant Gene (drug-only context; italic)"),
+        ]
+        for k_i, (lcol, lmk, ltxt) in enumerate(leg_items):
+            ly = 5.05 - k_i * 0.92
+            ax.scatter(-0.02, ly, s=46, color=lcol, marker=lmk, edgecolor=OI_DARK, lw=0.45, zorder=3)
+            ax.text(0.32, ly, ltxt, fontsize=6.6, color="#374151", va="center")
+        ax.text(-0.18, 0.35, "Note: CYP2C8/9/19/2D6 belong to both KEGG sets (counted in each).\nHorizontal lines link multi-layer hub genes.",
+                fontsize=6.3, color="#4B5563", va="center", linespacing=1.25)
+
+fig.savefig(OUT / "fig6_pair_gene_membership.png", dpi=300)
+plt.close(fig)
+
+print("All dynamically computed tables and 7 publication-grade figures (300 DPI) generated!")

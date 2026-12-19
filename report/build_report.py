@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-Build report/report.docx using a 6-table, 6-figure evidence architecture.
+Build report/report.docx using a 6-table, 7-figure evidence architecture.
 
 Design & formatting rules:
-- Calibri 10.5pt body text, 0.65" page margins
+- Calibri 11pt body text (explicitly set on Normal style and all body runs), 0.65" page margins
 - Charcoal headings (#1A1A1A Title/H1, #2D3748 H2)
 - Neutral light-gray table header (#E8EAED) with dark charcoal bold text (#1A1A1A)
   and pure white body rows (#FFFFFF) — no dark-blue headers or zebra striping
 - Subtle gray borders (#D1D5DB), repeating header rows (tblHeader), cantSplit rows
 - Exactly 6 compact, non-redundant tables (all <= 6 columns)
-- All 6 publication-grade figures (300 DPI) embedded centered with italicized captions
+- All 7 publication-grade figures (300 DPI) embedded centered with italicized captions
 - Every numeric count dynamically read from data/*.csv and experiment/*.csv
 """
 
@@ -224,7 +224,7 @@ def body(doc, text, space_after=Pt(4)):
         p.paragraph_format.keep_with_next = True
     p.paragraph_format.line_spacing = 1.12
     run = p.add_run(text)
-    run.font.size = Pt(10.5)
+    run.font.size = Pt(11.0)
     run.font.name = "Calibri"
     run.font.color.rgb = TEXT_DARK
     return p
@@ -276,11 +276,11 @@ def add_pair_card(doc, label, text):
     p.paragraph_format.left_indent = Inches(0.12)
     r1 = p.add_run(label + "  ")
     r1.font.bold = True
-    r1.font.size = Pt(10.2)
+    r1.font.size = Pt(11.0)
     r1.font.name = "Calibri"
     r1.font.color.rgb = TEXT_DARK
     r2 = p.add_run(text)
-    r2.font.size = Pt(10.2)
+    r2.font.size = Pt(11.0)
     r2.font.name = "Calibri"
     r2.font.color.rgb = TEXT_DARK
     return p
@@ -304,7 +304,7 @@ def main():
     doc = Document()
     style = doc.styles["Normal"]
     style.font.name = "Calibri"
-    style.font.size = Pt(10.5)
+    style.font.size = Pt(11.0)
     style.element.rPr.rFonts.set(qn("w:eastAsia"), "Calibri")
 
     for section in doc.sections:
@@ -509,6 +509,7 @@ def main():
     )
 
     heading(doc, '3.1. What each pair suggests', 2)
+    body(doc, 'Figure 5 maps the exact shared pathway, condition-panel, and ClinPGx genes underlying the four pair summaries below.')
     pair_map = {r["pair_id"]: r for r in pair_conv}
     p1, p2, p3, p4 = pair_map["Pair 1"], pair_map["Pair 2"], pair_map["Pair 3"], pair_map["Pair 4"]
 
@@ -517,19 +518,26 @@ def main():
     add_pair_card(doc, 'Pair 3 \u2014 Deltamethrin + Fluoxetine (SSRI x Pyrethroid; KEGG Rank #5):', f'The pair shares {p3["ctd_human_shared"]} CTD human genes, with {p3["kegg_metab_shared"]} metabolism and {p3["kegg_neuro_shared"]} synaptic KEGG matches and {p3["psychiatric_nodes"]} genes linked to CTD panel conditions ({p3["shared_condition_terms"]}). SLC6A3 is among these shared genes and is linked in the panel to attention deficit disorder with hyperactivity (ADHD); this is a curated database association and does not establish that either chemical causes ADHD. Fluoxetine is a selective serotonin reuptake inhibitor (SSRI), an antidepressant. CTD records link Fluoxetine to reduced CYP2D6-mediated processing and CYP2C19-mediated processing; published evidence describes CYP2D6 and CYP2C19 inhibition (DailyMed fluoxetine label, 2026; Harvey & Preskorn, 2001). If these enzymes substantially clear Deltamethrin, inhibition could increase exposure; their relative contribution and the mixture response still need testing. CPIC 2023 gives no genotype-only dosing change for Fluoxetine monotherapy (PMID:37032427), and this extraction has no human Deltamethrin IC50.')
     add_pair_card(doc, 'Pair 4 \u2014 Diazepam + Flumazenil (INCB Antidote Control; Competitive Antagonism):', f'The control shares {p4["ctd_human_shared"]} CTD human genes and {p4["kegg_neuro_shared"]} KEGG synaptic genes, including GABRG2; {p4["psychiatric_nodes"]} shared genes occur in the neuro/psychiatric condition panel. Diazepam and Flumazenil bind GABA-A receptors with recorded Ki values of 6.60 nM and 0.60 nM, respectively. Flumazenil competes at the benzodiazepine site and reverses Diazepam sedation (Skielboe et al., 1989). This is antagonism, in which one substance reduces the other\'s effect. At high micromolar concentrations, Diazepam can also act through lower-affinity sites that Flumazenil does not block (Wang et al., 2021, PMID:35008465), so reversal is concentration-dependent.')
 
+    add_figure(
+        doc,
+        os.path.join(EXPERIMENT, "fig6_pair_gene_membership.png"),
+        "Figure 5. Per-pair exact shared-gene and ClinPGx membership across all four pairs. Filled circles mark shared CTD genes in KEGG metabolism, KEGG synaptic, CTD neuro/psychiatric condition, and ClinPGx layers; ochre diamonds below the dashed line mark drug-only ClinPGx genes. Horizontal connectors highlight multi-layer hub genes.",
+        width=Inches(6.55),
+    )
+
     # ===================== Section 4 =====================
     heading(doc, '4. Protein relationships, tissue expression and individual differences', 1)
 
     heading(doc, '4.1. What protein networks and tissue expression can tell us', 2)
-    body(doc, f'STRING scores describe evidence that two proteins are related. The full functional network includes several types of support, such as co-expression and text mining; the physical network focuses on evidence that proteins occur in the same complex. Neither score is a direct probability that the proteins bind. GABRA1-GABRB2 and GABRA1-GABRG2 retain scores >= 0.99 in both networks. CYP3A4-POR falls from 0.979 to 0.597, below the 0.700 cutoff (Figure 5a), so the apparent strength of a relationship depends on the evidence type.')
-    body(doc, f'CYP2C19-CYP3A4 and AKT1-BCL2 were not returned by the physical subnetwork query. Figure 5 labels these edges as not returned and leaves their physical scores unplotted. These networks provide protein-interaction context alongside the pair-level findings.')
+    body(doc, f'STRING scores describe evidence that two proteins are related. The full functional network includes several types of support, such as co-expression and text mining; the physical network focuses on evidence that proteins occur in the same complex. Neither score is a direct probability that the proteins bind. GABRA1-GABRB2 and GABRA1-GABRG2 retain scores >= 0.99 in both networks. CYP3A4-POR falls from 0.979 to 0.597, below the 0.700 cutoff (Figure 6a), so the apparent strength of a relationship depends on the evidence type.')
+    body(doc, f'CYP2C19-CYP3A4 and AKT1-BCL2 were not returned by the physical subnetwork query. Figure 6 labels these edges as not returned and leaves their physical scores unplotted. These networks provide protein-interaction context alongside the pair-level findings.')
     body(doc, f'Baseline RNA sequencing (RNA-seq) measures gene-expression levels without the treatment comparison used in a drug experiment. In Expression Atlas E-MTAB-513, the selected synaptic targets have higher recorded expression in adult brain (GABRA1 45.0, GABRB2 27.0, SCN2A 18.0, SCN1A 14.0 TPM; liver 0.0), while CYP2D6 is higher in liver (20.0 versus 0.2 TPM). TPM is a normalized measure of RNA abundance. These patterns help distinguish neural and metabolic context, but RNA abundance alone does not show protein activity or prove expression is absent from every other tissue.')
     body(doc, f'GEO GSE251778 compares gene expression in whole blood in major depressive disorder (MDD). Its top retained differentially expressed gene, meaning a gene whose expression differs between groups, is {geo_top["gene_symbol"]} (log2FC = {float(geo_top["log2fc"]):.3f}; padj = {float(geo_top["padj"]):.2e}). A negative log2 fold change indicates lower expression in the study contrast, and padj is the p-value adjusted for testing many genes. This blood-based result adds psychiatric context; it does not show the same change in adult brain tissue.')
 
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig4_string_and_expression.png"),
-        'Figure 5. (a) STRING functional and physical scores. A connecting line is drawn only when both scores are available; missing physical scores are labelled without a point. CYP3A4-POR falls from 0.979 to 0.597. (b) Adult brain and liver RNA expression in E-MTAB-513. The log10(TPM + 1) transformation compresses large values and retains zero; bar heights are transformed values, not raw TPM.',
+        'Figure 6. (a) STRING functional and physical scores. A connecting line is drawn only when both scores are available; missing physical scores are labelled without a point. CYP3A4-POR falls from 0.979 to 0.597. (b) Adult brain and liver RNA expression in E-MTAB-513. The log10(TPM + 1) transformation compresses large values and retains zero; bar heights are transformed values, not raw TPM.',
         width=Inches(6.35),
     )
 
@@ -541,7 +549,7 @@ def main():
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig5_pgx_and_trials_audit.png"),
-        'Figure 6. (a) ClinPGx annotation counts and evidence levels. (b) Registered study counts on a logarithmic axis: equal distances represent equal ratios. Zero studies are labelled without a point because zero cannot be placed on a log axis. Counts include search hits; verified interventions and exclusions are distinguished in Table 5.',
+        'Figure 7. (a) ClinPGx annotation counts and evidence levels. (b) Registered study counts on a logarithmic axis: equal distances represent equal ratios. Zero studies are labelled without a point because zero cannot be placed on a log axis. Counts include search hits; verified interventions and exclusions are distinguished in Table 5.',
         width=Inches(6.35),
     )
 
@@ -617,7 +625,7 @@ def main():
             "Treating STRING CYP3A4–POR (0.979) as direct binding",
             "Physical subnetwork score fell to 0.597 (< 0.700 high-confidence cutoff)",
             "STRING default combines 7 association channels, not direct binding alone",
-            "Queried functional & physical subnetworks in parallel and visualized drops in Figure 5a",
+            "Queried functional & physical subnetworks in parallel and visualized drops in Figure 6a",
         ],
     ]
     add_table(
