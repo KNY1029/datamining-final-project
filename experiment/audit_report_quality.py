@@ -91,18 +91,23 @@ def main():
     ko = re.findall(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]", all_text)
     gate(6, "Zero Korean characters in English report", not ko, f"count={len(ko)}")
 
-    # Gate 07: Zero prohibited strings, course meta-commentary, raw ASCII units, or SCN9A-Ki slips
+    # Gate 07: Zero prohibited strings, course meta-commentary, raw ASCII units, hallucinated URLs/attributions, or sloppy prose tells
     banned = [
         "stitch", "figure 0", "analyst-inferred", "100%", "composite nodes", "archived",
         "evidence ledger", "strict endpoint", "search-for-signature",
         "class ppt", "from class slides", "assignment rubric", "a2/b3/g2", "a5/b3/g2",
+        "clinicalpgx.org", "top 12 genes", "per-pair roles:",
     ]
     found_banned = [b for b in banned if b.lower() in all_text.lower()]
     if re.search(r"\b\d+(?:\.\d+)?\s*uM\b", all_text):
         found_banned.append("ASCII uM (use µM)")
     if re.search(r"SCN9A[^.\n]{0,25}\bKi\b", all_text):
         found_banned.append("SCN9A Ki (ChEMBL assay is IC50)")
-    gate(7, "Zero prohibited terms, ASCII units, SCN9A-Ki slips, or uncited URLs", not found_banned, f"found={found_banned}")
+    if " IS returned" in full_prose:
+        found_banned.append("ALL-CAPS 'IS returned'")
+    if full_prose.count("—") > 14:
+        found_banned.append(f"excessive em-dashes ({full_prose.count('—')} > 14)")
+    gate(7, "Zero prohibited terms, hallucinated URLs/counts, or prose tells", not found_banned, f"found={found_banned}")
 
     # Gate 08: Zero ASCII arrow chains (->), unspaced CSV semicolons, or table cross-reference / factual consistency slips
     arrows = [p.text[:50] for p in paras if ("->" in p.text or re.search(r";[A-Za-z]", p.text)) and not re.match(r"^(Table|Figure)\s+\d+", p.text)]
@@ -121,6 +126,14 @@ def main():
         arrows.append("Pair4-missing-GABRB3-or-GABRG2")
     if re.search(r"only one with a verified ClinicalTrials", full_prose, re.I):
         arrows.append("False-only-one-ClinicalTrials-claim")
+    if re.search(r"CYP2C19[^.\n]{0,60}appears only for Fluoxetine", full_prose, re.I):
+        arrows.append("Hallucination:CYP2C19-Fluoxetine(drug-only-is-HLA-B)")
+    if re.search(r"SLC6A4[^.\n]{0,45}anchor the synaptic", full_prose, re.I):
+        arrows.append("Hallucination:SLC6A4-in-Fig5(plotted-gene-is-SLC6A3)")
+    if re.search(r"psychiatric condition panel genes[^.\n]{0,80}expression differences", full_prose, re.I):
+        arrows.append("Hallucination:GEO-confirms-CTD-panel(0-gene-overlap)")
+    if re.search(r"left column of Figure 4", full_prose, re.I):
+        arrows.append("Misread:Fig4-metabolic/synaptic-are-vertical-in-Col2")
     gate(8, "Zero inline '->', unspaced ';', or table cross-reference / fact slips", not arrows, f"found={arrows[:5]}")
 
     # Gate 09: All H1/H2 headings are concise noun phrases (no How/Why/What clauses)
@@ -156,6 +169,10 @@ def main():
             schema_issues.append(f"T3(needs 10 core Link/Edge rows, got {t_hdrs[2]}, rows={t_rows[2]})")
         if not (any("counter" in h or "gap" in h for h in t_hdrs[3]) and t_rows[3] == 4):
             schema_issues.append(f"T4(needs Counter-Evidence/Gap & 4 pair rows, got {t_hdrs[3]}, rows={t_rows[3]})")
+        else:
+            t4_col2 = " ".join(r.cells[2].text for r in doc.tables[3].rows[1:])
+            if not any(k in t4_col2 for k in ("Cond", "ADHD", "SLC6A3", "genes", "CTD")):
+                schema_issues.append("T4(Col 2 must include shared CTD condition counts/names alongside PGx)")
         if not (any("clinpgx" in h or "pgx" in h for h in t_hdrs[4]) and any("nct" in h or "trial" in h for h in t_hdrs[4]) and t_rows[4] == 7):
             schema_issues.append(f"T5(needs PGx+Trials & 7 rows, got {t_hdrs[4]}, rows={t_rows[4]})")
         if not (any("lesson" in h for h in t_hdrs[5]) and len(t_hdrs[5]) >= 5 and t_rows[5] >= 9):
@@ -169,6 +186,7 @@ def main():
         hdr_fills = {s.get(qn("w:fill")) for s in hdr_shd if s is not None}
         body_fills = {s.get(qn("w:fill")) for r in t.rows[1:] for c in r.cells for s in [c._tc.find(".//" + qn("w:shd"))] if s is not None}
         has_tblhdr = t.rows[0]._tr.find(".//" + qn("w:tblHeader")) is not None
+        all_cantsplit = all(r._tr.find(".//" + qn("w:cantSplit")) is not None for r in t.rows)
         has_pad = (
             t._tbl.tblPr.find(qn("w:tblCellMar")) is not None
             or t.rows[0].cells[0]._tc.find(".//" + qn("w:tcMar")) is not None
@@ -180,9 +198,9 @@ def main():
             else None
         )
         ok_fs = body_fs is not None and body_fs <= 8.5
-        if hdr_fills != {"E8EAED"} or body_fills != {"FFFFFF"} or not has_tblhdr or not has_pad or not col0_bold or not ok_fs:
-            bad_tbl_style.append((ti, hdr_fills, body_fills, has_tblhdr, f"pad={has_pad}", f"col0_bold={col0_bold}", f"fs={body_fs}"))
-    gate(12, "Academic table styling (#E8EAED header, #FFFFFF body, tblHeader, padding, 8pt, Col0 bold)", not bad_tbl_style, f"issues={bad_tbl_style}")
+        if hdr_fills != {"E8EAED"} or body_fills != {"FFFFFF"} or not has_tblhdr or not all_cantsplit or not has_pad or not col0_bold or not ok_fs:
+            bad_tbl_style.append((ti, hdr_fills, body_fills, has_tblhdr, f"cantSplit={all_cantsplit}", f"pad={has_pad}", f"col0_bold={col0_bold}", f"fs={body_fs}"))
+    gate(12, "Academic table styling (#E8EAED header, #FFFFFF body, tblHeader, cantSplit, padding, 8pt, Col0 bold)", not bad_tbl_style, f"issues={bad_tbl_style}")
 
     # Gate 13: All 6 tables have clean descriptive Table 1..6 captions
     tbl_titles = [p.text.strip() for p in paras if re.match(r"^Table\s+\d+\.", p.text.strip())]
