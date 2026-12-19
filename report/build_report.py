@@ -532,6 +532,7 @@ def main():
 
     # ===================== Section 4 =====================
     heading(doc, '4. Protein relationships, tissue expression and individual differences', 1)
+    body(doc, 'Section 4 evaluates how far the gene-level hypotheses from Section 3 are supported by human protein-complex, tissue-expression, pharmacogenomic, and clinical-trial evidence, and where unverified gaps begin.')
 
     heading(doc, '4.1. What protein networks and tissue expression can tell us', 2)
     body(doc, f'Figure 6 compares STRING v12.5 protein-protein interaction (PPI) evidence (a) beside adult human brain and liver baseline RNA expression from Expression Atlas E-MTAB-513 (b). The six tested protein pairs are drawn directly from our four candidate pairs: GABA-A receptor subunits (GABRA1-GABRB2 and GABRA1-GABRG2; Pairs 1 and 4) serve as known physical complexes, whereas hepatic CYP partners (CYP3A4-POR and CYP2C19-CYP3A4; Pairs 1-3) and shared signalling genes (AKT1-BCL2; Pairs 2 and 3) test whether pathway overlap reflects stable physical binding. STRING full functional scores integrate channels such as co-expression and text mining, whereas the physical subnetwork focuses on shared protein complexes; neither score is a direct binding probability.')
@@ -580,6 +581,8 @@ def main():
         font_size=Pt(8.0),
         alignments=[None, None, None, WD_ALIGN_PARAGRAPH.RIGHT, None, None],
     )
+
+    body(doc, 'Taken together, Section 4 supports biological plausibility at the tissue and drug-PGx levels through adult brain synaptic versus hepatic CYP expression and established drug-response variants such as Carbamazepine HLA-B*15:02. At the same time, it marks clear boundaries: the CYP and signalling links in Pairs 1-3 are not stable physical complexes, and human pyrethroid PGx and co-exposure clinical-trial data remain absent.')
 
     # ===================== Section 5 =====================
     heading(doc, "5. Attempts and limitations", 1)
