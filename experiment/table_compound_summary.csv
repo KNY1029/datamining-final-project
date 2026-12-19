@@ -2,7 +2,7 @@
 Zeta-Cypermethrin,CID 2912 | CHEMBL373204 | CAS 52315-07-8,Insecticide (Type II pyrethroid),0 (NO_MATCH),No human IC50/Ki/EC50/AC50,0 (NO_MATCH)
 Deltamethrin,CID 40585 | CHEMBL1593566 | CAS 52918-63-5,Insecticide (Type II pyrethroid),0 (NO_MATCH),No human IC50/Ki/EC50/AC50,0 (NO_MATCH)
 Phenobarbital,CID 4763 | CHEMBL40 | CAS 50-06-6,INCB Green: PP 008 (Schedule IV),2 main,KCNH2: IC50=3.0 mM (Brain VGSC IC50>10 uM),0 (NO_MATCH)
-Carbamazepine,CID 2554 | CHEMBL108 | CAS 298-46-4,Psychiatric-Neuro / Mood stabilizer & Anticonvulsant,4 main,SCN9A (VGSC): IC50=22.0 uM,"49 hits (A375, A549, A673, ASC, CL34, DV90, HA1E, HCC15, HCC515, HEC108, HELA, HT115, HT29, MCF7, NEU, NPC, OV7, PL21, RKO, RMGI, RMUGS, SKLU1, SKM1, SNGM, SW620, THP1, TYKNU, VCAP, YAPC)"
-Fluoxetine,CID 3386 | CHEMBL41 | CAS 54910-89-3,Psychiatric / SSRI Antidepressant,11 main,SLC6A4 (SERT): Ki=3.17 nM,"33 hits (A375, A549, FIBRNPC, HA1E, HCC515, HELA, HEPG2, HT29, MCF7, NPC, PC3, VCAP, YAPC)"
-Diazepam,CID 3016 | CHEMBL12 | CAS 439-14-5,INCB Green: PD 006 (Schedule IV),12 main,GABA-A a2/b3/g2: Ki=6.60 nM,"11 hits (A375, A549, HCC515, HELA, MCF7, VCAP)"
-Flumazenil,CID 3373 | CHEMBL407 | CAS 78755-81-4,Antidote / Benzodiazepine receptor antagonist,10 main + 2 AC50,GABA-A a5/b3/g2: Ki=0.60 nM (+CYP AC50 sep.),"15 hits (A549, ASC, HA1E, HELA, HEPG2, MCF7, PC3, SKB, VCAP)"
+Carbamazepine,CID 2554 | CHEMBL108 | CAS 298-46-4,Psychiatric-Neuro / Mood stabilizer & Anticonvulsant,4 main,SCN9A (VGSC): IC50=22.0 uM,49 hits (29 cell lines)
+Fluoxetine,CID 3386 | CHEMBL41 | CAS 54910-89-3,Psychiatric / SSRI Antidepressant,11 main,SLC6A4 (SERT): Ki=3.17 nM,33 hits (13 cell lines)
+Diazepam,CID 3016 | CHEMBL12 | CAS 439-14-5,INCB Green: PD 006 (Schedule IV),12 main,GABA-A a2/b3/g2: Ki=6.60 nM,11 hits (6 cell lines)
+Flumazenil,CID 3373 | CHEMBL407 | CAS 78755-81-4,Antidote / Benzodiazepine receptor antagonist,10 main + 2 AC50,GABA-A a5/b3/g2: Ki=0.60 nM (+CYP AC50 sep.),15 hits (9 cell lines)

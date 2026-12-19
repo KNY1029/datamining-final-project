@@ -483,7 +483,7 @@ for c in ident:
         ctx = il_obs[0]["condition_or_context"]
         cells = sorted({r["cell_line"] for r in il_obs if r["cell_line"]})
         tot_tok = ctx.split(";")[0].replace("Total LIB_5 hits=", "") if "hits=" in ctx else str(len(il_obs))
-        il_sum = f"{tot_tok} hits ({', '.join(cells)})"
+        il_sum = f"{tot_tok} hits ({len(cells)} cell lines)"
 
     sched = c["incb_ids_schedule"].strip()
     if sched and "(" in sched and ")" not in sched:

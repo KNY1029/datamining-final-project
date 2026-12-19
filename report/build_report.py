@@ -411,7 +411,7 @@ def main():
     body(doc, f'The pairs contain {n_comps} different compounds because Zeta-Cypermethrin appears in Pairs 1 and 2. We matched records across databases using PubChem CID, ChEMBL ID, CAS number and InChIKey, while distinguishing Zeta-Cypermethrin (S-isomer-enriched) entries from generic racemic cypermethrin entries rather than assuming stereoisomer equivalence. Phenobarbital (PP 008) and Diazepam (PD 006) are listed under Schedule IV (an INCB international controlled-substance category for psychotropic medicines) in the INCB Green List.')
     body(doc, f"Table 2 summarizes compound identifiers alongside human laboratory potency and cell-line transcriptomic coverage. Ki describes binding affinity; IC50 and EC50 describe concentrations producing half-maximal inhibition and response, respectively. AC50 is a half-maximal activity measure whose meaning depends on the assay, so Flumazenil's CYP AC50 values are kept separate. Each potency value is specific to its tested target and assay system, so values are interpreted within their respective assay context.")
 
-    table_title(doc, "Table 2. Per-compound summary of identity, INCB schedule, human ChEMBL potency, and iLINCS L1000 coverage (all 7 compounds; full assay/signature rows in data/chembl_bioactivity.csv and data/ilincs_signatures.csv).")
+    table_title(doc, "Table 2. Per-compound summary of identity, INCB schedule, human ChEMBL potency, and iLINCS L1000 coverage (all 7 compounds; full underlying records in Table 1 DB extracts).")
     t2_rows = [
         [r["compound"], r["pubchem_chembl_cas"], r["role_incb"], r["chembl_hits"], r["chembl_best_human"], r["ilincs_l1000"]]
         for r in comp_summary
@@ -597,7 +597,7 @@ def main():
     body(doc, f'In Figure 7a and Table 5, Carbamazepine has 11 annotations, including HLA-B*15:02 Level 1A for severe skin reactions (Stevens-Johnson syndrome/toxic epidermal necrolysis, SJS/TEN; Phillips et al., 2018) and SCN1A rs3812718 Level 2B. HLA-B*15:02 names an allele, and rs3812718 identifies a variant; the skin-reaction annotation concerns an additional drug risk separate from adult seizure. Fluoxetine (CYP2D6), Diazepam (CYP2C19) and Phenobarbital (HLA-B*51:01) carry Level 3 annotations showing drug-level genetic context rather than direct pesticide or mixture susceptibility, and drug-induced phenoconversion can also shift enzyme activity beyond genotype predictions.')
     body(doc, f'In Figure 7b and Table 5, we audited actual study interventions in ClinicalTrials.gov rather than treating raw text-search counts as exposure evidence. Deltamethrin hits NCT07004257 (urolithiasis/tributyrin) and NCT04230161 (chlorfenapyr net) were excluded as text matches without a verified Deltamethrin intervention. NCT07838701 uses indoor residual spraying with Deltamethrin for dengue vector-control rather than therapeutic dosing or mixture neurotoxicity, and no results were posted in the extracted record. Registration counts therefore summarize study availability rather than demonstrated safety or efficacy.')
 
-    table_title(doc, "Table 5. Per-compound summary of ClinPGx pharmacogenomic variants and ClinicalTrials.gov active-arm audit (all 7 compounds; full records in data/clinpgx_variants.csv and data/clinicaltrials_studies.csv).")
+    table_title(doc, "Table 5. Per-compound summary of ClinPGx pharmacogenomic variants and ClinicalTrials.gov active-arm audit (all 7 compounds; full underlying records in Table 1 DB extracts).")
     t5_rows = [
         [
             r["compound"],

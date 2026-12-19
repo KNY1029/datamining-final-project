@@ -125,19 +125,16 @@ def main():
             bad_tbl_style.append((ti, hdr_fills, body_fills, has_tblhdr))
     gate(12, "Academic table styling (#E8EAED header, #FFFFFF body, tblHeader)", not bad_tbl_style, f"issues={bad_tbl_style}")
 
-    # Gate 13: Summary/subset table captions (Tables 2, 5, 6) name full source files; Table 3 references Table 1
+    # Gate 13: Summary/subset table captions (Tables 2, 3, 5, 6) point to Table 1 DB extracts or source log
     tbl_titles = [p.text.strip() for p in paras if re.match(r"^Table\s+\d+\.", p.text.strip())]
     missing_src_ptr = []
-    for n in (2, 5):
+    for n in (2, 3, 5):
         matches = [t for t in tbl_titles if t.startswith(f"Table {n}.")]
-        if not matches or not any(tok in matches[0] for tok in ("data/", "experiment/")):
+        if not matches or not any(tok in matches[0] for tok in ("Table 1", "data/", "experiment/")):
             missing_src_ptr.append(f"Table {n}")
-    t3_matches = [t for t in tbl_titles if t.startswith("Table 3.")]
-    if not t3_matches or ("Table 1" not in t3_matches[0] and "data/" not in t3_matches[0]):
-        missing_src_ptr.append("Table 3")
     if "experiment/attempt_log.md" not in full_prose:
         missing_src_ptr.append("Table 6")
-    gate(13, "Summary/subset table captions point to full source CSV/log files", not missing_src_ptr, f"missing={missing_src_ptr}")
+    gate(13, "Summary/subset table captions point to Table 1 DB extracts or source log", not missing_src_ptr, f"missing={missing_src_ptr}")
 
     # Gate 14: All 7 figures embedded with 7 matching captions
     fig_caps = [p.text.strip() for p in paras if re.match(r"^Figure\s+\d+\.", p.text.strip())]
