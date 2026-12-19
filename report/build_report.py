@@ -105,6 +105,8 @@ def add_table_header_row(table, headers, col_widths):
         set_cell_font(hdr_cells[i], header, bold=True, size=8.0, color=CHARCOAL, header=True)
         set_cell_fill(hdr_cells[i], 'E8EAED')
         hdr_cells[i].width = Inches(width)
+        # Keep header with next paragraph (no orphaned header rows)
+        hdr_cells[i].paragraphs[0].paragraph_format.keep_with_next = True
         # Bottom border
         tc = hdr_cells[i]._tc
         tcPr = tc.get_or_add_tcPr()
@@ -225,6 +227,7 @@ def add_figure(doc, img_path, width_inches, caption):
     p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_cap.paragraph_format.space_before = Pt(2)
     p_cap.paragraph_format.space_after = Pt(6)
+    p_cap.paragraph_format.keep_together = True
     run = p_cap.add_run(caption)
     run.font.name = 'Calibri'
     run.font.size = Pt(8.6)
@@ -703,14 +706,17 @@ for row_data in table2:
             role_fmt = f'{rank_content}'
     kegg_sum = int(row_data['kegg_metab_shared']) + int(row_data['kegg_neuro_shared'])
     kegg_ctd = f"KEGG {row_data['kegg_metab_shared']}+{row_data['kegg_neuro_shared']}={kegg_sum}; CTD {row_data['ctd_human_shared']}"
-    # Shared condition context: count + genes from table_2_pair_convergence.csv
+    # Shared condition context: CTD term count + gene count from table_2_pair_convergence.csv
     shared_ct = row_data['shared_condition_terms']
-    psych_genes = row_data['psychiatric_genes_detail']
+    psych_genes_detail = row_data['psychiatric_genes_detail']
     if shared_ct and shared_ct != 'None':
-        cond_count = len([c.strip() for c in shared_ct.split(',')])
-        cond_part = f"{cond_count} CTD cond."
-        if psych_genes and psych_genes != 'None':
-            cond_part += f" ({psych_genes})"
+        n_terms = len([c.strip() for c in shared_ct.split(',')])
+        if psych_genes_detail and psych_genes_detail != 'None':
+            genes_str = psych_genes_detail
+            n_genes = len([g.strip() for g in genes_str.split(',')])
+            cond_part = f"{n_terms} CTD terms ({n_genes} genes: {genes_str})"
+        else:
+            cond_part = f"{n_terms} CTD terms"
         pgx_context = cond_part
     else:
         pgx_context = ""
@@ -765,7 +771,7 @@ add_body_para(doc,
     '2012, DOI:10.1111/epi.12025) suppresses seizures, the opposite of pyrethroid neurotoxicity.')
 
 add_body_para(doc,
-    'The net effect on seizure risk would depend on the relative timing and doses of induction versus receptor modulation. In a rat hepatocyte study, '
+    'The net effect on seizure risk would depend on the relative timing and doses of induction versus receptor modulation. In an in vitro study, '
     'Phenobarbital pretreatment protected isolated rat hepatocytes against generic cypermethrin cytotoxicity (El-Tawil and Abdel-Rahman, 2001, '
     'PMID:11428908); post-poisoning Phenobarbital treatment improved survival in acute generic cypermethrin poisoning (Salawu et al., 2000, '
     'PMID:11003126). These are pretreatment and post-exposure designs with the racemic generic form, not co-exposure synergy studies with '
@@ -774,7 +780,7 @@ add_body_para(doc,
     'of chemical causation.')
 
 # Pair 2 card
-add_topic_card(doc, 'Pair 2, Zeta-Cypermethrin + Carbamazepine (matrix rank 3): ',
+add_topic_card(doc, 'Pair 2, Zeta-Cypermethrin + Carbamazepine: ',
     'This pair has the highest CTD overlap of any selected pair (59 shared genes) and the second-highest KEGG score (16 = 7 metabolism + 9 '
     'synaptic). Both compounds converge on SCN1A: Carbamazepine through CTD and ClinPGx Level 2B variant rs3812718, and Zeta-Cypermethrin '
     'through the VGSC target established in the pyrethroid literature (Soderlund, 2012, PMID:21710279).')
@@ -1048,9 +1054,7 @@ add_topic_card(doc, 'Significance and candidate prioritization. ',
     'for hypothesis generation, even though no single database provides definitive mixture-toxicity answers.')
 
 add_topic_card(doc, 'Absence of direct mixture assays and human pyrethroid data. ',
-    'No direct co-exposure response test for the exact selected Pair 1–3 ingredients was retrieved from the databases. Zeta-Cypermethrin has zero '
-    'ClinicalTrials.gov registered studies and lacks human ChEMBL IC50/Ki/EC50/AC50 records, ClinPGx annotations, and iLINCS L1000 signatures; '
-    'Deltamethrin returns 13 raw ClinicalTrials.gov hits but has no verified therapeutic or co-exposure active-arm exemplar. Neither pyrethroid '
+    'No direct co-exposure response test for the exact selected Pair 1–3 ingredients was retrieved from the databases. Both pyrethroids lack human ChEMBL IC50/Ki/EC50/AC50 records, ClinPGx annotations, and iLINCS L1000 signatures; on ClinicalTrials.gov, Zeta-Cypermethrin has zero registered studies, whereas Deltamethrin returns 13 raw hits with no verified therapeutic or co-exposure active-arm exemplar. Neither pyrethroid '
     'has therapeutic or co-exposure clinical evidence. This gap reflects the insect-targeting focus of pyrethroid research, not a retrieval failure. '
     'Two rodent analogue studies with generic cypermethrin and Phenobarbital exist (El-Tawil and Abdel-Rahman, 2001; Salawu et al., 2000), but '
     'these are pretreatment and post-exposure designs with the racemic generic form, not co-exposure synergy studies with Zeta-Cypermethrin. The PK '

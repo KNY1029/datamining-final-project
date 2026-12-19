@@ -178,8 +178,8 @@ def main():
             schema_issues.append(f"T4(needs Counter-Evidence/Gap & 4 pair rows, got {t_hdrs[3]}, rows={t_rows[3]})")
         else:
             t4_col2 = " ".join(r.cells[2].text for r in doc.tables[3].rows[1:])
-            if not any(k in t4_col2 for k in ("Cond", "ADHD", "SLC6A3", "genes", "CTD")):
-                schema_issues.append("T4(Col 2 must include shared CTD condition counts/names alongside PGx)")
+            if not ("terms" in t4_col2.lower() and "genes:" in t4_col2.lower()):
+                schema_issues.append("T4(Col 2 must distinguish CTD term count vs gene count, e.g. '4 CTD terms (2 genes: ...)')")
         if not (any("clinpgx" in h or "pgx" in h for h in t_hdrs[4]) and any("nct" in h or "trial" in h for h in t_hdrs[4]) and t_rows[4] == 7):
             schema_issues.append(f"T5(needs PGx+Trials & 7 rows, got {t_hdrs[4]}, rows={t_rows[4]})")
         if not (any("lesson" in h for h in t_hdrs[5]) and len(t_hdrs[5]) >= 5 and t_rows[5] >= 9):
@@ -193,6 +193,10 @@ def main():
         hdr_fills = {s.get(qn("w:fill")) for s in hdr_shd if s is not None}
         body_fills = {s.get(qn("w:fill")) for r in t.rows[1:] for c in r.cells for s in [c._tc.find(".//" + qn("w:shd"))] if s is not None}
         has_tblhdr = t.rows[0]._tr.find(".//" + qn("w:tblHeader")) is not None
+        hdr_keep_next = all(
+            c.paragraphs[0].paragraph_format.keep_with_next is True
+            for c in t.rows[0].cells if c.paragraphs
+        )
         all_cantsplit = all(r._tr.find(".//" + qn("w:cantSplit")) is not None for r in t.rows)
         has_pad = (
             t._tbl.tblPr.find(qn("w:tblCellMar")) is not None
@@ -205,9 +209,9 @@ def main():
             else None
         )
         ok_fs = body_fs is not None and body_fs <= 8.5
-        if hdr_fills != {"E8EAED"} or body_fills != {"FFFFFF"} or not has_tblhdr or not all_cantsplit or not has_pad or not col0_bold or not ok_fs:
-            bad_tbl_style.append((ti, hdr_fills, body_fills, has_tblhdr, f"cantSplit={all_cantsplit}", f"pad={has_pad}", f"col0_bold={col0_bold}", f"fs={body_fs}"))
-    gate(12, "Academic table styling (#E8EAED header, #FFFFFF body, tblHeader, cantSplit, padding, 8pt, Col0 bold)", not bad_tbl_style, f"issues={bad_tbl_style}")
+        if hdr_fills != {"E8EAED"} or body_fills != {"FFFFFF"} or not has_tblhdr or not hdr_keep_next or not all_cantsplit or not has_pad or not col0_bold or not ok_fs:
+            bad_tbl_style.append((ti, hdr_fills, body_fills, has_tblhdr, f"hdrKeepNext={hdr_keep_next}", f"cantSplit={all_cantsplit}", f"pad={has_pad}", f"col0_bold={col0_bold}", f"fs={body_fs}"))
+    gate(12, "Academic table styling (#E8EAED header, #FFFFFF body, tblHeader, hdrKeepNext, cantSplit, padding, 8pt, Col0 bold)", not bad_tbl_style, f"issues={bad_tbl_style}")
 
     # Gate 13: All 6 tables have clean descriptive Table 1..6 captions (no repetitive file-path parentheticals)
     tbl_titles = [p.text.strip() for p in paras if re.match(r"^Table\s+\d+\.", p.text.strip())]
@@ -218,6 +222,7 @@ def main():
     # Gate 14: All 8 figures embedded with 8 descriptive non-bold captions ((a)/(b) for Figs 1, 3, 7, 8), no consecutive figures, Fig 2 after Sec 2
     fig_cap_paras = [p for p in paras if re.match(r"^Figure\s+\d+\.", p.text.strip())]
     bold_fig_caps = [p.text[:30] for p in fig_cap_paras if any(r.bold for r in p.runs if r.text.strip())]
+    split_fig_caps = [p.text[:12] for p in fig_cap_paras if p.paragraph_format.keep_together is not True]
     short_caps = [p.text[:25] for p in fig_cap_paras if len(p.text.strip()) < 85]
     missing_ab = []
     for fn in (1, 3, 7, 8):
@@ -237,9 +242,9 @@ def main():
     fig2_misplaced = (sec2_idx is not None and fig2_idx is not None and fig2_idx < sec2_idx)
     tbl3_misplaced = (sec3_idx is not None and tbl3_idx is not None and tbl3_idx < sec3_idx)
     ok14 = (len(doc.inline_shapes) == 8 and len(fig_cap_paras) == 8 and not bold_fig_caps
-            and not short_caps and not missing_ab and not consec_figs and not fig2_misplaced and not tbl3_misplaced)
-    gate(14, "All 8 figures with descriptive non-bold (a)/(b) captions & proper placement", ok14,
-         f"imgs={len(doc.inline_shapes)}, caps={len(fig_cap_paras)}, bold={bold_fig_caps}, short={short_caps}, missing_ab={missing_ab}, consec={consec_figs}, fig2_before_sec2={fig2_misplaced}, tbl3_before_sec3={tbl3_misplaced}")
+            and not split_fig_caps and not short_caps and not missing_ab and not consec_figs and not fig2_misplaced and not tbl3_misplaced)
+    gate(14, "All 8 figures with descriptive non-bold keep_together (a)/(b) captions & placement", ok14,
+         f"imgs={len(doc.inline_shapes)}, caps={len(fig_cap_paras)}, bold={bold_fig_caps}, split_cap={split_fig_caps}, short={short_caps}, missing_ab={missing_ab}, consec={consec_figs}, fig2_before_sec2={fig2_misplaced}, tbl3_before_sec3={tbl3_misplaced}")
 
     # Gate 15: Full compound names included on first Pair mention
     req_pair_names = [
