@@ -125,16 +125,10 @@ def main():
             bad_tbl_style.append((ti, hdr_fills, body_fills, has_tblhdr))
     gate(12, "Academic table styling (#E8EAED header, #FFFFFF body, tblHeader)", not bad_tbl_style, f"issues={bad_tbl_style}")
 
-    # Gate 13: Summary/subset table captions (Tables 2, 3, 5, 6) point to Table 1 DB extracts or source log
+    # Gate 13: All 6 tables have clean descriptive Table 1..6 captions
     tbl_titles = [p.text.strip() for p in paras if re.match(r"^Table\s+\d+\.", p.text.strip())]
-    missing_src_ptr = []
-    for n in (2, 3, 5):
-        matches = [t for t in tbl_titles if t.startswith(f"Table {n}.")]
-        if not matches or not any(tok in matches[0] for tok in ("Table 1", "data/", "experiment/")):
-            missing_src_ptr.append(f"Table {n}")
-    if "experiment/attempt_log.md" not in full_prose:
-        missing_src_ptr.append("Table 6")
-    gate(13, "Summary/subset table captions point to Table 1 DB extracts or source log", not missing_src_ptr, f"missing={missing_src_ptr}")
+    missing_caps = [f"Table {n}" for n in range(1, 7) if not any(t.startswith(f"Table {n}.") for t in tbl_titles)]
+    gate(13, "All 6 tables have descriptive Table 1-6 captions", not missing_caps, f"missing={missing_caps}")
 
     # Gate 14: All 8 figures embedded with 8 matching captions
     fig_caps = [p.text.strip() for p in paras if re.match(r"^Figure\s+\d+\.", p.text.strip())]

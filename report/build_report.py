@@ -411,7 +411,7 @@ def main():
     body(doc, f'The pairs contain {n_comps} different compounds because Zeta-Cypermethrin appears in Pairs 1 and 2. We matched records across databases using PubChem CID, ChEMBL ID, CAS number and InChIKey, while distinguishing Zeta-Cypermethrin (S-isomer-enriched) entries from generic racemic cypermethrin entries rather than assuming stereoisomer equivalence. Phenobarbital (PP 008) and Diazepam (PD 006) are listed under Schedule IV (an INCB international controlled-substance category for psychotropic medicines) in the INCB Green List.')
     body(doc, f"Table 2 summarizes compound identifiers alongside human laboratory potency and cell-line transcriptomic coverage. Ki describes binding affinity; IC50 and EC50 describe concentrations producing half-maximal inhibition and response, respectively. AC50 is a half-maximal activity measure whose meaning depends on the assay, so Flumazenil's CYP AC50 values are kept separate. Each potency value is specific to its tested target and assay system, so values are interpreted within their respective assay context.")
 
-    table_title(doc, "Table 2. Per-compound summary of identity, INCB schedule, human ChEMBL potency, and iLINCS L1000 coverage (all 7 compounds; full underlying records in Table 1 DB extracts).")
+    table_title(doc, "Table 2. Per-compound summary of identity, INCB schedule, human ChEMBL potency, and iLINCS L1000 coverage.")
     t2_rows = [
         [r["compound"], r["pubchem_chembl_cas"], r["role_incb"], r["chembl_hits"], r["chembl_best_human"], r["ilincs_l1000"]]
         for r in comp_summary
@@ -444,7 +444,7 @@ def main():
 
     body(doc, f'In these networks, a node is an item such as a compound, gene or biological event, and an edge is a relationship between items. Solid lines show relationships recorded by a database; dashed lines show our interpretation connecting a target to an AOP event. Because a database chemical-gene record can reflect expression changes, metabolic regulation, or binding, we preserve the exact recorded relationship type when interpreting each link. Table 3 summarizes the ten core mechanistic links highlighted in this report, listing each source database, record ID, and interpretation boundary.')
 
-    table_title(doc, "Table 3. Ten representative core mechanistic links distinguishing database-observed (solid) from inferred (dashed) edges (underlying database extracts listed in Table 1).")
+    table_title(doc, "Table 3. Ten representative core mechanistic links distinguishing database-observed (solid) from inferred (dashed) edges.")
     t3_rows = [
         [
             r["edge_id"],
@@ -634,7 +634,7 @@ def main():
     body(doc, f'In Figure 8a and Table 5, Carbamazepine has 11 annotations, including HLA-B*15:02 Level 1A for severe skin reactions (Stevens-Johnson syndrome/toxic epidermal necrolysis, SJS/TEN; Phillips et al., 2018) and SCN1A rs3812718 Level 2B. HLA-B*15:02 names an allele, and rs3812718 identifies a variant; the skin-reaction annotation concerns an additional drug risk separate from adult seizure. Fluoxetine (CYP2D6), Diazepam (CYP2C19) and Phenobarbital (HLA-B*51:01) carry Level 3 annotations showing drug-level genetic context rather than direct pesticide or mixture susceptibility, and drug-induced phenoconversion can also shift enzyme activity beyond genotype predictions.')
     body(doc, f'In Figure 8b and Table 5, we audited actual study interventions in ClinicalTrials.gov rather than treating raw text-search counts as exposure evidence. Deltamethrin hits NCT07004257 (urolithiasis/tributyrin) and NCT04230161 (chlorfenapyr net) were excluded as text matches without a verified Deltamethrin intervention. NCT07838701 uses indoor residual spraying with Deltamethrin for dengue vector-control rather than therapeutic dosing or mixture neurotoxicity, and no results were posted in the extracted record. Thus, ClinicalTrials.gov confirms extensive human clinical testing for all five CNS and antidote drugs in their target neurological and psychiatric indications (Table 5), while active-arm auditing prevents raw Deltamethrin text hits from being mistaken for human mixture-safety data and pinpoints co-exposure as an unstudied clinical gap.')
 
-    table_title(doc, "Table 5. Per-compound summary of ClinPGx pharmacogenomic variants and ClinicalTrials.gov active-arm audit (all 7 compounds; full underlying records in Table 1 DB extracts).")
+    table_title(doc, "Table 5. Per-compound summary of ClinPGx pharmacogenomic variants and ClinicalTrials.gov active-arm audit.")
     t5_rows = [
         [
             r["compound"],
@@ -662,11 +662,11 @@ def main():
 
     body(
         doc,
-        "Table 6 summarizes seven iterative analytical pitfalls, verification checks, and methodological fixes logged "
-        "during data collection and pipeline validation (full log in experiment/attempt_log.md).",
+        "Table 6 summarizes nine iterative analytical pitfalls, verification checks, and methodological fixes logged "
+        "during data collection, literature verification, and visual validation.",
     )
 
-    table_title(doc, "Table 6. Iterative attempts, identified pitfalls, lessons learned, and implemented fixes (all 7 logged iterations).")
+    table_title(doc, "Table 6. Iterative attempts, identified pitfalls, lessons learned, and implemented fixes.")
     t7_rows = [
         [
             "1",
@@ -679,7 +679,7 @@ def main():
             "2",
             "Automated CTD batchQuery re-query (2026-12-17)",
             "HTTP 302 ALTCHA anti-bot challenge blocked automated script retrieval",
-            "Never bypass anti-bot gates; use official web export and archive locally",
+            "Never bypass anti-bot gates; use official web export and save locally",
             "Exported all 15 drugs via official CTD web UI (2026-12-19; 3,650 human rows) and saved locally for offline reproducibility",
         ],
         [
@@ -716,6 +716,20 @@ def main():
             "Early scripts read mapping keys instead of curated disease names and summed overlapping layers into inflated totals",
             "Keep overlapping evidence layers non-additive and validate semantic labels against raw caches",
             "Restored 20 curated CTD condition-gene rows and switched to grouped layer counts (Figure 3a) plus per-pair gene maps (Figure 6)",
+        ],
+        [
+            "8",
+            "Inferring enzyme induction/inhibition from pathway membership alone",
+            "Early prose lacked primary literature/label citations for drug PK mechanisms and included an uncited help URL",
+            "Verify every PK/PD mechanism against primary papers and official FDA labels; cite only used references",
+            "Verified 5 additional papers and 3 DailyMed FDA labels, consolidated all 13 sources into data/external_literature_evidence.csv, and removed uncited URLs",
+        ],
+        [
+            "9",
+            "Plotting 0.0 dots for missing data and showing only 10 core edges",
+            "Missing STRING physical scores and zero log-axis trial counts were visually distorted, and 10 edges hid wider connectivity",
+            "Encode missing/zero values as text-only and pair core diagrams with expanded gene-level views",
+            "Removed fake zero points (Figures 7a, 8b), unified semantic colors, and added the 23-gene expanded network (Figure 5) plus per-pair gene matrix (Figure 6)",
         ],
     ]
     add_table(
