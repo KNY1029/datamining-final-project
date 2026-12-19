@@ -55,11 +55,11 @@ def main():
     ]
     req_figs = [
         "fig0_kegg_screening.png", "fig1_db_linkage_map.png", "fig2_pair_shared_nodes.png",
-        "fig3_integrated_network.png", "fig4_string_and_expression.png",
+        "fig3_integrated_network.png", "fig3b_expanded_network.png", "fig4_string_and_expression.png",
         "fig5_pgx_and_trials_audit.png", "fig6_pair_gene_membership.png",
     ]
     missing_assets = [f for f in req_csvs + req_figs if not (EXP_DIR / f).exists()]
-    gate(2, "All 7 summary CSVs and 7 PNG figures exist", not missing_assets, f"missing={missing_assets}")
+    gate(2, "All 7 summary CSVs and 8 PNG figures exist", not missing_assets, f"missing={missing_assets}")
 
     # Gate 03: Consolidated external literature CSV exists
     ext_lit = DATA_DIR / "external_literature_evidence.csv"
@@ -136,9 +136,9 @@ def main():
         missing_src_ptr.append("Table 6")
     gate(13, "Summary/subset table captions point to Table 1 DB extracts or source log", not missing_src_ptr, f"missing={missing_src_ptr}")
 
-    # Gate 14: All 7 figures embedded with 7 matching captions
+    # Gate 14: All 8 figures embedded with 8 matching captions
     fig_caps = [p.text.strip() for p in paras if re.match(r"^Figure\s+\d+\.", p.text.strip())]
-    gate(14, "All 7 figures embedded with 7 captions", len(doc.inline_shapes) == 7 and len(fig_caps) == 7, f"imgs={len(doc.inline_shapes)}, caps={len(fig_caps)}")
+    gate(14, "All 8 figures embedded with 8 captions", len(doc.inline_shapes) == 8 and len(fig_caps) == 8, f"imgs={len(doc.inline_shapes)}, caps={len(fig_caps)}")
 
     # Gate 15: Full compound names included on first Pair mention
     req_pair_names = [

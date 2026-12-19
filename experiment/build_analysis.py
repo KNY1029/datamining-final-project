@@ -1042,4 +1042,161 @@ for idx, (pid, ca, cb, title_txt) in enumerate(pair_specs_gm):
 fig.savefig(OUT / "fig6_pair_gene_membership.png", dpi=300)
 plt.close(fig)
 
-print("All dynamically computed tables and 7 publication-grade figures (300 DPI) generated!")
+# ---------------------------------------------------------------------------
+# Figure 3b (Report Figure 5): Expanded 4-Layer Network (All 23 Annotated Genes)
+# ---------------------------------------------------------------------------
+all_shared_ann, all_shared_raw = set(), set()
+for pid_t, ca_t, cb_t, _ in pair_specs_gm:
+    sh_t = ctd_genes_by_comp[ca_t] & ctd_genes_by_comp[cb_t]
+    all_shared_raw |= sh_t
+    all_shared_ann |= (sh_t & (metabolism_genes | synaptic_genes | psych_gene_set))
+all_pgx_exp = set().union(*pgx_genes_by_comp.values())
+extra_other_exp = len(all_shared_raw - all_shared_ann)
+
+metab_only_exp = sorted(all_shared_ann & metabolism_genes - synaptic_genes)
+dual_kegg_exp = sorted(all_shared_ann & metabolism_genes & synaptic_genes)
+synap_only_exp = sorted(all_shared_ann & synaptic_genes - metabolism_genes)
+pgx_only_exp = sorted(all_pgx_exp - all_shared_ann)
+
+fig, ax = plt.subplots(figsize=(10.6, 6.8), layout="constrained")
+ax.set_xlim(0.0, 16.8)
+ax.set_ylim(-1.0, 12.6)
+ax.axis("off")
+
+ax.set_title(
+    "Expanded 4-Layer Integrated Evidence Network (All 23 Pathway, Condition & PGx Genes)",
+    loc="left", fontsize=9.8, fontweight="bold", color=OI_DARK, pad=10,
+)
+ax.text(
+    0.1, 12.25,
+    f"Same 4-column architecture as Figure 4, expanding Layer 2 to all {len(all_shared_ann)} shared KEGG/Condition genes + {len(pgx_only_exp)} drug-only PGx gene ({extra_other_exp} non-pathway CTD genes omitted).",
+    fontsize=7.3, color="#4B5563", va="center",
+)
+
+for cx, title, col in [
+    (1.45, "1. Compounds (7)", OI_DARK),
+    (6.25, "2. Shared Targets & CYPs (23)", OI_BLUE),
+    (11.15, "3. AOP & PK Axes", OI_PURPLE),
+    (14.95, "4. Condition & PGx Context", OI_PURPLE),
+]:
+    ax.text(cx, 11.75, title, ha="center", va="center", fontsize=8.0, fontweight="bold", color=col)
+
+comp_specs_exp = [
+    ("Zeta-Cypermethrin", 10.2, OI_GREEN, "Pyrethroid (P1, P2)"),
+    ("Deltamethrin", 8.6, OI_GREEN, "Pyrethroid (P3)"),
+    ("Phenobarbital", 6.8, OI_BLUE, "INCB Sch. IV (P1)"),
+    ("Carbamazepine", 5.2, OI_BLUE, "Anticonvulsant (P2)"),
+    ("Fluoxetine", 3.6, OI_BLUE, "SSRI (P3)"),
+    ("Diazepam", 2.0, OI_BLUE, "INCB Sch. IV (P4)"),
+    ("Flumazenil", 0.5, OI_ORANGE, "Antidote (P4)"),
+]
+comp_pos_exp = {}
+for name, y, col, sub in comp_specs_exp:
+    comp_pos_exp[name] = (1.45, y)
+    ax.add_patch(FancyBboxPatch((0.25, y - 0.52), 2.40, 1.04, boxstyle="round,pad=0.03,rounding_size=0.12",
+                                fc="#F8FAFC", ec=col, lw=1.6, zorder=4))
+    ax.text(1.45, y + 0.14, name.replace("Zeta-Cypermethrin", "Zeta-Cyp."), ha="center", va="center",
+            fontsize=7.6, fontweight="bold", color=col, zorder=5)
+    ax.text(1.45, y - 0.22, sub, ha="center", va="center", fontsize=6.0, color="#4B5563", zorder=5)
+
+gene_pos_exp = {}
+for i, g in enumerate(metab_only_exp):
+    gene_pos_exp[g] = (5.05 if i % 2 == 0 else 7.45, 10.75 - (i // 2) * 0.85, OI_BLUE, "Metab")
+for i, g in enumerate(dual_kegg_exp):
+    gene_pos_exp[g] = (5.05 if i % 2 == 0 else 7.45, 7.90 - (i // 2) * 0.82, "#1E3A5F", "Dual")
+for i, g in enumerate(synap_only_exp):
+    gene_pos_exp[g] = (5.05 if i % 2 == 0 else 7.45, 5.85 - (i // 2) * 0.84, OI_VERM, "Synap")
+for i, g in enumerate(pgx_only_exp):
+    gene_pos_exp[g] = (6.25, 0.45, OI_ORANGE, "PGxOnly")
+
+ax.add_patch(FancyBboxPatch((4.15, 8.70), 4.20, 2.65, boxstyle="round,pad=0.04,rounding_size=0.12",
+                            fc="#F1F5F9", ec="#CBD5E1", lw=0.7, ls="--", zorder=0))
+ax.text(6.25, 11.22, "KEGG Drug Metabolism (6)", ha="center", va="center", fontsize=6.3, fontweight="bold", color=OI_BLUE)
+
+ax.add_patch(FancyBboxPatch((4.15, 6.72), 4.20, 1.75, boxstyle="round,pad=0.04,rounding_size=0.12",
+                            fc="#EEF2FF", ec="#94A3B8", lw=0.8, zorder=0))
+ax.text(6.25, 8.35, "Dual KEGG Metab + Synaptic (4)", ha="center", va="center", fontsize=6.3, fontweight="bold", color="#1E3A5F")
+
+ax.add_patch(FancyBboxPatch((4.15, 1.25), 4.20, 5.20, boxstyle="round,pad=0.04,rounding_size=0.12",
+                            fc="#FFF7ED", ec="#FDBA74", lw=0.7, ls="--", zorder=0))
+ax.text(6.25, 6.32, "KEGG Synaptic / Channels (12)", ha="center", va="center", fontsize=6.3, fontweight="bold", color=OI_VERM)
+
+col3_nodes_exp = {
+    "PK_CYP": (11.15, 9.2, OI_BLUE, "Hepatic CYP Clearance", "KEGG hsa00980/982/983\nReactome R-HSA-76494"),
+    "AOP442": (11.15, 5.5, OI_PURPLE, "AOP 442 (VGSC)", "MIE 1353 -> KE 1977/1983\nAO 402 (Dev. boundary)"),
+    "AOP10":  (11.15, 2.0, OI_PURPLE, "AOP 10 (Adult Seizure)", "MIE 667 -> KE 64/669\nAO 613 (Adult seizure)"),
+}
+for k, (x, y, col, t1, t2) in col3_nodes_exp.items():
+    ax.add_patch(FancyBboxPatch((9.85, y - 0.85), 2.60, 1.70, boxstyle="round,pad=0.04,rounding_size=0.14",
+                                fc="#FFFFFF", ec=col, lw=1.6, zorder=4))
+    ax.text(x, y + 0.30, t1, ha="center", va="center", fontsize=7.4, fontweight="bold", color=col, zorder=5)
+    ax.text(x, y - 0.25, t2, ha="center", va="center", fontsize=6.1, color="#374151", zorder=5)
+
+col4_nodes_exp = {
+    "COND": (14.95, 7.6, OI_PURPLE, "CTD Condition Panel", "ADHD (SLC6A3), Neurotox.\nParkinson, Neurodev., Alz."),
+    "PGX":  (14.95, 2.6, OI_ORANGE, "ClinPGx Variants", "HLA-B*15:02 (L1A)\nSCN1A (L2B), CYPs (L3)"),
+}
+for k, (x, y, col, t1, t2) in col4_nodes_exp.items():
+    ax.add_patch(FancyBboxPatch((13.45, y - 0.95), 3.00, 1.90, boxstyle="round,pad=0.04,rounding_size=0.14",
+                                fc="#FFFFFF", ec=col, lw=1.6, zorder=4))
+    ax.text(x, y + 0.36, t1, ha="center", va="center", fontsize=7.5, fontweight="bold", color=col, zorder=5)
+    ax.text(x, y - 0.28, t2, ha="center", va="center", fontsize=6.1, color="#374151", zorder=5)
+
+n_ctd_exp = 0
+for cname, (cx, cy) in comp_pos_exp.items():
+    col = OI_GREEN if cname in ("Zeta-Cypermethrin", "Deltamethrin") else (OI_ORANGE if cname == "Flumazenil" else OI_BLUE)
+    for g, (gx, gy, gcol, grp) in gene_pos_exp.items():
+        if g in ctd_genes_by_comp[cname]:
+            ax.plot([cx + 1.20, gx - 0.50], [cy, gy], color=col, alpha=0.22, lw=0.95, zorder=1)
+            n_ctd_exp += 1
+        if g in pgx_genes_by_comp[cname] and grp == "PGxOnly":
+            ax.plot([cx + 1.20, gx - 0.50], [cy, gy], color=OI_ORANGE, alpha=0.75, lw=1.4, ls="-", zorder=2)
+
+ax.plot([8.35, 9.85], [9.8, 9.2], color=OI_BLUE, lw=1.6, zorder=2)
+ax.plot([8.35, 9.85], [7.6, 9.2], color=OI_BLUE, lw=1.4, zorder=2)
+ax.plot([gene_pos_exp["SCN1A"][0] + 0.52, 9.85], [gene_pos_exp["SCN1A"][1], 5.5], color="#6B7280", lw=1.4, ls="--", zorder=2)
+ax.plot([gene_pos_exp["CACNA1A"][0] + 0.52, 9.85], [gene_pos_exp["CACNA1A"][1], 5.5], color="#6B7280", lw=1.1, ls="--", alpha=0.7, zorder=2)
+ax.plot([gene_pos_exp["GABRB3"][0] + 0.52, 9.85], [gene_pos_exp["GABRB3"][1], 2.0], color="#6B7280", lw=1.3, ls="--", zorder=2)
+ax.plot([gene_pos_exp["GABRG2"][0] + 0.52, 9.85], [gene_pos_exp["GABRG2"][1], 2.0], color="#6B7280", lw=1.4, ls="--", zorder=2)
+
+for g in sorted(all_shared_ann & psych_gene_set):
+    gx, gy, _, _ = gene_pos_exp[g]
+    ax.plot([gx + 0.52, 13.45], [gy, 7.6], color=OI_PURPLE, alpha=0.45, lw=1.2, zorder=2)
+for g in sorted(all_pgx_exp):
+    if g in gene_pos_exp:
+        gx, gy, _, _ = gene_pos_exp[g]
+        ax.plot([gx + 0.52, 13.45], [gy, 2.6], color=OI_ORANGE, alpha=0.65, lw=1.35, zorder=2)
+
+for g, (gx, gy, gcol, grp) in gene_pos_exp.items():
+    in_cond = g in psych_gene_set
+    in_pgx = g in all_pgx_exp
+    ec = OI_PURPLE if in_cond else gcol
+    lw = 1.7 if (in_cond or in_pgx) else 0.95
+    fc = "#FEF3C7" if grp == "PGxOnly" else "#FFFFFF"
+    ax.add_patch(FancyBboxPatch((gx - 0.52, gy - 0.22), 1.04, 0.44, boxstyle="round,pad=0.02,rounding_size=0.09",
+                                fc=fc, ec=ec, lw=lw, zorder=5))
+    ax.text(gx, gy, g + ("*" if in_pgx else ""), ha="center", va="center", fontsize=6.4,
+            fontweight="bold" if (in_cond or in_pgx or grp == "Dual") else "normal", color=OI_DARK, zorder=6)
+
+ax.legend(handles=[
+    Line2D([0], [0], color=OI_BLUE, lw=1.5, label=f"Solid: DB-recorded CTD/KEGG/Condition/PGx ({n_ctd_exp} CTD edges)"),
+    Line2D([0], [0], color="#6B7280", lw=1.5, ls="--", label="Dashed: Inferred link to AOP 10 / AOP 442"),
+    FancyBboxPatch((0, 0), 1, 1, fc="white", ec=OI_PURPLE, lw=1.7, label="Plum border = CTD Condition / AOP  |  * = ClinPGx gene"),
+], loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=2, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=6.8)
+
+fig.savefig(OUT / "fig3b_expanded_network.png", dpi=300)
+plt.close(fig)
+
+write_csv(
+    "expanded_network_stats.csv",
+    ["annotated_shared_genes", "drug_only_pgx_genes", "total_plotted_genes", "omitted_non_pathway_ctd_genes", "ctd_edges_plotted"],
+    [{
+        "annotated_shared_genes": len(all_shared_ann),
+        "drug_only_pgx_genes": len(pgx_only_exp),
+        "total_plotted_genes": len(gene_pos_exp),
+        "omitted_non_pathway_ctd_genes": extra_other_exp,
+        "ctd_edges_plotted": n_ctd_exp,
+    }],
+)
+
+print("All dynamically computed tables and 8 publication-grade figures (300 DPI) generated!")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build report/report.docx using a 6-table, 7-figure evidence architecture.
+Build report/report.docx using a 6-table, 8-figure evidence architecture.
 
 Design & formatting rules:
 - Calibri 11pt body text (explicitly set on Normal style and all body runs), 0.65" page margins
@@ -9,7 +9,7 @@ Design & formatting rules:
   and pure white body rows (#FFFFFF) — no dark-blue headers or zebra striping
 - Subtle gray borders (#D1D5DB), repeating header rows (tblHeader), cantSplit rows
 - Exactly 6 compact, non-redundant tables (all <= 6 columns)
-- All 7 publication-grade figures (300 DPI) embedded centered with italicized captions
+- All 8 publication-grade figures (300 DPI) embedded centered with italicized captions
 - Every numeric count dynamically read from data/*.csv and experiment/*.csv
 """
 
@@ -488,8 +488,17 @@ def main():
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig3_integrated_network.png"),
-        "Figure 4. Integrated four-layer evidence network showing representative core links selected from Table 3 (non-core edges omitted for clarity; full pair-level shared pathway, condition, and PGx genes appear in Figure 5). Solid lines show recorded or curated database evidence; dashed lines show inferred links to AOP events.",
+        "Figure 4. Core four-layer evidence network showing only the ten representative links selected from Table 3 (non-core links omitted for clarity). Solid lines show recorded or curated database evidence; dashed lines show inferred links to AOP events.",
         width=Inches(6.25),
+    )
+
+    body(doc, 'Whereas Figure 4 isolates the ten representative core links from Table 3, Figure 5 expands the same four-layer structure to all 22 shared KEGG/Condition genes plus 1 drug-only PGx gene across the four pairs, omitting only the 57 non-pathway CTD shared genes (genes outside KEGG metabolism, KEGG synaptic, the CTD condition panel, and ClinPGx) for legibility.')
+
+    add_figure(
+        doc,
+        os.path.join(EXPERIMENT, "fig3b_expanded_network.png"),
+        "Figure 5. Expanded four-layer network displaying all 23 pathway, condition-panel, and ClinPGx genes (77 CTD edges; only the 57 non-pathway CTD shared genes are omitted for legibility). Solid lines show DB-recorded links; dashed lines show inferred links to AOP 10 and AOP 442.",
+        width=Inches(6.45),
     )
 
     table_title(doc, "Table 4. Summary of multi-layer convergence, interaction classification, and primary caveats across the four pairs.")
@@ -513,12 +522,12 @@ def main():
     )
 
     heading(doc, '3.1. Pair-by-pair mechanistic hypotheses', 2)
-    body(doc, 'Figure 5 maps the exact shared pathway, condition-panel, and ClinPGx genes across all four pairs, highlighting multi-layer hubs ahead of the pair-by-pair interpretation below.')
+    body(doc, 'Figure 6 maps the exact shared pathway, condition-panel, and ClinPGx genes across all four pairs, highlighting multi-layer hubs ahead of the pair-by-pair hypotheses below.')
 
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig6_pair_gene_membership.png"),
-        "Figure 5. Per-pair exact shared-gene and ClinPGx membership across all four pairs. Filled circles mark shared CTD genes in KEGG metabolism, KEGG synaptic, CTD neuro/psychiatric condition, and ClinPGx layers; ochre diamonds below the dashed line mark drug-only ClinPGx genes. Horizontal connectors highlight multi-layer hub genes.",
+        "Figure 6. Per-pair exact shared-gene and ClinPGx membership across all four pairs. Filled circles mark shared CTD genes in KEGG metabolism, KEGG synaptic, CTD neuro/psychiatric condition, and ClinPGx layers; ochre diamonds below the dashed line mark drug-only ClinPGx genes. Horizontal connectors highlight multi-layer hub genes.",
         width=Inches(6.55),
     )
 
@@ -541,7 +550,7 @@ def main():
     add_pair_card(
         doc,
         'Pair 1 \u2014 Zeta-Cypermethrin + Phenobarbital (INCB Green x Pyrethroid; KEGG Rank #1):',
-        f'The pair shares {p1["ctd_human_shared"]} CTD human genes ({p1["kegg_metab_shared"]} metabolism, {p1["kegg_neuro_shared"]} synaptic, {p1["psychiatric_nodes"]} condition-panel: {p1["shared_condition_terms"]}), converging on hepatic CYP2B6/CYP3A4/CYP2C19/CYP2D6 and synaptic CASP3/ITPR1/MAPK8 (Figure 5a).',
+        f'The pair shares {p1["ctd_human_shared"]} CTD human genes ({p1["kegg_metab_shared"]} metabolism, {p1["kegg_neuro_shared"]} synaptic, {p1["psychiatric_nodes"]} condition-panel: {p1["shared_condition_terms"]}), converging on hepatic CYP2B6/CYP3A4/CYP2C19/CYP2D6 and synaptic CASP3/ITPR1/MAPK8 (Figure 6a).',
     )
     add_pair_sub(
         'Co-exposure creates competing PK and PD directions: Phenobarbital-induced CYP metabolism may accelerate pyrethroid clearance while GABA-A enhancement counteracts pyrethroid-driven neuronal hyperexcitability (a protective or antagonistic direction), though altered metabolite timing could shift toxicity with dose.',
@@ -555,7 +564,7 @@ def main():
     add_pair_card(
         doc,
         'Pair 2 \u2014 Zeta-Cypermethrin + Carbamazepine (Mood Stabilizer/Anticonvulsant x Pyrethroid; KEGG Rank #3 / CTD #1):',
-        f'This pair shares {p2["ctd_human_shared"]} CTD human genes ({p2["kegg_metab_shared"]} metabolism, {p2["kegg_neuro_shared"]} synaptic, {p2["psychiatric_nodes"]} condition-panel: {p2["shared_condition_terms"]}), anchored on the sodium channel SCN1A and hepatic CYP3A4/CYP2B6/CYP2C19/CYP2D6 (Figure 5b).',
+        f'This pair shares {p2["ctd_human_shared"]} CTD human genes ({p2["kegg_metab_shared"]} metabolism, {p2["kegg_neuro_shared"]} synaptic, {p2["psychiatric_nodes"]} condition-panel: {p2["shared_condition_terms"]}), anchored on the sodium channel SCN1A and hepatic CYP3A4/CYP2B6/CYP2C19/CYP2D6 (Figure 6b).',
     )
     add_pair_sub(
         'Direct PD channel opposition pairs with time-dependent PK shifts: Zeta-Cypermethrin prolongs VGSC opening whereas Carbamazepine stabilizes inactivated VGSCs to suppress repetitive firing (Soderlund, 2012).',
@@ -569,7 +578,7 @@ def main():
     add_pair_card(
         doc,
         'Pair 3 \u2014 Deltamethrin + Fluoxetine (SSRI x Pyrethroid; KEGG Rank #5):',
-        f'The pair shares {p3["ctd_human_shared"]} CTD human genes ({p3["kegg_metab_shared"]} metabolism, {p3["kegg_neuro_shared"]} synaptic, {p3["psychiatric_nodes"]} condition-panel: {p3["shared_condition_terms"]}), centered on hepatic CYP2D6/CYP2C19/CYP3A4 and synaptic SLC6A3/CASP3/BCL2 (Figure 5c).',
+        f'The pair shares {p3["ctd_human_shared"]} CTD human genes ({p3["kegg_metab_shared"]} metabolism, {p3["kegg_neuro_shared"]} synaptic, {p3["psychiatric_nodes"]} condition-panel: {p3["shared_condition_terms"]}), centered on hepatic CYP2D6/CYP2C19/CYP3A4 and synaptic SLC6A3/CASP3/BCL2 (Figure 6c).',
     )
     add_pair_sub(
         'Conditional PK inhibition is the primary hypothesis: because Fluoxetine (an SSRI antidepressant) inhibits CYP2D6 and CYP2C19 (DailyMed fluoxetine label, 2026; Harvey & Preskorn, 2001), co-exposure could slow Deltamethrin clearance and elevate internal exposure if those enzymes substantially clear Deltamethrin.',
@@ -583,7 +592,7 @@ def main():
     add_pair_card(
         doc,
         'Pair 4 \u2014 Diazepam + Flumazenil (INCB Antidote Control; Competitive Antagonism):',
-        f'The control shares {p4["ctd_human_shared"]} CTD human genes ({p4["kegg_neuro_shared"]} synaptic: GABRB3 and GABRG2; {p4["psychiatric_nodes"]} condition-panel; Figure 5d), backed by nanomolar GABA-A binding (Ki 6.60 nM vs 0.60 nM).',
+        f'The control shares {p4["ctd_human_shared"]} CTD human genes ({p4["kegg_neuro_shared"]} synaptic: GABRB3 and GABRG2; {p4["psychiatric_nodes"]} condition-panel; Figure 6d), backed by nanomolar GABA-A binding (Ki 6.60 nM vs 0.60 nM).',
     )
     add_pair_sub(
         'Direct competitive PD antagonism at the benzodiazepine site explains why Flumazenil reverses Diazepam sedation (Skielboe et al., 1989).',
@@ -599,31 +608,31 @@ def main():
     body(doc, 'Section 3 identified shared genes between each insecticide and drug, but shared gene names alone do not show whether their proteins physically interact in the body, whether they are expressed in the relevant adult organs, or whether specific patients carry higher drug-response risks. Section 4 checks these three practical questions step by step: first examining protein complexes and brain/liver tissue expression (Section 4.1), and then evaluating human pharmacogenomic variants and clinical-trial records (Section 4.2).')
 
     heading(doc, '4.1. Protein interaction networks and tissue expression', 2)
-    body(doc, f'Figure 6 compares STRING v12.5 protein-protein interaction (PPI) evidence (a) beside adult human brain and liver baseline RNA expression from Expression Atlas E-MTAB-513 (b). The six tested protein pairs are drawn directly from our four candidate pairs: GABA-A receptor subunits (GABRA1-GABRB2 and GABRA1-GABRG2; Pairs 1 and 4) serve as known physical complexes, whereas hepatic CYP partners (CYP3A4-POR and CYP2C19-CYP3A4; Pairs 1-3) and shared signalling genes (AKT1-BCL2; Pairs 2 and 3) test whether pathway overlap reflects stable physical binding. STRING full functional scores integrate channels such as co-expression and text mining, whereas the physical subnetwork focuses on shared protein complexes; neither score is a direct binding probability.')
+    body(doc, f'Figure 7 compares STRING v12.5 protein-protein interaction (PPI) evidence (a) beside adult human brain and liver baseline RNA expression from Expression Atlas E-MTAB-513 (b). The six tested protein pairs are drawn directly from our four candidate pairs: GABA-A receptor subunits (GABRA1-GABRB2 and GABRA1-GABRG2; Pairs 1 and 4) serve as known physical complexes, whereas hepatic CYP partners (CYP3A4-POR and CYP2C19-CYP3A4; Pairs 1-3) and shared signalling genes (AKT1-BCL2; Pairs 2 and 3) test whether pathway overlap reflects stable physical binding. STRING full functional scores integrate channels such as co-expression and text mining, whereas the physical subnetwork focuses on shared protein complexes; neither score is a direct binding probability.')
 
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig4_string_and_expression.png"),
-        'Figure 6. (a) STRING functional and physical scores. A connecting line is drawn only when both scores are available; missing physical scores are labelled without a point. CYP3A4-POR falls from 0.979 to 0.597. (b) Adult brain and liver RNA expression in E-MTAB-513. The log10(TPM + 1) transformation compresses large values and retains zero; bar heights are transformed values, not raw TPM.',
+        'Figure 7. (a) STRING functional and physical scores. A connecting line is drawn only when both scores are available; missing physical scores are labelled without a point. CYP3A4-POR falls from 0.979 to 0.597. (b) Adult brain and liver RNA expression in E-MTAB-513. The log10(TPM + 1) transformation compresses large values and retains zero; bar heights are transformed values, not raw TPM.',
         width=Inches(6.35),
     )
 
-    body(doc, f'In Figure 6a, the true GABA-A receptor subunit complexes (GABRA1-GABRB2 and GABRA1-GABRG2) retain scores >= 0.99 in both networks. By contrast, CYP3A4-POR (where POR supplies electrons to CYP3A4) falls from 0.979 to 0.597, below the 0.700 cutoff, and CYP2C19-CYP3A4 and AKT1-BCL2 were not returned by the physical subnetwork query and are labelled without plotted physical points. Thus, the CYP and signalling links in Pairs 1-3 reflect shared pathway or transient catalytic context rather than stable physical binding.')
-    body(doc, f'In Figure 6b, baseline RNA sequencing (RNA-seq) measures unperturbed tissue abundance as normalized TPM. Selected synaptic targets show higher recorded expression in adult brain (GABRA1 45.0, GABRB2 27.0, SCN2A 18.0, SCN1A 14.0 TPM; liver 0.0), while CYP2D6 is higher in liver (20.0 versus 0.2 TPM). These patterns distinguish neural from hepatic context, though RNA abundance alone does not demonstrate enzyme activity or complete absence from other tissues.')
+    body(doc, f'In Figure 7a, the true GABA-A receptor subunit complexes (GABRA1-GABRB2 and GABRA1-GABRG2) retain scores >= 0.99 in both networks. By contrast, CYP3A4-POR (where POR supplies electrons to CYP3A4) falls from 0.979 to 0.597, below the 0.700 cutoff, and CYP2C19-CYP3A4 and AKT1-BCL2 were not returned by the physical subnetwork query and are labelled without plotted physical points. Thus, the CYP and signalling links in Pairs 1-3 reflect shared pathway or transient catalytic context rather than stable physical binding.')
+    body(doc, f'In Figure 7b, baseline RNA sequencing (RNA-seq) measures unperturbed tissue abundance as normalized TPM. Selected synaptic targets show higher recorded expression in adult brain (GABRA1 45.0, GABRB2 27.0, SCN2A 18.0, SCN1A 14.0 TPM; liver 0.0), while CYP2D6 is higher in liver (20.0 versus 0.2 TPM). These patterns distinguish neural from hepatic context, though RNA abundance alone does not demonstrate enzyme activity or complete absence from other tissues.')
     body(doc, f'For peripheral psychiatric context, GEO GSE251778 compares whole-blood gene expression in major depressive disorder (MDD). Its top retained differentially expressed gene, meaning a gene whose expression differs between groups, is {geo_top["gene_symbol"]} (log2FC = {float(geo_top["log2fc"]):.3f}; padj = {float(geo_top["padj"]):.2e}). A negative log2 fold change indicates lower expression in the study contrast, and padj is the p-value adjusted for testing many genes. This blood-based result complements the psychiatric context without demonstrating the same change in adult brain tissue.')
 
     heading(doc, '4.2. Genetic differences in drug response and human study records', 2)
-    body(doc, f'Pharmacogenomics (PGx) studies how genetic differences affect drug response, and ClinPGx assigns ordinal evidence levels (Level 1A to Level 3) rather than quantitative effect-size ratios. Figure 7 compares ClinPGx annotation coverage (a) alongside registered ClinicalTrials.gov study counts (b) across all seven compounds.')
+    body(doc, f'Pharmacogenomics (PGx) studies how genetic differences affect drug response, and ClinPGx assigns ordinal evidence levels (Level 1A to Level 3) rather than quantitative effect-size ratios. Figure 8 compares ClinPGx annotation coverage (a) alongside registered ClinicalTrials.gov study counts (b) across all seven compounds.')
 
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig5_pgx_and_trials_audit.png"),
-        'Figure 7. (a) ClinPGx annotation counts and evidence levels. (b) Registered study counts on a logarithmic axis: equal distances represent equal ratios. Zero studies are labelled without a point because zero cannot be placed on a log axis. Counts include search hits; verified interventions and exclusions are distinguished in Table 5.',
+        'Figure 8. (a) ClinPGx annotation counts and evidence levels. (b) Registered study counts on a logarithmic axis: equal distances represent equal ratios. Zero studies are labelled without a point because zero cannot be placed on a log axis. Counts include search hits; verified interventions and exclusions are distinguished in Table 5.',
         width=Inches(6.35),
     )
 
-    body(doc, f'In Figure 7a and Table 5, Carbamazepine has 11 annotations, including HLA-B*15:02 Level 1A for severe skin reactions (Stevens-Johnson syndrome/toxic epidermal necrolysis, SJS/TEN; Phillips et al., 2018) and SCN1A rs3812718 Level 2B. HLA-B*15:02 names an allele, and rs3812718 identifies a variant; the skin-reaction annotation concerns an additional drug risk separate from adult seizure. Fluoxetine (CYP2D6), Diazepam (CYP2C19) and Phenobarbital (HLA-B*51:01) carry Level 3 annotations showing drug-level genetic context rather than direct pesticide or mixture susceptibility, and drug-induced phenoconversion can also shift enzyme activity beyond genotype predictions.')
-    body(doc, f'In Figure 7b and Table 5, we audited actual study interventions in ClinicalTrials.gov rather than treating raw text-search counts as exposure evidence. Deltamethrin hits NCT07004257 (urolithiasis/tributyrin) and NCT04230161 (chlorfenapyr net) were excluded as text matches without a verified Deltamethrin intervention. NCT07838701 uses indoor residual spraying with Deltamethrin for dengue vector-control rather than therapeutic dosing or mixture neurotoxicity, and no results were posted in the extracted record. Registration counts therefore summarize study availability rather than demonstrated safety or efficacy.')
+    body(doc, f'In Figure 8a and Table 5, Carbamazepine has 11 annotations, including HLA-B*15:02 Level 1A for severe skin reactions (Stevens-Johnson syndrome/toxic epidermal necrolysis, SJS/TEN; Phillips et al., 2018) and SCN1A rs3812718 Level 2B. HLA-B*15:02 names an allele, and rs3812718 identifies a variant; the skin-reaction annotation concerns an additional drug risk separate from adult seizure. Fluoxetine (CYP2D6), Diazepam (CYP2C19) and Phenobarbital (HLA-B*51:01) carry Level 3 annotations showing drug-level genetic context rather than direct pesticide or mixture susceptibility, and drug-induced phenoconversion can also shift enzyme activity beyond genotype predictions.')
+    body(doc, f'In Figure 8b and Table 5, we audited actual study interventions in ClinicalTrials.gov rather than treating raw text-search counts as exposure evidence. Deltamethrin hits NCT07004257 (urolithiasis/tributyrin) and NCT04230161 (chlorfenapyr net) were excluded as text matches without a verified Deltamethrin intervention. NCT07838701 uses indoor residual spraying with Deltamethrin for dengue vector-control rather than therapeutic dosing or mixture neurotoxicity, and no results were posted in the extracted record. Thus, ClinicalTrials.gov confirms extensive human clinical testing for all five CNS and antidote drugs in their target neurological and psychiatric indications (Table 5), while active-arm auditing prevents raw Deltamethrin text hits from being mistaken for human mixture-safety data and pinpoints co-exposure as an unstudied clinical gap.')
 
     table_title(doc, "Table 5. Per-compound summary of ClinPGx pharmacogenomic variants and ClinicalTrials.gov active-arm audit (all 7 compounds; full underlying records in Table 1 DB extracts).")
     t5_rows = [
@@ -699,14 +708,14 @@ def main():
             "Treating STRING CYP3A4–POR (0.979) as direct binding",
             "Physical subnetwork score fell to 0.597 (< 0.700 high-confidence cutoff)",
             "STRING default combines 7 association channels, not direct binding alone",
-            "Queried functional & physical subnetworks in parallel and visualized drops in Figure 6a",
+            "Queried functional & physical subnetworks in parallel and visualized drops in Figure 7a",
         ],
         [
             "7",
             "Stacking overlapping gene layers and reading CTD cache keys",
             "Early scripts read mapping keys instead of curated disease names and summed overlapping layers into inflated totals",
             "Keep overlapping evidence layers non-additive and validate semantic labels against raw caches",
-            "Restored 20 curated CTD condition-gene rows and switched to grouped layer counts (Figure 3a) plus per-pair gene maps (Figure 5)",
+            "Restored 20 curated CTD condition-gene rows and switched to grouped layer counts (Figure 3a) plus per-pair gene maps (Figure 6)",
         ],
     ]
     add_table(
