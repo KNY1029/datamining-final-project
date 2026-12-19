@@ -105,15 +105,39 @@ def main():
     clause_h = [h for h in headings if re.search(r"^\d+(\.\d+)?\.\s+(How|Why|What)\b|\bwhy they were\b", h, re.I)]
     gate(9, "All H1/H2 headings are concise noun phrases", not clause_h and len(headings) >= 12, f"headings={len(headings)}, clauses={clause_h}")
 
-    # Gate 10: Top-level Section 6. References present (NOT buried as 5.2)
-    has_sec6 = any(h.startswith("6. References") for h in headings)
+    # Gate 10: Required section hierarchy (1.1, 1.2, 2.1, 3.1, 4.1, 4.2, 5.1, 6. References) & numbered 1..N references
+    req_secs = ["1.1.", "1.2.", "2.1.", "3.1.", "4.1.", "4.2.", "5.1."]
+    missing_secs = [s for s in req_secs if not any(h.startswith(s) for h in headings)]
+    has_sec6 = any(h.startswith("6.") and "reference" in h.lower() for h in headings)
     has_sec52 = any(h.startswith("5.2.") for h in headings)
     has_sig = any("Significance and limitations" in h for h in headings)
-    gate(10, "Top-level '6. References' and '5.1. Significance and limitations'", has_sec6 and not has_sec52 and has_sig, f"sec6={has_sec6}, sec52={has_sec52}, sig={has_sig}")
+    ref_start = next((i for i, p in enumerate(paras) if p.text.strip().startswith("6.") and "reference" in p.text.lower()), None)
+    ref_paras = [p.text.strip() for p in paras[ref_start + 1:]] if ref_start is not None else []
+    numbered_refs = [t for t in ref_paras if re.match(r"^\d+\.\s+", t)]
+    has_bracket_tags = bool(re.search(r"\[(DB|LIT)-\d+\]", all_text))
+    ok10 = (not missing_secs) and has_sec6 and (not has_sec52) and has_sig and len(numbered_refs) >= 20 and (not has_bracket_tags)
+    gate(10, "Required sections (1.1-6. References) & numbered refs (no [DB/LIT] tags)", ok10,
+         f"missing_secs={missing_secs}, sec6={has_sec6}, sec52={has_sec52}, sig={has_sig}, refs={len(numbered_refs)}, bracket_tags={has_bracket_tags}")
 
-    # Gate 11: Exactly 6 tables, all <= 6 columns
+    # Gate 11: Exactly 6 tables, all <= 6 columns, matching required structural schema (no hardcoded result values)
     col_counts = [len(t.columns) for t in doc.tables]
-    gate(11, "Exactly 6 tables, all <= 6 columns", len(doc.tables) == 6 and all(c <= 6 for c in col_counts), f"tables={len(doc.tables)}, cols={col_counts}")
+    schema_issues = []
+    if len(doc.tables) == 6:
+        t_hdrs = [[c.text.strip().lower() for c in t.rows[0].cells] for t in doc.tables]
+        t_rows = [len(t.rows) - 1 for t in doc.tables]
+        if not (any("retrieved" in h for h in t_hdrs[0]) and t_rows[0] >= 12):
+            schema_issues.append(f"T1(needs Retrieved col & >=12 rows, got {t_hdrs[0]}, rows={t_rows[0]})")
+        if not (any("pubchem" in h or "chembl" in h or "cas" in h for h in t_hdrs[1]) and any("ilincs" in h for h in t_hdrs[1]) and t_rows[1] == 7):
+            schema_issues.append(f"T2(needs IDs+iLINCS & 7 rows, got {t_hdrs[1]}, rows={t_rows[1]})")
+        if not (any("link" in h or "edge" in h for h in t_hdrs[2]) and t_rows[2] >= 10):
+            schema_issues.append(f"T3(needs 10 core Link/Edge rows, got {t_hdrs[2]}, rows={t_rows[2]})")
+        if not (any("counter" in h or "gap" in h for h in t_hdrs[3]) and t_rows[3] == 4):
+            schema_issues.append(f"T4(needs Counter-Evidence/Gap & 4 pair rows, got {t_hdrs[3]}, rows={t_rows[3]})")
+        if not (any("clinpgx" in h or "pgx" in h for h in t_hdrs[4]) and any("nct" in h or "trial" in h for h in t_hdrs[4]) and t_rows[4] == 7):
+            schema_issues.append(f"T5(needs PGx+Trials & 7 rows, got {t_hdrs[4]}, rows={t_rows[4]})")
+        if not (any("lesson" in h for h in t_hdrs[5]) and len(t_hdrs[5]) >= 5 and t_rows[5] >= 9):
+            schema_issues.append(f"T6(needs 5 cols incl. Lesson Learned & >=9 rows, got {t_hdrs[5]}, rows={t_rows[5]})")
+    gate(11, "Exactly 6 tables (<=6 cols) matching required structural schema", len(doc.tables) == 6 and all(c <= 6 for c in col_counts) and not schema_issues, f"tables={len(doc.tables)}, cols={col_counts}, schema_issues={schema_issues}")
 
     # Gate 12: Clean academic table styling (#E8EAED header, #FFFFFF body, tblHeader, explicit cell padding, <=8.5pt body, Col 0 bold)
     bad_tbl_style = []
@@ -142,10 +166,18 @@ def main():
     missing_caps = [f"Table {n}" for n in range(1, 7) if not any(t.startswith(f"Table {n}.") for t in tbl_titles)]
     gate(13, "All 6 tables have descriptive Table 1-6 captions", not missing_caps, f"missing={missing_caps}")
 
-    # Gate 14: All 8 figures embedded with 8 italic non-bold captions
+    # Gate 14: All 8 figures embedded with 8 descriptive non-bold captions ((a)/(b) for Figs 1, 3, 7, 8)
     fig_cap_paras = [p for p in paras if re.match(r"^Figure\s+\d+\.", p.text.strip())]
     bold_fig_caps = [p.text[:30] for p in fig_cap_paras if any(r.bold for r in p.runs if r.text.strip())]
-    gate(14, "All 8 figures embedded with 8 non-bold captions", len(doc.inline_shapes) == 8 and len(fig_cap_paras) == 8 and not bold_fig_caps, f"imgs={len(doc.inline_shapes)}, caps={len(fig_cap_paras)}, bold_caps={bold_fig_caps}")
+    short_caps = [p.text[:25] for p in fig_cap_paras if len(p.text.strip()) < 85]
+    missing_ab = []
+    for fn in (1, 3, 7, 8):
+        matched = [p.text for p in fig_cap_paras if p.text.strip().startswith(f"Figure {fn}.")]
+        if not matched or "(a)" not in matched[0] or "(b)" not in matched[0]:
+            missing_ab.append(f"Figure {fn}")
+    ok14 = len(doc.inline_shapes) == 8 and len(fig_cap_paras) == 8 and not bold_fig_caps and not short_caps and not missing_ab
+    gate(14, "All 8 figures embedded with 8 descriptive non-bold (a)/(b) captions", ok14,
+         f"imgs={len(doc.inline_shapes)}, caps={len(fig_cap_paras)}, bold={bold_fig_caps}, short={short_caps}, missing_ab={missing_ab}")
 
     # Gate 15: Full compound names included on first Pair mention
     req_pair_names = [
@@ -162,12 +194,25 @@ def main():
     missing_defs = [d for d in req_defs if d.lower() not in full_prose.lower()]
     gate(16, "Key technical terms & Schedule IV defined on first use", not missing_defs, f"missing={missing_defs}")
 
-    # Gate 17: All 4 Pair cards & 5.1 cards have bold lead-in ONLY (never all-bold body paragraphs)
-    pair_cards = [p for p in paras if re.match(r"^Pair\s+[1-4]\b", p.text.strip()) and p.runs and p.runs[0].bold]
+    # Gate 17: All 4 Pair cards (3 short paragraphs each, bold lead-in ONLY) & 5.1 cards (bold lead-in ONLY)
+    pair_card_idxs = [i for i, p in enumerate(paras) if re.match(r"^Pair\s+[1-4]\b", p.text.strip()) and p.runs and p.runs[0].bold]
     bad_pair_bold = [
-        p.text[:35] for p in pair_cards
-        if not any((not r.bold) and r.text.strip() for r in p.runs[1:])
+        paras[i].text[:35] for i in pair_card_idxs
+        if not any((not r.bold) and r.text.strip() for r in paras[i].runs[1:])
     ]
+    bad_pair_split = []
+    for k, idx in enumerate(pair_card_idxs):
+        follow = 0
+        j = idx + 1
+        while j < len(paras):
+            tj = paras[j].text.strip()
+            if j in pair_card_idxs or re.match(r"^\d+(\.\d+)?\.\s+", tj) or paras[j].style.name.startswith("Heading") or re.match(r"^(Table|Figure)\s+\d+\.", tj):
+                break
+            if tj:
+                follow += 1
+            j += 1
+        if follow < 2:
+            bad_pair_split.append(f"Pair {k+1}(paras={1+follow})")
     sec51_cards = [
         p for p in paras
         if any(p.text.strip().startswith(pfx) for pfx in ("Significance and candidate", "Absence of direct mixture", "Biological context boundaries"))
@@ -176,8 +221,9 @@ def main():
         p.text[:35] for p in sec51_cards
         if not (p.runs and p.runs[0].bold and any((not r.bold) and r.text.strip() for r in p.runs[1:]))
     ]
-    uniform_bold = len(pair_cards) == 4 and not bad_pair_bold and not bad_51_bold
-    gate(17, "All 4 Pair cards & 5.1 cards have bold lead-in ONLY (non-bold body)", uniform_bold, f"cards={len(pair_cards)}, bad_pair={bad_pair_bold}, bad_51={bad_51_bold}")
+    uniform_bold = len(pair_card_idxs) == 4 and not bad_pair_bold and not bad_pair_split and not bad_51_bold
+    gate(17, "All 4 Pair cards (3 paras each, bold lead-in ONLY) & 5.1 cards", uniform_bold,
+         f"cards={len(pair_card_idxs)}, bad_pair={bad_pair_bold}, bad_split={bad_pair_split}, bad_51={bad_51_bold}")
 
     # Gate 18: verify_evidence.py PASS
     r18 = subprocess.run([sys.executable, str(EXP_DIR / "verify_evidence.py")], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
