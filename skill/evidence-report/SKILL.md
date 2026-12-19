@@ -162,7 +162,7 @@ The exact table and figure architecture below describes the current submission d
 
 ## 5.2. Typography, Table Styling & Pagination Rules
 - **Body font & margins**: `Calibri 11pt` fixed across all narrative paragraphs and pair cards — explicitly set `Pt(11.0)` on BOTH the Word `Normal` style AND every body run so font size never drifts across PCs (line spacing `1.12`), `0.65"` page margins on all sides (`7.20"` content width), centered page-number footer.
-- **Headings**: Dark charcoal (`#1A1A1A` Title `15.5pt` bold; `#1A1A1A` H1 `13.5pt` bold with thin `#D1D5DB` bottom border; `#2D3748` H2 `10.8pt` bold). Never use bright blue headings.
+- **Headings**: Dark charcoal (`#1A1A1A` Title `15.5pt` bold; `#1A1A1A` H1 `13.5pt` bold with thin `#D1D5DB` bottom border; `#2D3748` H2 `10.8pt` bold). Never use bright blue headings. Write every section and subsection heading as a concise **noun phrase** (never full sentences or conversational clauses like `"How..."`, `"Why..."`, or `"What..."`).
 - **Tables (Clean Academic / Non-AI Look)**:
   - The current submission design uses **6 compact, non-redundant tables** — every table MUST have **<= 6 columns**. Cite supporting literature in relevant prose and the numbered reference list; do not duplicate it in a separate literature table. In an independent reproduction, equivalent displays are acceptable when they preserve the same analytical information.
   - **Never duplicate data already plotted in figures** (no separate tables for Step 1 Top 10 already in Figure 1, STRING scores already in Figure 6a, E-MTAB-513 TPM already in Figure 6b, or raw unrelated GEO MDD gene dumps).

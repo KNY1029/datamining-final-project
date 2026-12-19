@@ -391,7 +391,7 @@ def main():
         alignments=[None, None, WD_ALIGN_PARAGRAPH.RIGHT, WD_ALIGN_PARAGRAPH.CENTER, None],
     )
 
-    heading(doc, '1.1. How the candidate pairs were selected', 2)
+    heading(doc, '1.1. Candidate pair selection', 2)
     body(doc, f'We began with 8 insecticides and 15 CNS/INCB drugs, giving 120 pairs. CTD curators review chemical-gene records against published studies. Quetiapine had 0 matching human gene records in the screening extract, so we excluded it and retained an 8 x 14 matrix. A shared gene is recorded for both members of a pair. A pathway is a set of genes or proteins involved in a biological process.')
     body(doc, f'For reproducible, pathway-level candidate screening, we used official KEGG gene sets for drug metabolism (hsa00980, hsa00982, hsa00983; 126 genes) and signalling between nerve cells (hsa04724 to hsa04728; 330 genes). For each pair, we counted shared CTD genes in each group and added the two counts as the KEGG screening score. This score sums pathway-gene matches across the two sets, and a gene belonging to both sets contributes to each count. Figure 1 shows the resulting 8 x 14 score matrix and the top-ranked pairs under our three-step selection rule.')
 
@@ -464,7 +464,7 @@ def main():
         font_size=Pt(8.0),
     )
 
-    heading(doc, '2.1. Three core mechanistic axes and why they were selected', 2)
+    heading(doc, '2.1. Three core mechanistic axes and selection rationale', 2)
     body(doc, f'We organized our mechanistic evaluation around three core axes: adult seizure (AOP 10), voltage-gated sodium channels (AOP 442), and hepatic CYP metabolism (KEGG/Reactome). An Adverse Outcome Pathway (AOP) connects an initial molecular change—the molecular initiating event (MIE)—through key events (KEs) to an adverse outcome (AO). Sodium-channel and GABA-A signalling govern nerve excitation and inhibition, while liver metabolism governs chemical clearance and internal exposure. The {n_aop_obs} extracted AOP-Wiki events provide pathway context for these three axes.')
     add_pair_card(doc, 'Adult seizure (AOP 10).', f'GABA-A receptors help reduce nerve-cell excitation. AOP 10 starts with picrotoxin-site binding (MIE 667), which reduces this inhibition and can lead to seizure (AO 613). Diazepam and Flumazenil act at a different, benzodiazepine binding site. Their affinities in Table 2 therefore do not show that they trigger MIE 667. Their known sedation-reversal relationship is a separate control (Skielboe et al., 1989; Wang et al., 2021); Reactome R-HSA-977443 describes GABA receptor activation.')
     add_pair_card(doc, 'Sodium channels (AOP 442).', f"Voltage-gated sodium channels (VGSCs) help carry electrical signals in nerves. Pyrethroids alter channel opening (Soderlund, 2012). AOP 442 links VGSC binding during development to decreased cognitive function (AO 402); because this report focuses on adult seizure, its early channel events are used only as mechanistic context and no developmental cognitive effect is inferred. CTD associates the selected pair with SCN1A, while Carbamazepine's extracted ChEMBL assay measures SCN9A, a different channel subtype. Reactome R-HSA-5576891 describes channel function.")
@@ -512,7 +512,7 @@ def main():
         font_size=Pt(8.0),
     )
 
-    heading(doc, '3.1. What each pair suggests', 2)
+    heading(doc, '3.1. Pair-by-pair mechanistic hypotheses', 2)
     body(doc, 'Figure 5 maps the exact shared pathway, condition-panel, and ClinPGx genes across all four pairs, highlighting multi-layer hubs ahead of the pair-by-pair interpretation below.')
 
     add_figure(
@@ -534,7 +534,7 @@ def main():
     heading(doc, '4. Protein relationships, tissue expression and individual differences', 1)
     body(doc, 'Section 4 evaluates how far the gene-level hypotheses from Section 3 are supported by human protein-complex, tissue-expression, pharmacogenomic, and clinical-trial evidence, and where unverified gaps begin.')
 
-    heading(doc, '4.1. What protein networks and tissue expression can tell us', 2)
+    heading(doc, '4.1. Protein interaction networks and tissue expression', 2)
     body(doc, f'Figure 6 compares STRING v12.5 protein-protein interaction (PPI) evidence (a) beside adult human brain and liver baseline RNA expression from Expression Atlas E-MTAB-513 (b). The six tested protein pairs are drawn directly from our four candidate pairs: GABA-A receptor subunits (GABRA1-GABRB2 and GABRA1-GABRG2; Pairs 1 and 4) serve as known physical complexes, whereas hepatic CYP partners (CYP3A4-POR and CYP2C19-CYP3A4; Pairs 1-3) and shared signalling genes (AKT1-BCL2; Pairs 2 and 3) test whether pathway overlap reflects stable physical binding. STRING full functional scores integrate channels such as co-expression and text mining, whereas the physical subnetwork focuses on shared protein complexes; neither score is a direct binding probability.')
 
     add_figure(
