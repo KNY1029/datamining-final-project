@@ -2,7 +2,7 @@
 PubChem + INCB,Standard chemical IDs (CID/InChIKey/SMILES) & INCB control schedule,7,0,2026-12-17,REST API + INCB schedule,7,data/compounds_identity.csv
 ChEMBL,Quantitative human target bioactivity (IC50/Ki/EC50; AC50 separate),41,2,2026-12-17,REST API (Homo sapiens),43,data/chembl_bioactivity.csv
 CTD (Chemical-Gene),Curated human chemical-gene interactions (120-pair screen),3650,0,"2026-09-21, 2026-12-19",2026-09-21 / 2026-12-19,3650,data/ctd_chemical_genes.csv
-CTD (Neuro/Psychiatric Conditions),Curated human gene links for the archived neuro/psychiatric condition panel,20,0,2026-11-13,Curated human disease,20,data/ctd_psychiatric_genes.csv
+CTD (Neuro/Psychiatric Conditions),Curated human gene links for the CTD neuro/psychiatric condition panel,20,0,2026-11-13,Curated human disease,20,data/ctd_psychiatric_genes.csv
 AOP-Wiki,Causal MIE -> KE -> AO chains (AOP 10 seizure; AOP 442 VGSC),13,1,2026-12-17,HTML parse (Human/Mammal),14,data/aopwiki_pathways.csv
 Expression Atlas + GEO,Adult brain/liver baseline TPM (E-MTAB-513) & MDD DEGs (GSE251778),38,0,"2026-10-07, 2026-11-13",Human RNA-seq (Adult/Blood),38,data/expression_context.csv
 iLINCS (L1000),Human cell transcriptomic signatures & MoA/target bridge queries,111,3,"2026-12-17, 2026-12-19",REST API (Human lines),114,data/ilincs_signatures.csv

@@ -151,7 +151,11 @@ ins_order = sorted(ins_totals.keys(), key=lambda x: ins_totals[x], reverse=True)
 drg_order = sorted(drg_totals.keys(), key=lambda x: drg_totals[x], reverse=True)
 mat = np.array([[pair_val.get((ins, drg), 0) for drg in drg_order] for ins in ins_order])
 
-im = ax_hm.imshow(mat, cmap="PuBu", aspect="auto", vmin=0, vmax=19)
+from matplotlib.colors import ListedColormap
+pubu_base = plt.get_cmap("PuBu")
+hm_colors = ["#FFFFFF"] + [pubu_base(x) for x in np.linspace(0.14, 0.95, 19)]
+cmap_hm = ListedColormap(hm_colors)
+im = ax_hm.imshow(mat, cmap=cmap_hm, aspect="auto", vmin=-0.5, vmax=19.5)
 ax_hm.spines["top"].set_visible(True); ax_hm.spines["right"].set_visible(True)
 ins_short = [x.replace("Zeta-Cypermethrin", "Zeta-Cyp.").replace("Lambda-cyhalothrin", "Lambda-Cyh.").replace("Piperonyl butoxide (PBO)", "PBO") for x in ins_order]
 drg_short = [x.replace("Carbamazepine", "Carbamaz.").replace("Phenobarbital", "Phenobarb.").replace("Amitriptyline", "Amitript.").replace("Fluoxetine", "Fluoxet.") for x in drg_order]
@@ -179,7 +183,7 @@ for i, ins in enumerate(ins_order):
         if is_sel:
             ax_hm.add_patch(Rectangle((j - 0.48, i - 0.48), 0.96, 0.96, fill=False, ec=OI_GREEN, lw=2.0, zorder=5))
 
-cbar = fig.colorbar(im, ax=ax_hm, fraction=0.036, pad=0.02)
+cbar = fig.colorbar(im, ax=ax_hm, fraction=0.036, pad=0.02, ticks=[0, 5, 10, 15, 19])
 cbar.ax.tick_params(labelsize=6.6)
 cbar.set_label("Official KEGG shared genes", fontsize=6.8)
 
@@ -245,7 +249,7 @@ db_specs = [
     ("PubChem + INCB", "Standard chemical IDs (CID/InChIKey/SMILES) & INCB control schedule", ident, "REST API + INCB schedule", "data/compounds_identity.csv"),
     ("ChEMBL", "Quantitative human target bioactivity (IC50/Ki/EC50; AC50 separate)", chembl, "REST API (Homo sapiens)", "data/chembl_bioactivity.csv"),
     ("CTD (Chemical-Gene)", "Curated human chemical-gene interactions (120-pair screen)", ctd_chem, "2026-09-21 / 2026-12-19", "data/ctd_chemical_genes.csv"),
-    ("CTD (Neuro/Psychiatric Conditions)", "Curated human gene links for the archived neuro/psychiatric condition panel", ctd_psych, "Curated human disease", "data/ctd_psychiatric_genes.csv"),
+    ("CTD (Neuro/Psychiatric Conditions)", "Curated human gene links for the CTD neuro/psychiatric condition panel", ctd_psych, "Curated human disease", "data/ctd_psychiatric_genes.csv"),
     ("AOP-Wiki", "Causal MIE -> KE -> AO chains (AOP 10 seizure; AOP 442 VGSC)", aop, "HTML parse (Human/Mammal)", "data/aopwiki_pathways.csv"),
     ("Expression Atlas + GEO", "Adult brain/liver baseline TPM (E-MTAB-513) & MDD DEGs (GSE251778)", expr, "Human RNA-seq (Adult/Blood)", "data/expression_context.csv"),
     ("iLINCS (L1000)", "Human cell transcriptomic signatures & MoA/target bridge queries", ilincs, "REST API (Human lines)", "data/ilincs_signatures.csv"),
@@ -594,7 +598,7 @@ pub_arrow(ax, 11.75, 2.4, 13.05, 1.85, "PA ID / Gene", False, OI_ORANGE, -0.22)
 ax.add_patch(FancyBboxPatch((0.25, -0.48), 16.2, 0.72, boxstyle="round,pad=0.03,rounding_size=0.10",
                             fc="#F8FAFC", ec="#CBD5E1", lw=0.9, zorder=2))
 ax.text(8.35, -0.12,
-        "Example: Carbamazepine (CID 2554): CTD / ClinPGx link SCN1A; archived ChEMBL assay measures SCN9A, not SCN1A.",
+        "Example: Carbamazepine (CID 2554): CTD / ClinPGx link SCN1A; extracted ChEMBL assay measures SCN9A, not SCN1A.",
         ha="center", va="center", fontsize=6.5, color=OI_DARK, zorder=3)
 
 ax.legend(handles=[
@@ -816,9 +820,14 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.6), layout="constrained")
 
 pgx_order = ["Carbamazepine", "Phenobarbital", "Fluoxetine", "Diazepam", "Flumazenil", "Zeta-Cypermethrin", "Deltamethrin"]
 pgx_counts = [sum(1 for r in clinpgx if r["compound"]==c and r["evidence_status"]=="OBSERVED") for c in pgx_order]
-pgx_colors = [OI_ORANGE if c=="Carbamazepine" else (OI_BLUE if cnt>0 else "#D1D5DB") for c, cnt in zip(pgx_order, pgx_counts)]
+pgx_colors = [OI_ORANGE if c=="Carbamazepine" else ("#E5C98B" if cnt>0 else "#D1D5DB") for c, cnt in zip(pgx_order, pgx_counts)]
 yy1 = np.arange(len(pgx_order))[::-1]
-ax1.barh(yy1, pgx_counts, color=pgx_colors, height=0.58)
+ax1.barh(yy1, pgx_counts, color=pgx_colors, height=0.58,
+         edgecolor=[OI_DARK if c=="Carbamazepine" else "none" for c in pgx_order], linewidth=0.6)
+ax1.legend(handles=[
+    Patch(fc=OI_ORANGE, ec=OI_DARK, lw=0.6, label="Level 1A–2B present"),
+    Patch(fc="#E5C98B", label="Level 3 only"),
+], loc="lower right", fontsize=6.6, frameon=True, facecolor="white", edgecolor="#D1D5DB")
 ax1.set_yticks(yy1); ax1.set_yticklabels([c.replace("Zeta-Cypermethrin","Zeta-Cyp.") for c in pgx_order], fontsize=7.8)
 ax1.set_xlabel("ClinPGx Clinical Annotations (Level 1A-3)")
 ax1.set_title("(a) ClinPGx Inter-Individual Variant Evidence", loc="left", fontsize=9.2)
@@ -840,7 +849,7 @@ for c in pgx_order:
     ct_counts.append(matches[0] if matches else 0)
 positive = np.array(ct_counts) > 0
 ax2.scatter(np.array(ct_counts)[positive], yy1[positive],
-            color=[OI_BLUE if v > 20 else OI_ORANGE for v in np.array(ct_counts)[positive]], s=48)
+            color=[OI_BLUE if v > 20 else "#6B7280" for v in np.array(ct_counts)[positive]], s=48)
 ax2.set_xscale("log")
 ax2.set_yticks(yy1); ax2.set_yticklabels([c.replace("Zeta-Cypermethrin","Zeta-Cyp.") for c in pgx_order], fontsize=7.8)
 ax2.set_xlabel("Registered Human Studies (log scale)")
