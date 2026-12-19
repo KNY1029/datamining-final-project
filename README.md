@@ -9,7 +9,7 @@ Reproducible final project repository for Data Mining (2026-2). This project int
 | `data/` | Standardized DB extracts (CSV with `db_name`, `record_id`, `source_url`, `retrieved`, `species`, `evidence_status`), consolidated literature/FDA label table, & collection scripts | `collect_1_chem_pathway.py`, `collect_2_omics_clinical.py`, `collect_ilincs_live.py`, 15 curated CSVs (including `external_literature_evidence.csv`) |
 | `experiment/` | Cross-DB network integration, shared-node metrics, `matplotlib` figures (`fig1_`–`fig8_`), automated 20-point audit gate, and attempt log | `build_analysis.py`, `audit_report_quality.py`, `verify_evidence.py`, `check_numbers.py`, `7 table_*.csv` + `expanded_network_stats.csv`, `8 fig1_*.png–fig8_*.png`, `attempt_log.md` |
 | `skill/` | Primary reproduction skill and 4 bundled companion skills for `Solar Pro 4` / coding agents | `skill/evidence-report/SKILL.md` + bundled `scientific-visualization`, `scientific-writing`, `humanizer`, `docx` |
-| `report/` | Reproducible English final report (`13 pages`, `<= 20 pages`, `11pt` body) & build script | `build_report.py`, `report.docx`, `report.pdf` |
+| `report/` | Reproducible English final report (`16 pages`, `<= 20 pages`, `11pt` body) & build script | `build_report.py`, `report.docx`, `report.pdf` |
 
 ## Candidate Pairs Evaluated
 1. **Zeta-Cypermethrin + Phenobarbital** (INCB Green List x Type II Pyrethroid; Official KEGG Rank #1)
@@ -29,7 +29,7 @@ python experiment/audit_report_quality.py # Runs all 20 automated quality, forma
 
 ## Reproducibility Settings & Agent Instructions (for Omx / Solar Pro 4)
 - **Recommended Model**: `solar-pro4` (`upstage/solar-pro4`)
-- **Required Reasoning Effort for the planned Omx run**: `max`
+- **Required Reasoning Effort for the planned Omx run**: `high`
 - **Context Window**: `max`
 
 > **Grader Reproducibility Prompt**:

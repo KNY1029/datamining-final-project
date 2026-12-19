@@ -97,6 +97,7 @@ def main():
         "evidence ledger", "strict endpoint", "search-for-signature",
         "class ppt", "from class slides", "assignment rubric", "a2/b3/g2", "a5/b3/g2",
         "clinicalpgx.org", "top 12 genes", "per-pair roles:",
+        "six core edges", "not arbitrary", "same column 1 compound order",
     ]
     found_banned = [b for b in banned if b.lower() in all_text.lower()]
     if re.search(r"\b\d+(?:\.\d+)?\s*uM\b", all_text):
@@ -134,6 +135,12 @@ def main():
         arrows.append("Hallucination:GEO-confirms-CTD-panel(0-gene-overlap)")
     if re.search(r"left column of Figure 4", full_prose, re.I):
         arrows.append("Misread:Fig4-metabolic/synaptic-are-vertical-in-Col2")
+    if "SCN1A–SCN2A" not in full_prose and "SCN1A-SCN2A" not in full_prose:
+        arrows.append("Missing-SCN1A-SCN2A-in-Sec4.1-Fig7a-discussion")
+    if len(doc.tables) >= 3:
+        t3_txt = " ".join(c.text for r in doc.tables[2].rows[1:] for c in r.cells)
+        if "CYP3A4 → POR" in t3_txt or "CYP3A4 -> POR" in t3_txt:
+            arrows.append("Table3-E09-use-bidirectional-CYP3A4↔POR")
     gate(8, "Zero inline '->', unspaced ';', or table cross-reference / fact slips", not arrows, f"found={arrows[:5]}")
 
     # Gate 09: All H1/H2 headings are concise noun phrases (no How/Why/What clauses)
@@ -202,10 +209,11 @@ def main():
             bad_tbl_style.append((ti, hdr_fills, body_fills, has_tblhdr, f"cantSplit={all_cantsplit}", f"pad={has_pad}", f"col0_bold={col0_bold}", f"fs={body_fs}"))
     gate(12, "Academic table styling (#E8EAED header, #FFFFFF body, tblHeader, cantSplit, padding, 8pt, Col0 bold)", not bad_tbl_style, f"issues={bad_tbl_style}")
 
-    # Gate 13: All 6 tables have clean descriptive Table 1..6 captions
+    # Gate 13: All 6 tables have clean descriptive Table 1..6 captions (no repetitive file-path parentheticals)
     tbl_titles = [p.text.strip() for p in paras if re.match(r"^Table\s+\d+\.", p.text.strip())]
     missing_caps = [f"Table {n}" for n in range(1, 7) if not any(t.startswith(f"Table {n}.") for t in tbl_titles)]
-    gate(13, "All 6 tables have descriptive Table 1-6 captions", not missing_caps, f"missing={missing_caps}")
+    dirty_caps = [t[:30] for t in tbl_titles if re.search(r"\.csv|attempt_log\.md|full source:", t, re.I)]
+    gate(13, "All 6 tables have clean descriptive Table 1-6 captions (no file paths)", not missing_caps and not dirty_caps, f"missing={missing_caps}, dirty={dirty_caps}")
 
     # Gate 14: All 8 figures embedded with 8 descriptive non-bold captions ((a)/(b) for Figs 1, 3, 7, 8), no consecutive figures, Fig 2 after Sec 2
     fig_cap_paras = [p for p in paras if re.match(r"^Figure\s+\d+\.", p.text.strip())]
@@ -223,12 +231,15 @@ def main():
         if not between:
             consec_figs.append(f"{paras[a_i].text[:8]}->{paras[b_i].text[:8]}")
     sec2_idx = next((i for i, p in enumerate(paras) if p.text.strip().startswith("2. ")), None)
+    sec3_idx = next((i for i, p in enumerate(paras) if p.text.strip().startswith("3. ")), None)
     fig2_idx = next((i for i, p in enumerate(paras) if p.text.strip().startswith("Figure 2.")), None)
+    tbl3_idx = next((i for i, p in enumerate(paras) if p.text.strip().startswith("Table 3.")), None)
     fig2_misplaced = (sec2_idx is not None and fig2_idx is not None and fig2_idx < sec2_idx)
+    tbl3_misplaced = (sec3_idx is not None and tbl3_idx is not None and tbl3_idx < sec3_idx)
     ok14 = (len(doc.inline_shapes) == 8 and len(fig_cap_paras) == 8 and not bold_fig_caps
-            and not short_caps and not missing_ab and not consec_figs and not fig2_misplaced)
+            and not short_caps and not missing_ab and not consec_figs and not fig2_misplaced and not tbl3_misplaced)
     gate(14, "All 8 figures with descriptive non-bold (a)/(b) captions & proper placement", ok14,
-         f"imgs={len(doc.inline_shapes)}, caps={len(fig_cap_paras)}, bold={bold_fig_caps}, short={short_caps}, missing_ab={missing_ab}, consec={consec_figs}, fig2_before_sec2={fig2_misplaced}")
+         f"imgs={len(doc.inline_shapes)}, caps={len(fig_cap_paras)}, bold={bold_fig_caps}, short={short_caps}, missing_ab={missing_ab}, consec={consec_figs}, fig2_before_sec2={fig2_misplaced}, tbl3_before_sec3={tbl3_misplaced}")
 
     # Gate 15: Full compound names included on first Pair mention
     req_pair_names = [

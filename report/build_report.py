@@ -6,6 +6,7 @@ Follows SKILL.md evidence-report guidelines for formatting and content.
 
 import csv
 import os
+import re
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor, Emu
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -435,7 +436,7 @@ add_body_para(doc,
     'but the distinct-drug rule selects only the first occurrence. Pair 2 (Zeta-Cypermethrin + Carbamazepine) ranks #3 with KEGG score 16 '
     '(7 + 9) and the highest CTD overlap of any pair at 59 shared genes; Carbamazepine also appears at rank 4 with Deltamethrin (KEGG 16, '
     'CTD 32). Pair 3 (Deltamethrin + Fluoxetine) ranks #5 with KEGG score 15 (6 + 9) and 15 CTD shared genes; Fluoxetine also appears at '
-    'rank 8 with Zeta-Cypermethrin (KEGG 12, CTD 18) but is skipped.')
+    'rank 8 with Zeta-Cypermethrin (KEGG 12, CTD 18) but is skipped: the 3-pair selection closed at rank #5, and this pair is additionally excluded by its lower KEGG score (12 < 15) combined with the duplicate-drug rule, since Fluoxetine is already selected in Pair 3.')
 
 add_body_para(doc,
     'Pair 4 (Diazepam + Flumazenil) is a calibration benchmark added outside the insecticide × drug matrix. Skielboe et al. (1989, '
@@ -458,7 +459,7 @@ add_body_para(doc,
     '2 AC50 records, with GABA-A α5/β3/γ2 Ki = 0.60 nM. Its CYP AC50 values are reported separately and are not pooled with GABA-A Ki.')
 
 # Table 2
-add_table_title(doc, 'Table 2. Compound identity and activity summary (representative subset; full source: experiment/table_compound_summary.csv, data/compounds_identity.csv, data/chembl_bioactivity.csv).')
+add_table_title(doc, 'Table 2. Compound identity and activity summary.')
 col_widths_t3 = [1.02, 1.45, 1.30, 0.76, 1.57, 1.00]
 table3_doc = doc.add_table(rows=1, cols=6)
 table3_doc.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -469,8 +470,12 @@ add_table_header_row(table3_doc,
 for row_data in table_compound:
     # Format iLINCS
     ilincs = row_data['ilincs_l1000']
+    compound = row_data['compound']
     if 'NO_MATCH' in ilincs:
-        ilincs_fmt = '0 (No DB entry)'
+        if compound == 'Phenobarbital':
+            ilincs_fmt = '0 (No exact match)'
+        else:
+            ilincs_fmt = '0 (No DB entry)'
     elif 'hits' in ilincs and 'cell lines' in ilincs:
         # Parse "49 hits (29 cell lines)"
         parts = ilincs.split(' hits (')
@@ -496,7 +501,9 @@ add_body_para(doc,
     'on insect sodium channels. Second, iLINCS L1000 signature coverage is patchy: Carbamazepine, Fluoxetine, Diazepam, and Flumazenil have '
     'exact-name LIB_5 signatures (49, 33, 11, and 15 hits respectively across multiple cell lines), while Zeta-Cypermethrin, Deltamethrin, '
     'and Phenobarbital return NO_MATCH for exact-compound LIB_5 queries. The Phenobarbital query originally returned a synonym match (Primidone) '
-    'that was excluded after compound-name verification. These gaps are recorded in Table 2 and visualized in Figure 3b.')
+    'that was excluded after compound-name verification. Table 1 reports 111 observed iLINCS rows, which equal 108 exact single-compound hits '
+    '(49 + 33 + 11 + 15) plus 3 MoA/target bridge queries (Propafenone, Thiocolchicoside, Nevirapine) used to fill gaps where direct '
+    'L1000 signatures were not returned. These gaps are recorded in Table 2 and visualized in Figure 3b.')
 
 # ============================================================
 # SECTION 2: LINKING RECORDS ACROSS DATABASES
@@ -530,57 +537,32 @@ add_body_para(doc,
     'and ClinPGx record Carbamazepine–SCN1A associations (ClinPGx Level 2B variant rs3812718), while ChEMBL assays target SCN9A (VGSC IC50 = '
     '22.0 µM). These are different sodium channel subunits and must not be conflated.')
 
-# Table 4: Evidence edges (Table 3 in spec)
-add_table_title(doc, 'Table 3. Ten representative core mechanistic links across compound, target, AOP, and clinical/PGx layers (representative subset; full source: experiment/table_3_evidence_edges.csv).')
-col_widths_t4 = [0.45, 1.45, 0.88, 2.22, 1.38, 0.72]
-table4_doc = doc.add_table(rows=1, cols=6)
-table4_doc.alignment = WD_TABLE_ALIGNMENT.CENTER
-table4_doc.autofit = False
-add_table_header_row(table4_doc,
-    ['Edge', 'Linked Nodes', 'Link Type', 'Recorded Relationship / Interpretation Limit', 'DB & Record ID', 'Species'],
-    col_widths_t4)
-for row_data in table3:
-    edge_type = row_data['edge_type']
-    if 'SOLID' in edge_type:
-        link_type = 'Solid (Observed)'
-    else:
-        link_type = 'Dashed (Inferred)'
-    add_table_body_row(table4_doc, 0,
-        [row_data['edge_id'], row_data['source_node'] + ' → ' + row_data['target_node'],
-         link_type, row_data['relation'], row_data['db_name'] + ' | ' + row_data['record_id'],
-         row_data['species']],
-        col_widths_t4)
-
-add_body_para(doc, '')  # spacer
-
 # Section 2.1
 add_heading(doc, '2.1. Three core mechanistic axes and selection rationale', level=1)
 
 add_body_para(doc,
-    'Three mechanistic axes anchor the analysis. The Adverse Outcome Pathway (AOP) Wiki archive contains 14 events (13 observed, 1 excluded draft), from which '
+    'Three mechanistic axes anchor the analysis. The Adverse Outcome Pathway (AOP) Wiki archive contains 14 AOP events, from which '
     'two adult pathways are selected: AOP 10 (adult epileptic seizure, MIE 667 through KEs 64, 669, 682, 616 to AO 613) and AOP 442 '
     '(voltage-gated sodium channel disruption, MIE 1353). The third axis is hepatic cytochrome P450 metabolism drawn from KEGG drug-metabolism '
     'pathways (hsa00980, hsa00982, hsa00983) and Reactome catalytic reactions (R-HSA-76494 for CYP3A4–POR reductase coupling, R-HSA-211948 '
-    'and R-HSA-211897 for CYP3A4 substrates, R-HSA-977443 for GABA-A receptor activation, R-HSA-5576891 for cardiac/VGSC conduction, '
-    'R-HSA-112315 for synaptic transmission). These axes are not arbitrary: the KEGG screening concentrated its largest shared-gene overlaps '
-    'in CYP2B6, CYP2C9, CYP2C19, CYP2D6, and CYP3A4, and the VGSC target SCN1A appears as a shared node for both Carbamazepine (CTD/ClinPGx) '
-    'and pyrethroids (literature-based).')
+    'and R-HSA-211897 for CYP3A4 substrates). GABA-A receptor activation is annotated by R-HSA-977443, cardiac and VGSC conduction by '
+    'R-HSA-5576891, and synaptic transmission by R-HSA-112315. This selection is empirically grounded: the KEGG screening concentrated its largest '
+    'shared-gene overlaps in CYP2B6, CYP2C9, CYP2C19, CYP2D6, and CYP3A4, and the VGSC target SCN1A appears as a shared node for both '
+    'Carbamazepine (CTD/ClinPGx) and pyrethroids (literature-based).')
 
 add_topic_card(doc, 'Adult seizure (AOP 10). ',
     'AOP 10 provides an OECD-endorsed adult seizure adverse-outcome context for the GABAergic compounds in this study. Diazepam and Flumazenil '
     'act at the GABA-A benzodiazepine site (GABRG2 subunit, CTD and ChEMBL observed), and Phenobarbital is a positive allosteric modulator at '
-    'GABA-A receptors. However, benzodiazepine-site pharmacology does not establish initiation at the picrotoxin site (MIE 667); the precise '
-    'molecular initiating event for AOP 10 remains under-specified for these compounds. This distinction matters because Flumazenil competitively '
-    'displaces Diazepam at the benzodiazepine site but cannot block high-micromolar Diazepam effects via low-affinity sites (Wang et al., 2021, '
-    'PMID:35008465).')
+    'GABA-A receptors. Benzodiazepine-site pharmacology does not establish initiation at the picrotoxin site (MIE 667); the precise molecular '
+    'initiating event for AOP 10 remains under-specified for these compounds.')
 
 add_topic_card(doc, 'Sodium channels (AOP 442). ',
     'AOP 442 anchors the primary molecular target established for Type II pyrethroid neurotoxicity: voltage-gated sodium channels (VGSCs) where '
     'pyrethroids prolong channel opening with secondary calcium and chloride effects (Soderlund, 2012, PMID:21710279). Carbamazepine also acts '
     'on VGSCs; its ChEMBL assay targets SCN9A (IC50 = 22.0 µM), and CTD/ClinPGx record SCN1A associations, but as a channel blocker rather than '
     'a prolonger. The opposing gating effects mean that the net direction of pyrethroid-plus-anticonvulsant interaction cannot be predicted from '
-    'shared target identity alone. Note: AOP 442\'s downstream adverse outcome AO 402 (decreased cognitive function) is developmental and is '
-    'excluded from adult seizure interpretation; draft AOP 646 is not cited.')
+    'shared target identity alone. AOP 442\'s downstream adverse outcome AO 402 (decreased cognitive function) is developmental and is excluded '
+    'from adult seizure interpretation.')
 
 add_topic_card(doc, 'Liver metabolism (KEGG and Reactome). ',
     'The hepatic CYP metabolism axis was selected empirically because the CTD × KEGG screen concentrated its largest shared-gene overlaps in '
@@ -615,7 +597,8 @@ add_figure(doc,
     6.30,
     'Figure 3. (a) Grouped horizontal bars per pair showing shared evidence layers: Deep Navy (KEGG Metabolism), Terracotta (KEGG Synaptic), '
     'Dusty Plum (shared CTD condition genes), Warm Ochre (ClinPGx union genes). Bars are grouped, never stacked or summed. (b) Seven-compound '
-    '× six-database coverage matrix: pale teal for >0 counts, neutral gray labeled "0" for gaps. Source: experiment/build_analysis.py from '
+    '× six-database coverage matrix: pale teal for >0 counts, neutral gray labeled "0" for gaps. (b) Trials shows audited representative active-arm '
+    'records (sum = 9, matching Table 1); total registered study counts appear in Figure 8b and Table 5. Source: experiment/build_analysis.py from '
     'data/ctd_chemical_genes.csv, data/kegg_pathways.csv, data/ctd_psychiatric_genes.csv, data/clinpgx_variants.csv, data/compounds_identity.csv, '
     'data/chembl_bioactivity.csv, data/ilincs_signatures.csv, data/clinicaltrials_studies.csv.')
 
@@ -628,6 +611,43 @@ add_body_para(doc,
     'matters for Pair 3 (Deltamethrin + Fluoxetine): if Fluoxetine inhibits CYP2D6 and CYP2C19, the metabolic nodes in Column 2 may reflect delayed pyrethroid '
     'clearance, while the synaptic nodes in the same column capture any direct neurotransmitter effects.')
 
+add_body_para(doc,
+    'Table 3 lists the 10 representative core mechanistic links — the complete 10-edge list from which Figure 4 draws its compact four-column diagram. '
+    'Each edge is tagged Solid (observed, from a named database) or Dashed (inferred AOP link), and the E09 CYP3A4–POR pair is written bidirectionally '
+    '(CYP3A4 ↔ POR) because POR supplies electrons to CYP3A4 rather than acting as a one-way downstream target. This table and Figure 4 should be read '
+    'together: Table 3 gives the complete 10-edge list with database provenance, and Figure 4 renders those same 10 edges as the readability-focused core '
+    'network.')
+
+# Table 3: Evidence edges
+add_table_title(doc, 'Table 3. Ten representative core mechanistic links across compound, target, AOP, and clinical/PGx layers.')
+col_widths_t4 = [0.45, 1.45, 0.88, 2.22, 1.38, 0.72]
+table4_doc = doc.add_table(rows=1, cols=6)
+table4_doc.alignment = WD_TABLE_ALIGNMENT.CENTER
+table4_doc.autofit = False
+add_table_header_row(table4_doc,
+    ['Edge', 'Linked Nodes', 'Link Type', 'Recorded Relationship / Interpretation Limit', 'DB & Record ID', 'Species'],
+    col_widths_t4)
+for row_data in table3:
+    edge_id = row_data['edge_id']
+    src = row_data['source_node']
+    tgt = row_data['target_node']
+    if edge_id == 'E09':
+        linked = f"{src} ↔ {tgt}"
+    else:
+        linked = f"{src} → {tgt}"
+    edge_type = row_data['edge_type']
+    if 'SOLID' in edge_type:
+        link_type = 'Solid (Observed)'
+    else:
+        link_type = 'Dashed (Inferred)'
+    add_table_body_row(table4_doc, 0,
+        [edge_id, linked, link_type, row_data['relation'],
+         row_data['db_name'] + ' | ' + row_data['record_id'],
+         row_data['species']],
+        col_widths_t4)
+
+add_body_para(doc, '')  # spacer
+
 # Figure 4
 add_figure(doc,
     os.path.join(EXPERIMENT_DIR, 'fig4_core_network.png'),
@@ -638,25 +658,28 @@ add_figure(doc,
 
 
 add_body_para(doc,
-    'Figure 5 expands the same four-column architecture to all annotated pathway, condition, and PGx genes: 23 plotted genes (22 shared KEGG/condition genes '
-    'plus 1 drug-only PGx gene) with 77 CTD edges. The 57 non-pathway CTD shared genes are omitted for legibility; see experiment/expanded_network_stats.csv for '
-    'exact counts. This expanded view shows the full convergence scale behind the 10-edge core network: CYP2D6, CYP2C19, CYP2C9, CYP2B6, and CYP3A4 recur across '
-    'multiple pairs as metabolic hubs, while GABRB3, GABRG2, SCN1A, and SLC6A3 anchor the synaptic/neurotransmission layer. The drug-only ClinPGx gene '
-    'HLA-B (Warm Ochre with asterisk) appears only for Carbamazepine (Level 1A, SJS/TEN risk) and Phenobarbital (Level 3), reflecting carbamazepine- and phenobarbital-specific pharmacogenomic context.')
+    'Figure 4 is the 10-edge core summary: it renders the representative mechanistic links from Table 3 as a compact four-column diagram '
+    '(Compounds, Shared Targets/CYPs, AOP Events, Clinical/PGx Context). Figure 5 expands the same architecture to all annotated pathway, '
+    'condition, and PGx genes — 23 plotted genes (22 shared KEGG/condition genes plus 1 drug-only PGx gene) with all 77 CTD edges plotted — '
+    'while omitting only the 57 unannotated non-pathway CTD shared genes for legibility (exact counts from experiment/expanded_network_stats.csv). '
+    'This expanded view reveals the full convergence scale behind the 10-edge core: CYP2D6, CYP2C19, CYP2C9, CYP2B6, and CYP3A4 recur across '
+    'multiple pairs as metabolic hubs, while GABRB3, GABRG2, SCN1A, and SLC6A3 anchor the synaptic/neurotransmission layer. The drug-only ClinPGx '
+    'gene HLA-B (Warm Ochre with asterisk) appears only for Carbamazepine (Level 1A, SJS/TEN risk) and Phenobarbital (Level 3), reflecting '
+    'carbamazepine- and phenobarbital-specific pharmacogenomic context.')
 
 # Figure 5
 add_figure(doc,
     os.path.join(EXPERIMENT_DIR, 'fig5_expanded_network.png'),
     6.45,
     'Figure 5. Expanded four-column network showing all annotated pathway, condition, and PGx genes (23 plotted genes: 22 shared KEGG/condition '
-    'genes plus 1 drug-only PGx gene) with 77 CTD edges plotted. The 57 non-pathway CTD shared genes are omitted for legibility — see '
-    'experiment/expanded_network_stats.csv for exact counts. Color cues: Deep Navy (KEGG Metabolism), Terracotta (KEGG Synaptic), Dusty Plum '
-    'border (CTD Condition), Warm Ochre with asterisk (drug-only ClinPGx genes). Same column 1 compound order and palette as Figure 4. '
+    'genes plus 1 drug-only PGx gene) with 77 CTD edges plotted — the full expanded view behind the 10-edge core network in Figure 4, not a duplicate. '
+    'The 57 non-pathway CTD shared genes are omitted for legibility only (exact counts in experiment/expanded_network_stats.csv). Color cues: Deep Navy '
+    '(KEGG Metabolism), Terracotta (KEGG Synaptic), Dusty Plum border (CTD Condition), Warm Ochre with asterisk (drug-only ClinPGx genes). '
     'Source: experiment/build_analysis.py from data/ctd_chemical_genes.csv, data/kegg_pathways.csv, data/ctd_psychiatric_genes.csv, '
     'data/clinpgx_variants.csv; counts from experiment/expanded_network_stats.csv.')
 
 # Table 5: Pair convergence (Table 4 in spec)
-add_table_title(doc, 'Table 4. Four-pair synthesis of dynamically computed convergence metrics, interaction class, and counter-evidence (full source: experiment/table_2_pair_convergence.csv).')
+add_table_title(doc, 'Table 4. Four-pair synthesis of convergence metrics, interaction class, and counter-evidence.')
 col_widths_t5 = [1.22, 0.95, 1.08, 1.15, 1.05, 1.65]
 table5_doc = doc.add_table(rows=1, cols=6)
 table5_doc.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -668,6 +691,16 @@ for row_data in table2:
     pair_id = row_data['pair_id']
     compounds = f"{row_data['compound_a']} + {row_data['compound_b']}"
     role = row_data['role']
+    role_fmt = re.sub(r'\bx\b', '×', role)
+    # Restructure: move trailing (Rank ...) to ; Rank ... inside the table cell parens
+    rm = re.search(r'^(.+?)\s*\(([^()]*\b(?:Rank|rank)\b[^()]*)\)\s*$', role_fmt)
+    if rm:
+        descriptive = rm.group(1).rstrip()
+        rank_content = rm.group(2).strip()
+        if descriptive:
+            role_fmt = f'{descriptive}; {rank_content}'
+        else:
+            role_fmt = f'{rank_content}'
     kegg_sum = int(row_data['kegg_metab_shared']) + int(row_data['kegg_neuro_shared'])
     kegg_ctd = f"KEGG {row_data['kegg_metab_shared']}+{row_data['kegg_neuro_shared']}={kegg_sum}; CTD {row_data['ctd_human_shared']}"
     # Shared condition context: count + genes from table_2_pair_convergence.csv
@@ -694,7 +727,7 @@ for row_data in table2:
     interaction = row_data['interaction_class']
     counter = row_data['counter_evidence_and_gap']
     add_table_body_row(table5_doc, 0,
-        [f"{pair_id}: {compounds} ({role})", kegg_ctd, pgx_context, aop_anchor, interaction, counter],
+        [f"{pair_id}: {compounds} ({role_fmt})", kegg_ctd, pgx_context, aop_anchor, interaction, counter],
         col_widths_t5)
 
 add_body_para(doc, '')  # spacer
@@ -714,7 +747,9 @@ add_figure(doc,
     'Figure 6. 2×2 Upset/OncoPrint-style gene-by-layer dot matrix for Pairs 1–4. Columns: Deep Navy (KEGG Metabolism), Terracotta (KEGG '
     'Synaptic), Dusty Plum (shared CTD Condition genes), Warm Ochre (ClinPGx union genes). Filled circles = shared CTD genes; ochre diamonds '
     'below dashed divider = drug-only PGx genes (HLA-B, CYP2C19); horizontal charcoal connectors = multi-layer hubs. Right-side tags show '
-    'condition annotations (ADHD, Parkinson, etc.) and ClinPGx ordinal levels (L1A, L2B, L3). Legend box inside Panel (d) lower area. '
+    'condition annotations (ADHD, Parkinson, etc.) and ClinPGx ordinal levels (L1A, L2B, L3); these abbreviate representative CTD conditions — '
+    'full condition and gene details for each pair appear in the pair discussion below (including Alzheimer disease where supported by CTD). Legend box '
+    'inside Panel (d) lower area. '
     'Source: experiment/build_analysis.py intersecting data/ctd_chemical_genes.csv with data/kegg_pathways.csv, data/ctd_psychiatric_genes.csv, '
     'and data/clinpgx_variants.csv per pair.')
 
@@ -727,54 +762,56 @@ add_topic_card(doc, 'Pair 1, Zeta-Cypermethrin + Phenobarbital: ',
 add_body_para(doc,
     'As a working hypothesis, Phenobarbital induction of CYP2B6 and CYP3A4 via human PXR activation (Li et al., 2019, PMID:31436536; FDA '
     'DailyMed label) could theoretically accelerate pyrethroid clearance, while its GABA-A positive allosteric modulation (Loscher and Rogawski, '
-    '2012, DOI:10.1111/epi.12025) suppresses seizures, the opposite of pyrethroid neurotoxicity. The net effect on seizure risk would depend on '
-    'the relative timing and doses of induction versus receptor modulation.')
+    '2012, DOI:10.1111/epi.12025) suppresses seizures, the opposite of pyrethroid neurotoxicity.')
 
 add_body_para(doc,
-    'Two rodent analogue studies with generic cypermethrin (not Zeta-Cypermethrin) provide contextual evidence: Phenobarbital pretreatment '
-    'protected isolated rat hepatocytes against generic cypermethrin cytotoxicity (El-Tawil and Abdel-Rahman, 2001, PMID:11428908), and '
-    'post-poisoning Phenobarbital treatment improved survival in acute generic cypermethrin poisoning (Salawu et al., 2000, PMID:11003126). '
-    'These are pretreatment and post-exposure designs with the racemic generic form, not co-exposure synergy studies with Zeta-Cypermethrin. '
-    'Zeta-Cypermethrin lacks ClinPGx, iLINCS, and ClinicalTrials human data entirely; the pair\'s psychiatric condition associations (Alzheimer '
-    'disease, Parkinson disease, neurotoxicity syndromes, tremor) are curated CTD gene-to-condition links, not evidence of chemical causation.')
+    'The net effect on seizure risk would depend on the relative timing and doses of induction versus receptor modulation. In a rat hepatocyte study, '
+    'Phenobarbital pretreatment protected isolated rat hepatocytes against generic cypermethrin cytotoxicity (El-Tawil and Abdel-Rahman, 2001, '
+    'PMID:11428908); post-poisoning Phenobarbital treatment improved survival in acute generic cypermethrin poisoning (Salawu et al., 2000, '
+    'PMID:11003126). These are pretreatment and post-exposure designs with the racemic generic form, not co-exposure synergy studies with '
+    'Zeta-Cypermethrin. Zeta-Cypermethrin lacks ClinPGx, iLINCS, and ClinicalTrials human data entirely; the pair\'s psychiatric condition '
+    'associations (Alzheimer disease, Parkinson disease, neurotoxicity syndromes, tremor) are curated CTD gene-to-condition links, not evidence '
+    'of chemical causation.')
 
 # Pair 2 card
-add_topic_card(doc, 'Pair 2, Zeta-Cypermethrin + Carbamazepine: ',
+add_topic_card(doc, 'Pair 2, Zeta-Cypermethrin + Carbamazepine (matrix rank 3): ',
     'This pair has the highest CTD overlap of any selected pair (59 shared genes) and the second-highest KEGG score (16 = 7 metabolism + 9 '
     'synaptic). Both compounds converge on SCN1A: Carbamazepine through CTD and ClinPGx Level 2B variant rs3812718, and Zeta-Cypermethrin '
     'through the VGSC target established in the pyrethroid literature (Soderlund, 2012, PMID:21710279).')
 
 add_body_para(doc,
-    'As a working hypothesis, the opposing gating effects, Carbamazepine blocks VGSC (anticonvulsant), pyrethroids prolong opening, mean the '
-    'net direction depends on dose and induction state. Carbamazepine induces CYP3A4 with auto-induction (FDA DailyMed label), potentially '
-    'affecting pyrethroid metabolism. The ClinPGx profile is the richest of any compound in this study: Carbamazepine has 11 ClinPGx annotations '
-    'including HLA-B*15:02 (Level 1A, SJS/TEN risk, CPIC guideline Phillips et al., 2018, PMID:29392710) and SCN1A rs3812718 (Level 2B). '
-    'Carbamazepine\'s stored ChEMBL assay targets SCN9A (IC50 = 22.0 µM), not SCN1A, and the two sodium channel subunits must not be conflated.')
+    'As a working hypothesis, the opposing gating effects (Carbamazepine blocks VGSC as an anticonvulsant, while pyrethroids prolong channel '
+    'opening) mean the net direction depends on dose and induction state. Carbamazepine induces CYP3A4 with auto-induction (FDA DailyMed label), '
+    'potentially affecting pyrethroid metabolism.')
 
 add_body_para(doc,
-    'This pair includes a verified ClinicalTrials.gov active-arm exemplar for the CNS drug: NCT02707965 (Carbamazepine, Epilepsy). All five CNS/antidote drugs have verified active-arm exemplars (see Table 5); the pyrethroids do not. The '
-    'psychiatric condition associations (Alzheimer disease, neurodevelopmental disorders, neurotoxicity syndromes, Parkinson disease, tremor) '
-    'are curated CTD gene-to-condition links, not evidence of chemical causation.')
+    'This pair includes a verified ClinicalTrials.gov active-arm exemplar for the CNS drug: NCT02707965 (Carbamazepine, Epilepsy). The ClinPGx '
+    'profile is the richest of any compound in this study: Carbamazepine has 11 ClinPGx annotations including HLA-B*15:02 (Level 1A, SJS/TEN risk, '
+    'CPIC guideline Phillips et al., 2018, PMID:29392710) and SCN1A rs3812718 (Level 2B). Carbamazepine\'s stored ChEMBL assay targets SCN9A '
+    '(IC50 = 22.0 µM), not SCN1A, and the two sodium channel subunits must not be conflated. The psychiatric condition associations (Alzheimer '
+    'disease, neurodevelopmental disorders, neurotoxicity syndromes, Parkinson disease, tremor) are curated CTD gene-to-condition links, not '
+    'evidence of chemical causation.')
 
 # Pair 3 card
 add_topic_card(doc, 'Pair 3, Deltamethrin + Fluoxetine: ',
-    'This pair represents the clearest priority for mixture-exposure follow-up among the three selected pairs. Fluoxetine and its metabolite '
-    'norfluoxetine are known inhibitors of CYP2D6 and CYP2C19 (CPIC guideline Bousman et al., 2023, PMID:37032427; FDA DailyMed label; '
-    'clinical probe study Harvey and Preskorn, 2001, PMID:11270912), and Deltamethrin\'s CTD profile includes curated human metabolism '
-    'interactions with CYP2C19 and CYP2D6 (KEGG hsa00982). The shared KEGG gene count is 15 (6 metabolism + 9 synaptic), and the psychiatric '
-    'condition panel includes an ADHD association via SLC6A3, a curated gene-to-condition link, not evidence of chemical causation.')
+    'This pair represents the clearest priority for mixture-exposure follow-up among the three selected pairs. The shared KEGG gene count is '
+    '15 (6 metabolism + 9 synaptic), and the psychiatric condition panel includes an ADHD association via SLC6A3, a curated gene-to-condition '
+    'link, not evidence of chemical causation.')
 
 add_body_para(doc,
     'As a working hypothesis, Fluoxetine-mediated CYP2D6/CYP2C19 inhibition could delay Deltamethrin clearance, potentially prolonging '
-    'pyrethroid exposure. Fluoxetine has 1 ClinPGx annotation (CYP2D6, Level 3 context) and the highest ClinicalTrials.gov registration count '
-    'of any compound in this study (388 trials, with NCT07424781 as a verified active-arm exemplar for MDD). The CPIC guideline for SSRIs '
-    '(Bousman et al., 2023) recommends no genotype-only dosing change for Fluoxetine monotherapy, but the CYP2D6/CYP2C19 inhibition evidence '
-    'comes from the FDA DailyMed label and the Harvey and Preskorn clinical probe study.')
+    'pyrethroid exposure.')
 
 add_body_para(doc,
-    'The key limitation is that no human co-exposure study for Deltamethrin plus Fluoxetine was retrieved; the PK inhibition hypothesis is '
-    'mechanistic and requires direct testing. Deltamethrin also lacks human ChEMBL IC50 data and has zero ClinPGx annotations. The pair\'s '
-    'psychiatric condition associations (Alzheimer disease, ADHD, neurotoxicity syndromes, Parkinson disease, tremor) are curated CTD '
+    'Fluoxetine and its active metabolite norfluoxetine are known inhibitors of CYP2D6 and CYP2C19 (CPIC guideline Bousman et al., 2023, '
+    'PMID:37032427; FDA DailyMed label; clinical probe study Harvey and Preskorn, 2001, PMID:11270912), and Deltamethrin\'s CTD profile '
+    'includes curated human metabolism interactions with CYP2C19 and CYP2D6 (KEGG hsa00982). Fluoxetine has 1 ClinPGx annotation (CYP2D6, '
+    'Level 3 context) and the highest ClinicalTrials.gov registration count of any compound in this study (388 trials, with NCT07424781 as a '
+    'verified active-arm exemplar for MDD). The CPIC guideline for SSRIs (Bousman et al., 2023) recommends no genotype-only dosing change for '
+    'Fluoxetine monotherapy, but the CYP2D6/CYP2C19 inhibition evidence comes from the FDA DailyMed label and the Harvey and Preskorn clinical '
+    'probe study. The key limitation is that no human co-exposure study for Deltamethrin plus Fluoxetine was retrieved; the PK inhibition '
+    'hypothesis is mechanistic and requires direct testing. Deltamethrin also lacks human ChEMBL IC50 data and has zero ClinPGx annotations. '
+    'The pair\'s psychiatric condition associations (Alzheimer disease, ADHD, neurotoxicity syndromes, Parkinson disease, tremor) are curated CTD '
     'gene-to-condition links.')
 
 # Pair 4 card
@@ -810,12 +847,17 @@ add_heading(doc, '4.1. Protein interaction networks and tissue expression', leve
 add_body_para(doc,
     'STRING v12.5 provides two complementary networks for the same gene pairs: a functional network integrating seven association channels '
     '(including text mining and co-expression) and a physical network restricted to experimentally determined protein complexes. Figure 7a is '
-    'a dumbbell plot comparing functional (Deep Navy circles) versus physical (Sage Teal diamonds) scores for six core edges, with a Terracotta '
+    'a dumbbell plot comparing functional (Deep Navy circles) versus physical (Sage Teal diamonds) scores for seven core edges, with a Terracotta '
     'dashed cutoff line at 0.700, the high-confidence threshold. The CYP3A4–POR edge illustrates the interpretation trap: its functional score '
     'is 0.979, but the physical score drops to 0.597, falling below the 0.700 cutoff. This drop is highlighted by a Terracotta connector; the '
-    'physical edge is returned but at 0.597 below the 0.700 cutoff, and two edges are labeled text-only as "Physical: not returned" (CYP2C19-CYP3A4 and AKT1-BCL2). By contrast, GABRA1–GABRG2 maintains a physical score '
-    'of 0.999, and GABRB2–GABRA1 and GABRB2–GABRG2 both exceed 0.97; these physical complexes support the GABA-A receptor benchmark for Pairs 1 '
-    'and 4.')
+    'physical edge is returned but at 0.597 below the 0.700 cutoff, and two edges are labeled text-only as "Physical: not returned" (CYP2C19-CYP3A4 and AKT1-BCL2). GABRA1–GABRG2 maintains a physical score '
+    'of 0.999, GABRB2–GABRA1 and GABRB2–GABRG2 both exceed 0.97, and SCN1A–SCN2A (the voltage-gated sodium channel pair in the STRING network, '
+    'scoring 0.999 functional and 0.991 physical) provides the sodium-channel physical benchmark that anchors the VGSC target context established '
+    'for pyrethroid neurotoxicity and the SCN1A evidence shared by Carbamazepine in Pair 2. SCN1A–SCN2A is a STRING network edge and does not '
+    'imply that SCN2A is a compound-pair hit in any pair; the SCN1A compound-level evidence for Pair 2 comes from CTD and ClinPGx (Level 2B '
+    'variant rs3812718), distinct from the SCN9A assay stored in ChEMBL for Carbamazepine. These sustained physical complexes support the GABA-A '
+    'receptor benchmark for Pairs 1 and 4, while the CYP3A4–POR functional-to-physical drop cautions against reading functional STRING scores as '
+    'direct binding probabilities for the hepatic metabolism axis of Pairs 1–3.')
 
 # Figure 7
 add_figure(doc,
@@ -849,8 +891,9 @@ add_body_para(doc,
     'ClinPGx (clinical pharmacogenomics) provides ordinal evidence-strength tiers: Level 1A (strong), Level 2A, Level 2B, and Level 3 '
     '(preliminary), that describe the strength of genotype-drug response associations, not quantitative effect sizes. Figure 8a shows '
     'ClinPGx annotation counts per compound: Carbamazepine has 11 annotations (the only compound with Level 1A and Level 2B evidence), '
-    'while Phenobarbital, Fluoxetine, and Diazepam each have 1 annotation at Level 3 context, and Zeta-Cypermethrin, Deltamethrin, and '
-    'Flumazenil have zero annotations (labeled "0 (No PGx annotations)" in crimson text with no bar).')
+    'while Phenobarbital, Fluoxetine, and Diazepam each have 1 annotation at Level 3 context. Zeta-Cypermethrin and Deltamethrin have zero '
+    'ClinPGx annotations because no ClinPGx database entry exists for these pyrethroids (labeled "0 (No DB entry)"), whereas Flumazenil has '
+    'a database entry but zero ClinPGx annotations (labeled "0 (No PGx annotations)" in crimson text with no bar).')
 
 # Figure 8
 add_figure(doc,
@@ -859,9 +902,9 @@ add_figure(doc,
     'Figure 8. (a) Horizontal bar chart of ClinPGx OBSERVED annotation counts per compound in unified Ochre hue: solid #C99738 with charcoal edge '
     'for Level 1A–2B present (Carbamazepine, 11 annotations), soft #E5C98B for Level 3 only (Phenobarbital, Fluoxetine, Diazepam, 1 each), '
     'crimson text-only "0" for no annotations (Zeta-Cypermethrin, Deltamethrin, Flumazenil). (b) Log-scale dot plot of ClinicalTrials.gov total '
-    'registered studies per compound: Deep Navy dots for clinical drugs, neutral slate for Deltamethrin raw hit count (13), crimson text-only '
-    '"0 (Clinical gap)" for pyrethroids with no verified active-arm exemplars and no dot on the log axis. Source: data/clinpgx_variants.csv and '
-    'data/clinicaltrials_studies.csv.')
+    'registered studies per compound: Deep Navy dots for the five CNS/antidote drugs, neutral slate for Deltamethrin\'s 13 raw registered-study hits '
+    '(one verified active-arm record, NCT07838701, dengue vector-control spraying), and crimson text-only "0 (Clinical gap)" for Zeta-Cypermethrin '
+    '(zero registered studies, no dot on the log axis). Source: data/clinpgx_variants.csv and data/clinicaltrials_studies.csv.')
 
 add_body_para(doc,
     'The key ClinPGx findings are: Carbamazepine HLA-B*15:02 (Level 1A) confers severe cutaneous adverse reaction (SJS/TEN) risk and is the '
@@ -884,7 +927,7 @@ add_body_para(doc,
     'co-exposure trials for Pairs 1–3 is an evidence gap, not a negative result.')
 
 # Table 6: PGx trials summary (Table 5 in spec)
-add_table_title(doc, 'Table 5. Per-compound ClinPGx and ClinicalTrials.gov audit summary (representative subset; full source: experiment/table_pgx_trials_summary.csv).')
+add_table_title(doc, 'Table 5. Per-compound ClinPGx and ClinicalTrials.gov audit summary.')
 col_widths_t6 = [1.00, 0.88, 1.75, 0.58, 1.87, 1.02]
 table6_doc = doc.add_table(rows=1, cols=6)
 table6_doc.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -894,8 +937,12 @@ add_table_header_row(table6_doc,
     col_widths_t6)
 for row_data in table_pgx:
     clinpgx = row_data['clinpgx_annotations']
+    compound = row_data['compound']
     if 'NO_MATCH' in clinpgx:
-        clinpgx_fmt = '0 (No DB entry)'
+        if compound == 'Flumazenil':
+            clinpgx_fmt = '0 (No PGx annotations)'
+        else:
+            clinpgx_fmt = '0 (No DB entry)'
     else:
         clinpgx_fmt = clinpgx
     add_table_body_row(table6_doc, 0,
@@ -924,7 +971,7 @@ add_body_para(doc,
     'their contents in the scientific body.')
 
 # Table 6: Attempt log
-add_table_title(doc, 'Table 6. Nine project iterations with identified pitfalls, lessons learned, and implemented fixes (summary from experiment/attempt_log.md).')
+add_table_title(doc, 'Table 6. Nine project iterations with identified pitfalls, lessons learned, and implemented fixes.')
 col_widths_t6 = [0.28, 1.42, 1.65, 1.60, 2.15]
 table6_doc = doc.add_table(rows=1, cols=5)
 table6_doc.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -1001,13 +1048,14 @@ add_topic_card(doc, 'Significance and candidate prioritization. ',
     'for hypothesis generation, even though no single database provides definitive mixture-toxicity answers.')
 
 add_topic_card(doc, 'Absence of direct mixture assays and human pyrethroid data. ',
-    'No direct co-exposure response test for the exact selected Pair 1–3 ingredients was retrieved from the databases. The pyrethroids '
-    '(Zeta-Cypermethrin, Deltamethrin) lack human ChEMBL IC50/Ki/EC50/AC50 records, ClinPGx annotations, iLINCS L1000 signatures, and verified '
-    'ClinicalTrials.gov active-arm exemplars; this is a genuine data gap reflecting the insect-targeting focus of pyrethroid research, not a '
-    'retrieval failure. Two rodent analogue studies with generic cypermethrin and Phenobarbital exist (El-Tawil and Abdel-Rahman, 2001; Salawu '
-    'et al., 2000), but these are pretreatment and post-exposure designs with the racemic generic form, not co-exposure synergy studies with '
-    'Zeta-Cypermethrin. The PK inhibition hypothesis for Pair 3 (Deltamethrin + Fluoxetine) is mechanistically plausible, Fluoxetine inhibits '
-    'CYP2D6 and CYP2C19, but remains untested for deltamethrin pharmacokinetics. No confirmed clinical synergy is claimed for any pair.')
+    'No direct co-exposure response test for the exact selected Pair 1–3 ingredients was retrieved from the databases. Zeta-Cypermethrin has zero '
+    'ClinicalTrials.gov registered studies and lacks human ChEMBL IC50/Ki/EC50/AC50 records, ClinPGx annotations, and iLINCS L1000 signatures; '
+    'Deltamethrin returns 13 raw ClinicalTrials.gov hits but has no verified therapeutic or co-exposure active-arm exemplar. Neither pyrethroid '
+    'has therapeutic or co-exposure clinical evidence. This gap reflects the insect-targeting focus of pyrethroid research, not a retrieval failure. '
+    'Two rodent analogue studies with generic cypermethrin and Phenobarbital exist (El-Tawil and Abdel-Rahman, 2001; Salawu et al., 2000), but '
+    'these are pretreatment and post-exposure designs with the racemic generic form, not co-exposure synergy studies with Zeta-Cypermethrin. The PK '
+    'inhibition hypothesis for Pair 3 (Deltamethrin + Fluoxetine) is mechanistically plausible — Fluoxetine inhibits CYP2D6 and CYP2C19 — but '
+    'remains untested for deltamethrin pharmacokinetics. No confirmed clinical synergy is claimed for any pair.')
 
 add_topic_card(doc, 'Biological context boundaries. ',
     'Three context boundaries constrain interpretation. First, AOP 442\'s downstream adverse outcome AO 402 (decreased cognitive function) is '
@@ -1036,9 +1084,9 @@ references = [
     'Harvey AT, Preskorn SH (2001). Fluoxetine pharmacokinetics and effect on CYP2C19 in young and elderly volunteers. Journal of Clinical Psychopharmacology. PMID:11270912. DOI:10.1097/00004714-200104000-00007.',
     'El-Tawil OS, Abdel-Rahman MS (2001). The role of enzyme induction and inhibition on cypermethrin hepatotoxicity. Pharmacological Research. PMID:11428908. DOI:10.1006/phrs.2001.0826.',
     'Salawu OA, Iyaniwura TT, Adaudi AO (2000). Effects of anticonvulsants on acute cypermethrin poisoning in mice and rats. Veterinary and Human Toxicology. PMID:11003126.',
-    'FDA DailyMed (2026). Phenobarbital Tablet Prescribing Information. SETID:40ca1ac5-5228-4430-815f-7be6af6c2833. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=40ca1ac5-5228-4430-815f-7be6af6c2833.',
-    'FDA DailyMed (2026). Carbamazepine Extended-Release Tablets Prescribing Information. SETID:20cd4276-afb1-43e5-abb3-e2af7f8a71dd. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=20cd4276-afb1-43e5-abb3-e2af7f8a71dd.',
-    'FDA DailyMed (2026). Fluoxetine Capsules Prescribing Information. SETID:97960730-432e-4e94-bb4e-62a3157270a8. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97960730-432e-4e94-bb4e-62a3157270a8.',
+    'FDA DailyMed (2026). Phenobarbital Tablet Prescribing Information. SETID:40ca1ac5-5228-4430-815f-7be6af6c2833. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=40ca1ac5-5228-4430-815f-7be6af6c2833. Retrieved 2026-12-19.',
+    'FDA DailyMed (2026). Carbamazepine Extended-Release Tablets Prescribing Information. SETID:20cd4276-afb1-43e5-abb3-e2af7f8a71dd. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=20cd4276-afb1-43e5-abb3-e2af7f8a71dd. Retrieved 2026-12-19.',
+    'FDA DailyMed (2026). Fluoxetine Capsules Prescribing Information. SETID:97960730-432e-4e94-bb4e-62a3157270a8. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97960730-432e-4e94-bb4e-62a3157270a8. Retrieved 2026-12-19.',
 ]
 
 # Database references
@@ -1054,7 +1102,7 @@ db_refs = [
     'Reactome (R-HSA-76494, R-HSA-211948, R-HSA-211897, R-HSA-977443, R-HSA-5576891, R-HSA-112315). https://reactome.org/. Retrieved 2026-12-17.',
     'ClinPGx (Clinical Pharmacogenomics). https://www.clinpgx.org/. Retrieved 2026-12-17.',
     'ClinicalTrials.gov. https://clinicaltrials.gov/. Retrieved 2026-12-17.',
-    'INCB (International Narcotics Control Board). Schedule IV controlled substance list. Cross-checked with PubChem.',
+    'INCB (International Narcotics Control Board). Green List of psychotropic substances under international control (2026 official PDF). https://www.incb.org/incb/uploads/documents/Psychotropics/forms/greenlist/2026/2510307E.pdf. Accessed 2026-12-20. Compound schedules cross-checked against PubChem (accessed 2026-12-17).',
 ]
 
 for i, ref in enumerate(references, 1):
