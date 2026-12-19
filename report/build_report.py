@@ -532,7 +532,7 @@ def main():
 
     # ===================== Section 4 =====================
     heading(doc, '4. Protein relationships, tissue expression and individual differences', 1)
-    body(doc, 'Section 4 evaluates how far the gene-level hypotheses from Section 3 are supported by human protein-complex, tissue-expression, pharmacogenomic, and clinical-trial evidence, and where unverified gaps begin.')
+    body(doc, 'Section 3 identified shared genes between each insecticide and drug, but shared gene names alone do not show whether their proteins physically interact in the body, whether they are expressed in the relevant adult organs, or whether specific patients carry higher drug-response risks. Section 4 checks these three practical questions step by step: first examining protein complexes and brain/liver tissue expression (Section 4.1), and then evaluating human pharmacogenomic variants and clinical-trial records (Section 4.2).')
 
     heading(doc, '4.1. Protein interaction networks and tissue expression', 2)
     body(doc, f'Figure 6 compares STRING v12.5 protein-protein interaction (PPI) evidence (a) beside adult human brain and liver baseline RNA expression from Expression Atlas E-MTAB-513 (b). The six tested protein pairs are drawn directly from our four candidate pairs: GABA-A receptor subunits (GABRA1-GABRB2 and GABRA1-GABRG2; Pairs 1 and 4) serve as known physical complexes, whereas hepatic CYP partners (CYP3A4-POR and CYP2C19-CYP3A4; Pairs 1-3) and shared signalling genes (AKT1-BCL2; Pairs 2 and 3) test whether pathway overlap reflects stable physical binding. STRING full functional scores integrate channels such as co-expression and text mining, whereas the physical subnetwork focuses on shared protein complexes; neither score is a direct binding probability.')
@@ -559,7 +559,7 @@ def main():
     )
 
     body(doc, f'In Figure 7a and Table 5, Carbamazepine has 11 annotations, including HLA-B*15:02 Level 1A for severe skin reactions (Stevens-Johnson syndrome/toxic epidermal necrolysis, SJS/TEN; Phillips et al., 2018) and SCN1A rs3812718 Level 2B. HLA-B*15:02 names an allele, and rs3812718 identifies a variant; the skin-reaction annotation concerns an additional drug risk separate from adult seizure. Fluoxetine (CYP2D6), Diazepam (CYP2C19) and Phenobarbital (HLA-B*51:01) carry Level 3 annotations showing drug-level genetic context rather than direct pesticide or mixture susceptibility, and drug-induced phenoconversion can also shift enzyme activity beyond genotype predictions.')
-    body(doc, f'In Figure 7b and Table 5, we audited actual study interventions in ClinicalTrials.gov rather than treating raw text-search counts as exposure evidence. Deltamethrin hits NCT07004257 (urolithiasis/tributyrin) and NCT04230161 (chlorfenapyr net) were excluded as text matches without a verified Deltamethrin intervention. NCT07838701 uses indoor residual spraying with Deltamethrin for dengue vector control rather than therapeutic dosing or mixture neurotoxicity, and no results were posted in the extracted record. Registration counts therefore summarize study availability rather than demonstrated safety or efficacy.')
+    body(doc, f'In Figure 7b and Table 5, we audited actual study interventions in ClinicalTrials.gov rather than treating raw text-search counts as exposure evidence. Deltamethrin hits NCT07004257 (urolithiasis/tributyrin) and NCT04230161 (chlorfenapyr net) were excluded as text matches without a verified Deltamethrin intervention. NCT07838701 uses indoor residual spraying with Deltamethrin for dengue vector-control rather than therapeutic dosing or mixture neurotoxicity, and no results were posted in the extracted record. Registration counts therefore summarize study availability rather than demonstrated safety or efficacy.')
 
     table_title(doc, "Table 5. Per-compound summary of ClinPGx pharmacogenomic variants and ClinicalTrials.gov active-arm audit (all 7 compounds; full records in data/clinpgx_variants.csv and data/clinicaltrials_studies.csv).")
     t5_rows = [
@@ -589,11 +589,11 @@ def main():
 
     body(
         doc,
-        "Table 6 summarizes six iterative analytical failures, verification checks, and methodological fixes logged "
-        "during data collection and pipeline validation.",
+        "Table 6 summarizes seven iterative analytical pitfalls, verification checks, and methodological fixes logged "
+        "during data collection and pipeline validation (full log in experiment/attempt_log.md).",
     )
 
-    table_title(doc, "Table 6. Iterative attempts, identified pitfalls, lessons learned, and implemented fixes.")
+    table_title(doc, "Table 6. Iterative attempts, identified pitfalls, lessons learned, and implemented fixes (all 7 logged iterations).")
     t7_rows = [
         [
             "1",
@@ -637,6 +637,13 @@ def main():
             "STRING default combines 7 association channels, not direct binding alone",
             "Queried functional & physical subnetworks in parallel and visualized drops in Figure 6a",
         ],
+        [
+            "7",
+            "Stacking overlapping gene layers and reading CTD cache keys",
+            "Early scripts read mapping keys instead of curated disease names and summed overlapping layers into inflated totals",
+            "Keep overlapping evidence layers non-additive and validate semantic labels against raw caches",
+            "Restored 20 curated CTD condition-gene rows and switched to grouped layer counts (Figure 3a) plus per-pair gene maps (Figure 5)",
+        ],
     ]
     add_table(
         doc,
@@ -647,15 +654,13 @@ def main():
         alignments=[WD_ALIGN_PARAGRAPH.CENTER, None, None, None, None],
     )
 
-    heading(doc, "5.1. Limitations", 2)
-    add_pair_card(doc, 'Mixture evidence.', f'The collected database extracts do not contain co-exposure response data for Pairs 1-3. The targeted literature search found related cypermethrin-Phenobarbital studies but no test of the selected Zeta-Cypermethrin pair; exact searches for Pairs 2 and 3 also returned no direct study. Shared genes can prioritize follow-up, while synergy requires comparing a measured mixture effect with an expected effect based on each substance alone. The available data do not support that comparison or a numerical clinical-risk estimate.')
-    add_pair_card(doc, 'Missing data and counting.', f'A zero-hit query means that no matching record was found within the queried dataset, without establishing that a substance lacks biological activity. Deltamethrin has a vector-control study, but that study has no direct mixture-neurotoxicity endpoint. Shared disease genes, PGx context genes and trial records answer different questions and must remain separate.')
-    add_pair_card(doc, 'Biological context.', f"AOP 10 helps explain seizure-related events but does not establish a shared binding site. AOP 442's developmental outcome, blood-based MDD expression and iLINCS neural precursor-cell signatures cannot establish adult brain toxicity. A neural precursor cell is not equivalent to mature adult brain tissue, and RNA abundance is not enzyme activity.")
-    add_pair_card(doc, 'Candidate-selection dependence.', f'The three insecticide-drug pairs were selected using CTD shared-gene overlap together with KEGG pathway overlap. Their shared-gene counts therefore describe the screening evidence used to prioritize them; they are not independent validation of the selected pairs.')
+    heading(doc, "5.1. Significance and limitations", 2)
+    add_pair_card(doc, 'Significance and candidate prioritization.', f'Screening 120 insecticide-drug pairs with official KEGG drug-metabolism (126 genes) and synaptic (330 genes) sets prioritized three mechanistically interpretable candidate pairs alongside a calibrated antagonism benchmark (Pair 4), identified exact multi-layer hub genes (CYP2D6, CYP3A4, SCN1A, SLC6A3), and verified adult brain/liver tissue context and drug-level PGx risk markers (such as Carbamazepine HLA-B*15:02). Because the same CTD and KEGG overlaps guided pair selection, these shared-gene counts represent prioritization evidence rather than independent post-hoc validation.')
+    add_pair_card(doc, 'Absence of direct mixture assays and human pyrethroid data.', f'Although this workflow integrated 12 public databases and 13 verified external papers and FDA labels, no direct co-exposure dose-response experiment was found for Pairs 1-3 (only generic cypermethrin-Phenobarbital pretreatment and treatment studies were retrieved), and human quantitative ChEMBL IC50/Ki, iLINCS LIB_5, ClinPGx, and mixture clinical-trial records remain unavailable for both pyrethroids. Confirming synergy or estimating clinical risk requires comparing measured mixture responses against single-compound baselines.')
+    add_pair_card(doc, 'Biological context boundaries.', f"AOP 10 provides adult seizure context without establishing picrotoxin-site binding for benzodiazepine-site drugs. AOP 442's developmental cognitive outcome (AO 402), whole-blood MDD expression (GSE251778), and human cell-line iLINCS signatures offer contextual support rather than direct adult brain mixture toxicity, and baseline RNA abundance does not directly measure enzyme activity.")
 
-    body(doc, f'The accompanying repository provides the source extracts, analysis code and report generator.')
-
-    heading(doc, "5.2. References", 2)
+    # ===================== Section 6 =====================
+    heading(doc, "6. References", 1)
     refs = [
         "1. Soderlund DM (2012). Molecular mechanisms of pyrethroid insecticide neurotoxicity: recent advances. Arch Toxicol. PMID:21710279; DOI:10.1007/s00204-011-0726-x.",
         "2. Phillips EJ et al. (2018). CPIC Guideline for HLA Genotype and Use of Carbamazepine and Oxcarbazepine: 2017 Update. Clin Pharmacol Ther. PMID:29392710; DOI:10.1002/cpt.1004.",
