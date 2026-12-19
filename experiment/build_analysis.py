@@ -348,7 +348,7 @@ PAIRS = [
         "pair_id": "Pair 3",
         "compound_a": "Deltamethrin",
         "compound_b": "Fluoxetine",
-        "role": "Psychiatric SSRI x Pyrethroid (KEGG Rank #5)",
+        "role": "SSRI x Pyrethroid; KEGG Rank #5",
         "aop_link": "KEGG hsa04726 Serotonergic + hsa00982 CYP2C19/2D6",
         "interaction_class": "PK Inhibition Hypothesis (CYP2D6/2C19)",
         "classification_basis": "Fluoxetine & norfluoxetine inhibit CYP2D6/CYP2C19 (phenoconversion), potentially delaying pyrethroid clearance; 15 KEGG genes shared.",
