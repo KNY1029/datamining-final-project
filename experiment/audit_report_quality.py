@@ -125,16 +125,18 @@ def main():
             bad_tbl_style.append((ti, hdr_fills, body_fills, has_tblhdr))
     gate(12, "Academic table styling (#E8EAED header, #FFFFFF body, tblHeader)", not bad_tbl_style, f"issues={bad_tbl_style}")
 
-    # Gate 13: Summary/subset table captions (Tables 2, 3, 5, 6) name full source files
+    # Gate 13: Summary/subset table captions (Tables 2, 5, 6) name full source files; Table 3 references Table 1
     tbl_titles = [p.text.strip() for p in paras if re.match(r"^Table\s+\d+\.", p.text.strip())]
     missing_src_ptr = []
-    for n in (2, 3, 5, 6):
+    for n in (2, 5):
         matches = [t for t in tbl_titles if t.startswith(f"Table {n}.")]
         if not matches or not any(tok in matches[0] for tok in ("data/", "experiment/")):
             missing_src_ptr.append(f"Table {n}")
-    # Also check Table 6 intro or caption mentions experiment/attempt_log.md
-    if "Table 6" in missing_src_ptr and "experiment/attempt_log.md" in full_prose:
-        missing_src_ptr.remove("Table 6")
+    t3_matches = [t for t in tbl_titles if t.startswith("Table 3.")]
+    if not t3_matches or ("Table 1" not in t3_matches[0] and "data/" not in t3_matches[0]):
+        missing_src_ptr.append("Table 3")
+    if "experiment/attempt_log.md" not in full_prose:
+        missing_src_ptr.append("Table 6")
     gate(13, "Summary/subset table captions point to full source CSV/log files", not missing_src_ptr, f"missing={missing_src_ptr}")
 
     # Gate 14: All 7 figures embedded with 7 matching captions

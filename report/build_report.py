@@ -444,7 +444,7 @@ def main():
 
     body(doc, f'In these networks, a node is an item such as a compound, gene or biological event, and an edge is a relationship between items. Solid lines show relationships recorded by a database; dashed lines show our interpretation connecting a target to an AOP event. Because a database chemical-gene record can reflect expression changes, metabolic regulation, or binding, we preserve the exact recorded relationship type when interpreting each link. Table 3 summarizes the ten core mechanistic links highlighted in this report, listing each source database, record ID, and interpretation boundary.')
 
-    table_title(doc, "Table 3. Representative core mechanistic links (10 selected edges; full underlying records in data/ctd_chemical_genes.csv, data/chembl_bioactivity.csv, data/string_ppi_network.csv, data/reactome_reactions.csv, data/aopwiki_pathways.csv, and data/clinpgx_variants.csv).")
+    table_title(doc, "Table 3. Ten representative core mechanistic links distinguishing database-observed (solid) from inferred (dashed) edges (underlying database extracts listed in Table 1).")
     t3_rows = [
         [
             r["edge_id"],
@@ -488,7 +488,7 @@ def main():
     add_figure(
         doc,
         os.path.join(EXPERIMENT, "fig3_integrated_network.png"),
-        "Figure 4. Integrated four-layer evidence network linking compounds, shared targets and CYPs, AOP events, and CTD condition or ClinPGx context. Solid lines show recorded or curated database evidence; dashed lines show inferred links to AOP events.",
+        "Figure 4. Integrated four-layer evidence network showing representative core links selected from Table 3 (non-core edges omitted for clarity; full pair-level shared pathway, condition, and PGx genes appear in Figure 5). Solid lines show recorded or curated database evidence; dashed lines show inferred links to AOP events.",
         width=Inches(6.25),
     )
 
