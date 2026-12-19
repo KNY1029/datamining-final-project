@@ -534,7 +534,7 @@ def main():
     heading(doc, '4. Protein relationships, tissue expression and individual differences', 1)
 
     heading(doc, '4.1. What protein networks and tissue expression can tell us', 2)
-    body(doc, f'Figure 6 compares STRING v12.5 protein-interaction evidence types (a) beside adult human brain and liver baseline RNA expression from Expression Atlas E-MTAB-513 (b). STRING full functional scores integrate channels such as co-expression and text mining, whereas the physical subnetwork focuses on shared protein complexes; neither score is a direct binding probability.')
+    body(doc, f'Figure 6 compares STRING v12.5 protein-protein interaction (PPI) evidence (a) beside adult human brain and liver baseline RNA expression from Expression Atlas E-MTAB-513 (b). The six tested protein pairs are drawn directly from our four candidate pairs: GABA-A receptor subunits (GABRA1-GABRB2 and GABRA1-GABRG2; Pairs 1 and 4) serve as known physical complexes, whereas hepatic CYP partners (CYP3A4-POR and CYP2C19-CYP3A4; Pairs 1-3) and shared signalling genes (AKT1-BCL2; Pairs 2 and 3) test whether pathway overlap reflects stable physical binding. STRING full functional scores integrate channels such as co-expression and text mining, whereas the physical subnetwork focuses on shared protein complexes; neither score is a direct binding probability.')
 
     add_figure(
         doc,
@@ -543,7 +543,7 @@ def main():
         width=Inches(6.35),
     )
 
-    body(doc, f'In Figure 6a, GABRA1-GABRB2 and GABRA1-GABRG2 retain scores >= 0.99 in both networks, whereas CYP3A4-POR falls from 0.979 to 0.597, below the 0.700 cutoff, showing how strongly evidence type affects apparent link strength. CYP2C19-CYP3A4 and AKT1-BCL2 were not returned by the physical subnetwork query and are labelled without plotted physical points. These networks provide protein-interaction context alongside the pair-level findings.')
+    body(doc, f'In Figure 6a, the true GABA-A receptor subunit complexes (GABRA1-GABRB2 and GABRA1-GABRG2) retain scores >= 0.99 in both networks. By contrast, CYP3A4-POR (where POR supplies electrons to CYP3A4) falls from 0.979 to 0.597, below the 0.700 cutoff, and CYP2C19-CYP3A4 and AKT1-BCL2 were not returned by the physical subnetwork query and are labelled without plotted physical points. Thus, the CYP and signalling links in Pairs 1-3 reflect shared pathway or transient catalytic context rather than stable physical binding.')
     body(doc, f'In Figure 6b, baseline RNA sequencing (RNA-seq) measures unperturbed tissue abundance as normalized TPM. Selected synaptic targets show higher recorded expression in adult brain (GABRA1 45.0, GABRB2 27.0, SCN2A 18.0, SCN1A 14.0 TPM; liver 0.0), while CYP2D6 is higher in liver (20.0 versus 0.2 TPM). These patterns distinguish neural from hepatic context, though RNA abundance alone does not demonstrate enzyme activity or complete absence from other tissues.')
     body(doc, f'For peripheral psychiatric context, GEO GSE251778 compares whole-blood gene expression in major depressive disorder (MDD). Its top retained differentially expressed gene, meaning a gene whose expression differs between groups, is {geo_top["gene_symbol"]} (log2FC = {float(geo_top["log2fc"]):.3f}; padj = {float(geo_top["padj"]):.2e}). A negative log2 fold change indicates lower expression in the study contrast, and padj is the p-value adjusted for testing many genes. This blood-based result complements the psychiatric context without demonstrating the same change in adult brain tissue.')
 
