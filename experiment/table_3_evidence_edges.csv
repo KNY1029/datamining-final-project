@@ -6,6 +6,6 @@ E04,Phenobarbital,AOP 10 (iGABAR / AO 613),INFERRED_DASHED,Pharmacological PAM o
 E05,Diazepam,GABRG2,OBSERVED_SOLID,CTD curated interaction + ChEMBL GABA-A receptor,CTD;ChEMBL,D003975|CHEMBL12,Homo sapiens
 E06,Flumazenil,GABRG2,OBSERVED_SOLID,Competitive antagonist at GABA-A benzodiazepine site,CTD;Literature,D015743|PMID:2513859,Homo sapiens
 E07,Deltamethrin,CYP2C19 / CYP2D6,OBSERVED_SOLID,CTD curated human metabolism interaction,CTD;KEGG,C017180|hsa00982,Homo sapiens
-E08,Fluoxetine,CYP2D6 / CYP2C19,OBSERVED_SOLID,ClinPGx PA166135213 (Level 3) + CYP2D6/2C19 inhibition,ClinPGx;Literature,PA166135213|PMID:37032427,Homo sapiens
+E08,Fluoxetine,CYP2D6 / CYP2C19,OBSERVED_SOLID,ClinPGx Level 3 context + CTD metabolic-processing links; literature supports CYP inhibition,ClinPGx;CTD;Literature,PA166135213|D005473|PMID:11270912,Homo sapiens
 E09,CYP3A4,POR,OBSERVED_SOLID,STRING functional (0.979) vs physical (0.597); Reactome R-HSA-76494,STRING;Reactome,R-HSA-76494,Homo sapiens
 E10,Carbamazepine,HLA-B*15:02,OBSERVED_SOLID,ClinPGx Level 1A SJS/TEN risk variant,ClinPGx;CPIC,PA166134627|PMID:29392710,Homo sapiens

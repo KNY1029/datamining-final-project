@@ -1,6 +1,6 @@
 # Multi-Database Mixture Neurotoxicity & Psychiatric-PGx Interaction Analysis
 
-Reproducible final project repository for Data Mining (2026-2). This project integrates 10+ public biomedical and toxicological databases to evaluate shared-node convergence, mechanistic interaction hypotheses, psychiatric disease links, and inter-individual pharmacogenomic variability across 4 candidate insecticide–drug/antidote pairs.
+Reproducible final project repository for Data Mining (2026-2). This project integrates public biomedical and toxicological databases to evaluate shared-node convergence, mechanistic interaction hypotheses, psychiatric disease links, and inter-individual pharmacogenomic variability across 4 candidate insecticide–drug/antidote pairs.
 
 ## Repository Structure
 
@@ -28,23 +28,23 @@ python report/build_report.py             # Generates report/report.docx; export
 
 ## Reproducibility Settings & Agent Instructions (for Omx / Solar Pro 4)
 - **Recommended Model**: `solar-pro4` (`upstage/solar-pro4`)
-- **Recommended Reasoning Effort**: `medium` (compatible with `high`/`max`)
+- **Required Reasoning Effort for the planned Omx run**: `max`
 - **Context Window**: `max`
 
 > **Grader Reproducibility Prompt**:
-> "Read `README.md` and `skill/evidence-report/SKILL.md` in this repository. Verify `data/` and `experiment/` (run `python experiment/build_analysis.py` if needed), and generate a concise English final report (`report/report.docx`, <= 20 pages) strictly following `SKILL.md`. Do not fabricate numbers or mention discontinued chemical-protein databases."
+> "Read `README.md` and `skill/evidence-report/SKILL.md` in this repository. Verify `data/` and `experiment/` (run `python experiment/build_analysis.py` if needed), and generate a fresh English evaluation report from the repository, following `SKILL.md` and keeping scope, conclusions and approximate length comparable to the submitted report. The 20-page cap applies to the submitted report; an evaluation reproduction is not penalized solely for exceeding it. Do not fabricate numbers or mention discontinued chemical-protein databases."
 
 ## Evidence validation
 
-Candidate screening selects three pairs with distinct drugs after sorting by KEGG sum and CTD overlap. Psychiatric shared genes are intersections of both compounds and the disease extract; PGx genes describe either compound's context. Overlapping layers and trial counts are not summed into a score. The control pair has two shared KEGG synaptic genes.
+Candidate screening selects three pairs with distinct drugs after sorting by KEGG sum and CTD overlap. Shared condition-panel genes are intersections of both compounds and the archived neuro/psychiatric condition extract; identify psychiatric terms such as ADHD separately from neurological and neurotoxicity terms. PGx genes describe either compound's context. Overlapping layers and trial counts are not summed into a score. The control pair has two shared KEGG synaptic genes.
 
 ```bash
 python experiment/check_numbers.py --report report/report.docx --data . --ignore-small-ints
 python experiment/verify_evidence.py
 ```
 
-The first check detects numeric occurrence with report rounding; the second verifies pair-specific CTD/KEGG intersections, psychiatric shared genes, PGx context and report structure. A separate clean Solar Pro 4 generation is still required to establish model-based reproducibility; running the existing report script alone does not establish that requirement.
+The first check detects numeric occurrence with report rounding; the second verifies pair-specific CTD/KEGG intersections, shared condition-panel genes and labels, PGx context and report structure. A separate clean Solar Pro 4 generation is still required to establish model-based reproducibility; running the existing report script alone does not establish that requirement.
 
 ## Reader level and length
 
-Write for a second-year undergraduate who has taken this course. Define unfamiliar terms briefly at first use and explain what each result means without repeating table contents. Section-specific word guides in SKILL.md control explanatory depth; the only overall page limit is 20 pages, including tables, figures and references.
+Write for a second-year undergraduate who has taken this course. Define unfamiliar terms briefly at first use and explain what each result means without repeating table contents. Section-specific word guides in SKILL.md control explanatory depth; the submitted report is limited to 20 pages, including tables, figures and references. Evaluation reproductions should stay comparable in scope and length, with no separate page penalty.

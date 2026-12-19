@@ -52,7 +52,7 @@ def main():
         assert int(pair['kegg_neuro_shared']) == int(screened['kegg_neuro'])
     report = Document(ROOT / 'report/report.docx')
     text = '\n'.join([p.text for p in report.paragraphs] + [c.text for t in report.tables for r in t.rows for c in r.cells])
-    assert len(report.tables) == 7 and all(len(t.columns) <= 6 for t in report.tables)
+    assert len(report.tables) == 6 and all(len(t.columns) <= 6 for t in report.tables)
     assert len(report.inline_shapes) == 6
     assert not re.search(r'[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]', text)
     assert not any(s in text.lower() for s in ('stitch', 'figure 0', 'analyst-inferred', '100%', 'composite nodes'))

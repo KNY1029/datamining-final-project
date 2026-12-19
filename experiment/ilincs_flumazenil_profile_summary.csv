@@ -1,0 +1,16 @@
+﻿signature_id,compound,cell_line,concentration,time_point,profile_gene_rows,nominal_p_lt_0_05_genes_unadjusted,interpretation,retrieved
+LINCSCP_110372,Flumazenil,HELA,3.33uM,24h,978,73,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_11487,Flumazenil,ASC,10uM,24h,978,373,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_14175,Flumazenil,HA1E,10uM,24h,978,99,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_143760,Flumazenil,MCF7,3.33uM,24h,978,119,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_190113,Flumazenil,A549,10uM,24h,978,113,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_190349,Flumazenil,A549,10uM,6h,978,245,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_211324,Flumazenil,HA1E,10uM,6h,978,114,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_22994,Flumazenil,HEPG2,10uM,6h,978,96,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_46182,Flumazenil,PC3,10uM,6h,978,138,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_52789,Flumazenil,SKB,10uM,24h,978,211,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_58219,Flumazenil,VCAP,10uM,24h,978,522,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_58298,Flumazenil,VCAP,10uM,6h,978,231,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_7356,Flumazenil,A549,10uM,24h,978,229,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_7540,Flumazenil,A549,10uM,6h,978,263,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19
+LINCSCP_98540,Flumazenil,HA1E,10uM,24h,978,109,Single-compound cellular signature; nominal p values are unadjusted and not mixture evidence,2026-12-19

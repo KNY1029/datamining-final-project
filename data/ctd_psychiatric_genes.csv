@@ -1,34 +1,21 @@
 ﻿db_name,record_id,gene_symbol,disease_name,species,condition_or_context,evidence_status,source_url,retrieved
-CTD_DISEASE,CTD_DIS:DRD2|axes,DRD2,axes,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:DRD2|count,DRD2,count,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:DRD2|diseases,DRD2,diseases,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:BDNF|axes,BDNF,axes,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:BDNF|count,BDNF,count,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:BDNF|diseases,BDNF,diseases,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:CYP2D6|axes,CYP2D6,axes,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:CYP2D6|count,CYP2D6,count,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:CYP2D6|diseases,CYP2D6,diseases,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:SLC6A3|axes,SLC6A3,axes,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:SLC6A3|count,SLC6A3,count,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:SLC6A3|diseases,SLC6A3,diseases,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:ABCB1|axes,ABCB1,axes,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:ABCB1|count,ABCB1,count,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:ABCB1|diseases,ABCB1,diseases,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:CASP3|axes,CASP3,axes,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:CASP3|count,CASP3,count,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:CASP3|diseases,CASP3,diseases,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:GABRB2|axes,GABRB2,axes,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:GABRB2|count,GABRB2,count,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:GABRB2|diseases,GABRB2,diseases,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:SCN1A|axes,SCN1A,axes,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:SCN1A|count,SCN1A,count,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:SCN1A|diseases,SCN1A,diseases,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:SCN2A|axes,SCN2A,axes,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:SCN2A|count,SCN2A,count,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:SCN2A|diseases,SCN2A,diseases,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:GABRA1|axes,GABRA1,axes,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:GABRA1|count,GABRA1,count,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:GABRA1|diseases,GABRA1,diseases,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:BCL2|axes,BCL2,axes,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:BCL2|count,BCL2,count,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
-CTD_DISEASE,CTD_DIS:BCL2|diseases,BCL2,diseases,Homo sapiens,Curated CTD disease-gene association,OBSERVED,https://ctdbase.org/,2026-11-13
+CTD_DISEASE,CTD_DIS:DRD2|Attention Deficit Disorder with Hyperactivity,DRD2,Attention Deficit Disorder with Hyperactivity,Homo sapiens,Curated CTD gene-disease association; disease query: Attention Deficit Disorder with Hyperactivity,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Attention+Deficit+Disorder+with+Hyperactivity&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:DRD2|Parkinson Disease,DRD2,Parkinson Disease,Homo sapiens,Curated CTD gene-disease association; disease query: Parkinson Disease,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Parkinson+Disease&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:DRD2|Seizures,DRD2,Seizures,Homo sapiens,Curated CTD gene-disease association; disease query: Seizures,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Seizures&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:BDNF|Alzheimer Disease,BDNF,Alzheimer Disease,Homo sapiens,Curated CTD gene-disease association; disease query: Alzheimer Disease,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Alzheimer+Disease&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:BDNF|Seizures,BDNF,Seizures,Homo sapiens,Curated CTD gene-disease association; disease query: Seizures,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Seizures&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:BDNF|Parkinson Disease,BDNF,Parkinson Disease,Homo sapiens,Curated CTD gene-disease association; disease query: Parkinson Disease,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Parkinson+Disease&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:CYP2D6|Alzheimer Disease,CYP2D6,Alzheimer Disease,Homo sapiens,Curated CTD gene-disease association; disease query: Alzheimer Disease,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Alzheimer+Disease&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:CYP2D6|Tremor,CYP2D6,Tremor,Homo sapiens,Curated CTD gene-disease association; disease query: Tremor,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Tremor&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:CYP2D6|Parkinson Disease,CYP2D6,Parkinson Disease,Homo sapiens,Curated CTD gene-disease association; disease query: Parkinson Disease,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Parkinson+Disease&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:SLC6A3|Attention Deficit Disorder with Hyperactivity,SLC6A3,Attention Deficit Disorder with Hyperactivity,Homo sapiens,Curated CTD gene-disease association; disease query: Attention Deficit Disorder with Hyperactivity,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Attention+Deficit+Disorder+with+Hyperactivity&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:SLC6A3|Parkinson Disease,SLC6A3,Parkinson Disease,Homo sapiens,Curated CTD gene-disease association; disease query: Parkinson Disease,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Parkinson+Disease&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:ABCB1|Neurotoxicity Syndromes,ABCB1,Neurotoxicity Syndromes,Homo sapiens,Curated CTD gene-disease association; disease query: Neurotoxicity Syndromes,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Neurotoxicity+Syndromes&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:ABCB1|Parkinson Disease,ABCB1,Parkinson Disease,Homo sapiens,Curated CTD gene-disease association; disease query: Parkinson Disease,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Parkinson+Disease&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:CASP3|Alzheimer Disease,CASP3,Alzheimer Disease,Homo sapiens,Curated CTD gene-disease association; disease query: Alzheimer Disease,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Alzheimer+Disease&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:CASP3|Neurotoxicity Syndromes,CASP3,Neurotoxicity Syndromes,Homo sapiens,Curated CTD gene-disease association; disease query: Neurotoxicity Syndromes,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Neurotoxicity+Syndromes&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:GABRB2|Neurodevelopmental Disorders,GABRB2,Neurodevelopmental Disorders,Homo sapiens,Curated CTD gene-disease association; disease query: Neurodevelopmental Disorders,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Neurodevelopmental+Disorders&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:SCN1A|Neurodevelopmental Disorders,SCN1A,Neurodevelopmental Disorders,Homo sapiens,Curated CTD gene-disease association; disease query: Neurodevelopmental Disorders,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Neurodevelopmental+Disorders&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:SCN2A|Neurodevelopmental Disorders,SCN2A,Neurodevelopmental Disorders,Homo sapiens,Curated CTD gene-disease association; disease query: Neurodevelopmental Disorders,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Neurodevelopmental+Disorders&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:GABRA1|Seizures,GABRA1,Seizures,Homo sapiens,Curated CTD gene-disease association; disease query: Seizures,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Seizures&report=genes_curated&format=json,2026-11-13
+CTD_DISEASE,CTD_DIS:BCL2|Alzheimer Disease,BCL2,Alzheimer Disease,Homo sapiens,Curated CTD gene-disease association; disease query: Alzheimer Disease,OBSERVED,https://ctdbase.org/tools/batchQuery.go?inputType=disease&inputTerms=Alzheimer+Disease&report=genes_curated&format=json,2026-11-13

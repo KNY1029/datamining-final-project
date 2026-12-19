@@ -12,7 +12,7 @@ The review used the local `docx`, `scientific-writing`, `humanizer` and `scienti
 - Explain the consequence for each pair, including opposing pharmacological effects and uncertainty about metabolism, without converting overlap into measured synergy.
 - Separate blood, precursor-cell and adult-brain evidence; keep assay target subtypes and binding sites distinct.
 - Use subsection word guides in the skill to control explanatory depth. These exclude captions, table cells and references and do not impose a fixed overall page target.
-- Retain structured comparisons in seven tables and six figures. Explain unfamiliar measures rather than repeat complete table contents in prose.
+- Retain structured comparisons in six tables and six figures. Explain unfamiliar measures rather than repeat complete table contents in prose.
 - Represent missing STRING physical scores as missing, without a zero marker or connecting segment. Display positive study counts as points on the logarithmic axis and zero counts as text only. Explain both conventions in captions.
 
 ## Verification

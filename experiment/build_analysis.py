@@ -75,6 +75,10 @@ reactome = read_csv("reactome_reactions.csv")
 string_ppi = read_csv("string_ppi_network.csv")
 ctd_chem = read_csv("ctd_chemical_genes.csv")
 ctd_psych = read_csv("ctd_psychiatric_genes.csv")
+condition_terms_by_gene = {}
+for row in ctd_psych:
+    if row["evidence_status"] == "OBSERVED":
+        condition_terms_by_gene.setdefault(row["gene_symbol"].upper(), set()).add(row["disease_name"])
 expr = read_csv("expression_context.csv")
 ilincs = read_csv("ilincs_signatures.csv")
 clinpgx = read_csv("clinpgx_variants.csv")
@@ -241,7 +245,7 @@ db_specs = [
     ("PubChem + INCB", "Standard chemical IDs (CID/InChIKey/SMILES) & INCB control schedule", ident, "REST API + INCB schedule", "data/compounds_identity.csv"),
     ("ChEMBL", "Quantitative human target bioactivity (IC50/Ki/EC50; AC50 separate)", chembl, "REST API (Homo sapiens)", "data/chembl_bioactivity.csv"),
     ("CTD (Chemical-Gene)", "Curated human chemical-gene interactions (120-pair screen)", ctd_chem, "2026-09-21 / 2026-12-19", "data/ctd_chemical_genes.csv"),
-    ("CTD (Psychiatric/Neuro)", "Curated human psychiatric & seizure disease-gene links", ctd_psych, "Curated human disease", "data/ctd_psychiatric_genes.csv"),
+    ("CTD (Neuro/Psychiatric Conditions)", "Curated human gene links for the archived neuro/psychiatric condition panel", ctd_psych, "Curated human disease", "data/ctd_psychiatric_genes.csv"),
     ("AOP-Wiki", "Causal MIE -> KE -> AO chains (AOP 10 seizure; AOP 442 VGSC)", aop, "HTML parse (Human/Mammal)", "data/aopwiki_pathways.csv"),
     ("Expression Atlas + GEO", "Adult brain/liver baseline TPM (E-MTAB-513) & MDD DEGs (GSE251778)", expr, "Human RNA-seq (Adult/Blood)", "data/expression_context.csv"),
     ("iLINCS (L1000)", "Human cell transcriptomic signatures & MoA/target bridge queries", ilincs, "REST API (Human lines)", "data/ilincs_signatures.csv"),
@@ -372,6 +376,7 @@ for p in PAIRS:
         "pgx_gene_count": len(pair_pgx),
         "psychiatric_nodes": n_psych_nodes,
         "psychiatric_genes_detail": ";".join(psych_ctd_hits) or "None",
+        "shared_condition_terms": ";".join(sorted({term for gene in psych_ctd_hits for term in condition_terms_by_gene.get(gene.upper(), set())})) or "None",
         "verified_trial_contexts": psych_trials_by_comp[a] + psych_trials_by_comp[b],
         "aop_pathway_link": p["aop_link"],
         "interaction_class": p["interaction_class"],
@@ -391,7 +396,7 @@ t3_rows = [
     {"edge_id": "E05", "source_node": "Diazepam", "target_node": "GABRG2", "edge_type": "OBSERVED_SOLID", "relation": "CTD curated interaction + ChEMBL GABA-A receptor", "db_name": "CTD;ChEMBL", "record_id": "D003975|CHEMBL12", "species": "Homo sapiens"},
     {"edge_id": "E06", "source_node": "Flumazenil", "target_node": "GABRG2", "edge_type": "OBSERVED_SOLID", "relation": "Competitive antagonist at GABA-A benzodiazepine site", "db_name": "CTD;Literature", "record_id": "D015743|PMID:2513859", "species": "Homo sapiens"},
     {"edge_id": "E07", "source_node": "Deltamethrin", "target_node": "CYP2C19 / CYP2D6", "edge_type": "OBSERVED_SOLID", "relation": "CTD curated human metabolism interaction", "db_name": "CTD;KEGG", "record_id": "C017180|hsa00982", "species": "Homo sapiens"},
-    {"edge_id": "E08", "source_node": "Fluoxetine", "target_node": "CYP2D6 / CYP2C19", "edge_type": "OBSERVED_SOLID", "relation": "ClinPGx PA166135213 (Level 3) + CYP2D6/2C19 inhibition", "db_name": "ClinPGx;Literature", "record_id": "PA166135213|PMID:37032427", "species": "Homo sapiens"},
+    {"edge_id": "E08", "source_node": "Fluoxetine", "target_node": "CYP2D6 / CYP2C19", "edge_type": "OBSERVED_SOLID", "relation": "ClinPGx Level 3 context + CTD metabolic-processing links; literature supports CYP inhibition", "db_name": "ClinPGx;CTD;Literature", "record_id": "PA166135213|D005473|PMID:11270912", "species": "Homo sapiens"},
     {"edge_id": "E09", "source_node": "CYP3A4", "target_node": "POR", "edge_type": "OBSERVED_SOLID", "relation": "STRING functional (0.979) vs physical (0.597); Reactome R-HSA-76494", "db_name": "STRING;Reactome", "record_id": "R-HSA-76494", "species": "Homo sapiens"},
     {"edge_id": "E10", "source_node": "Carbamazepine", "target_node": "HLA-B*15:02", "edge_type": "OBSERVED_SOLID", "relation": "ClinPGx Level 1A SJS/TEN risk variant", "db_name": "ClinPGx;CPIC", "record_id": "PA166134627|PMID:29392710", "species": "Homo sapiens"},
 ]
@@ -406,6 +411,9 @@ t4_rows = [
     {"ref_id": "LIT-03", "authors_year": "Bousman CA, Hicks JK et al. (2023)", "title": "CPIC Guideline for CYP2D6, CYP2C19, CYP2B6, SLC6A4, and HTR2A Genotypes and SSRI Antidepressants", "journal": "Clin Pharmacol Ther", "pmid_or_doi": "PMID:37032427 | PMCID:PMC10564324", "url": "https://pubmed.ncbi.nlm.nih.gov/37032427/", "key_finding_for_project": "Documents Fluoxetine CYP2D6/2C19 phenoconversion while noting no genotype-only dosing change."},
     {"ref_id": "LIT-04", "authors_year": "Skielboe M et al. (1989)", "title": "Antagonism of diazepam sedation by flumazenil", "journal": "Br J Anaesth", "pmid_or_doi": "PMID:2513859", "url": "https://pubmed.ncbi.nlm.nih.gov/2513859/", "key_finding_for_project": "Clinical proof of Flumazenil competitive reversal of Diazepam sedation."},
     {"ref_id": "LIT-05", "authors_year": "Wang N et al. (2021)", "title": "High-Dose Benzodiazepines Positively Modulate GABAA Receptors via a Flumazenil-Insensitive Mechanism", "journal": "Int J Mol Sci", "pmid_or_doi": "PMID:35008465", "url": "https://pubmed.ncbi.nlm.nih.gov/35008465/", "key_finding_for_project": "Counter-evidence: high micromolar Diazepam bypasses Flumazenil block via low-affinity sites."},
+    {"ref_id": "LIT-06", "authors_year": "Li L et al. (2019)", "title": "Mechanistic Insights of Phenobarbital-Mediated Activation of Human but Not Mouse Pregnane X Receptor", "journal": "Mol Pharmacol", "pmid_or_doi": "PMID:31436536 | DOI:10.1124/mol.119.116616", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6701513/", "key_finding_for_project": "In human liver models, Phenobarbital induced CYP2B6 and CYP3A4 expression."},
+    {"ref_id": "LIT-07", "authors_year": "Loscher W, Rogawski MA (2012)", "title": "How Theories Evolved Concerning the Mechanism of Action of Barbiturates", "journal": "Epilepsia", "pmid_or_doi": "DOI:10.1111/epi.12025", "url": "https://doi.org/10.1111/epi.12025", "key_finding_for_project": "Reviews positive modulation of GABA-mediated inhibition as a likely anticonvulsant mechanism of Phenobarbital."},
+    {"ref_id": "LIT-08", "authors_year": "Harvey AT, Preskorn SH (2001)", "title": "Fluoxetine pharmacokinetics and effect on CYP2C19 in young and elderly volunteers", "journal": "J Clin Psychopharmacol", "pmid_or_doi": "PMID:11270912 | DOI:10.1097/00004714-200104000-00007", "url": "https://pubmed.ncbi.nlm.nih.gov/11270912/", "key_finding_for_project": "Clinical probe study found Fluoxetine substantially inhibited metabolism of a CYP2C19 substrate."},
 ]
 write_csv("table_4_external_literature.csv", list(t4_rows[0].keys()), t4_rows)
 
@@ -521,7 +529,7 @@ for c in ident:
 write_csv("table_pgx_trials_summary.csv", list(t_pgx_rows[0].keys()), t_pgx_rows)
 
 # ---------------------------------------------------------------------------
-# Figure 1 (Report Figure 2): 4-Step Left-to-Right Input -> Lookup -> Integration -> Outcome Pipeline
+# Figure 1 (Report Figure 2): Four-stage multi-database linkage workflow
 # ---------------------------------------------------------------------------
 fig, ax = plt.subplots(figsize=(9.6, 4.9), layout="constrained")
 ax.set_xlim(0, 16.8); ax.set_ylim(-0.7, 8.8); ax.axis("off")
@@ -530,7 +538,7 @@ ax.set_title("Multi-Database Pipeline: What Goes In, What Each DB Returns, and H
 # 4-Step Column Headers
 for cx, ch in [
     (1.65, "Step 1: Input\n(Chemicals)"),
-    (5.65, "Step 2: Target Lookup\n(Chem -> Gene/Assay)"),
+    (5.65, "Step 2: Target Lookup\n(Chemical to Gene / Assay)"),
     (10.15, "Step 3: Integration\n(Pathway & PPI Audit)"),
     (14.75, "Step 4: Outcomes\n(AOP, Disease & PGx)"),
 ]:
@@ -554,8 +562,8 @@ pub_box(ax, 0.25, 2.8, 2.8, 2.7, "PubChem + INCB", "Input: 7 compounds\nCID, CAS
 
 # Step 2: 3 Chemical -> Gene/Activity lookup DBs
 pub_box(ax, 4.15, 5.7, 3.0, 1.6, "CTD (Chem-Gene)", f"Find human genes\n({len(ctd_chem):,} curated rows)", OI_GREEN, "#F3F8F7")
-pub_box(ax, 4.15, 3.35, 3.0, 1.6, "ChEMBL", "Find human targets\nIC50/Ki/EC50 (43 rows)", OI_GREEN, "#F3F8F7")
-pub_box(ax, 4.15, 1.0, 3.0, 1.6, "iLINCS (L1000)", "Find cell signatures\n& MoA bridges (16 rows)", OI_GREEN, "#F3F8F7")
+pub_box(ax, 4.15, 3.35, 3.0, 1.6, "ChEMBL", "Retained human activity\n41 records; 2 excluded", OI_GREEN, "#F3F8F7")
+pub_box(ax, 4.15, 1.0, 3.0, 1.6, "iLINCS (L1000)", "Exact treatment signatures\n& separate MoA/target lookup", OI_GREEN, "#F3F8F7")
 
 # Step 3: Pathway & PPI Integration Hub
 pub_box(ax, 8.55, 4.7, 3.2, 2.1, "KEGG Pathway Filter", "126 Metab + 330 Synaptic\nRanks pairs by shared genes\n(GeneSymbol / GeneID)", OI_BLUE, "#F4F7FB")
@@ -563,7 +571,7 @@ pub_box(ax, 8.55, 1.4, 3.2, 2.1, "STRING v12.5 + Reactome", "Functional vs Physi
 
 # Step 4: Outcomes (AOP, Disease/Tissue, PGx/Trials)
 pub_box(ax, 13.05, 5.7, 3.4, 1.6, "AOP-Wiki (AOP 10, 442)", "Seizure (AO 613) & VGSC\n(AOP 646 excluded)", OI_GRAY, "#F8FAFC")
-pub_box(ax, 13.05, 3.35, 3.4, 1.6, "Atlas + GEO + CTD Dis.", "Brain/Liver TPM (E-MTAB-513)\nMDD / Epilepsy / Bipolar", OI_PURPLE, "#F8F5F9")
+pub_box(ax, 13.05, 3.35, 3.4, 1.6, "Atlas + GEO + CTD Conditions", "Brain/Liver TPM + MDD blood\nADHD + neurological terms\nCurated links, not causation", OI_PURPLE, "#F8F5F9")
 pub_box(ax, 13.05, 1.0, 3.4, 1.6, "ClinPGx + ClinicalTrials", "HLA-B*15:02, CYP2D6/2C19\nVerified active-arm NCTs", OI_ORANGE, "#FBF8F1")
 
 # Arrows: Step 1 -> Step 2 (CAS / ChEMBL ID / Name)
@@ -586,12 +594,12 @@ pub_arrow(ax, 11.75, 2.4, 13.05, 1.85, "PA ID / Gene", False, OI_ORANGE, -0.22)
 ax.add_patch(FancyBboxPatch((0.25, -0.48), 16.2, 0.72, boxstyle="round,pad=0.03,rounding_size=0.10",
                             fc="#F8FAFC", ec="#CBD5E1", lw=0.9, zorder=2))
 ax.text(8.35, -0.12,
-        "Example:  Input Carbamazepine (CID 2554)  ->  CTD/ChEMBL find SCN1A & CYP3A4  ->  KEGG/STRING verify pathway & PPI  ->  AOP 442 (dashed) & HLA-B*15:02 (solid)",
+        "Example: Carbamazepine (CID 2554): CTD / ClinPGx link SCN1A; archived ChEMBL assay measures SCN9A, not SCN1A.",
         ha="center", va="center", fontsize=6.5, color=OI_DARK, zorder=3)
 
 ax.legend(handles=[
     Line2D([0], [0], color=OI_GREEN, lw=1.6, label="Solid: DB-recorded identifier join"),
-    Line2D([0], [0], color=OI_GRAY, lw=1.6, ls="--", label="Dashed: Inferred link (Target -> AOP)")
+    Line2D([0], [0], color=OI_GRAY, lw=1.6, ls="--", label="Dashed: Inferred / interpretive AOP link")
 ], loc="lower center", bbox_to_anchor=(0.5, -0.07), ncol=2, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=7.3)
 fig.savefig(OUT / "fig1_db_linkage_map.png", dpi=300)
 plt.close(fig)
@@ -612,7 +620,7 @@ pgx = np.array([r["pgx_gene_count"] for r in t2_rows])
 for offset, values, color, label in [
     (-0.27, k_m, OI_BLUE, "Shared KEGG metabolism"),
     (-0.09, k_n, OI_VERM, "Shared KEGG synaptic"),
-    (0.09, psy, OI_PURPLE, "Shared psychiatric genes"),
+    (0.09, psy, OI_PURPLE, "Shared condition-associated genes"),
     (0.27, pgx, OI_ORANGE, "PGx genes (either compound)"),
 ]:
     ax1.barh(y + offset, values, color=color, height=0.17, label=label)
@@ -654,84 +662,85 @@ fig.savefig(OUT / "fig2_pair_shared_nodes.png", dpi=300)
 plt.close(fig)
 
 # ---------------------------------------------------------------------------
-# Figure 3: Clean 4-Column Layered Mechanistic Network (ZERO Crossing Chaos)
+# Figure 3 (Report Figure 4): Clean 4-Column Layered Mechanistic Network (Zero Overflow)
 # ---------------------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(8.6, 4.8), layout="constrained")
-ax.set_xlim(0, 16); ax.set_ylim(-0.3, 9.5); ax.axis("off")
-ax.set_title("Integrated 4-Layer Compound -> Target/Enzyme -> AOP & Clinical Outcome Network", loc="left", pad=6)
+fig, ax = plt.subplots(figsize=(9.2, 5.0), layout="constrained")
+ax.set_xlim(0, 16.8); ax.set_ylim(-0.95, 9.5); ax.axis("off")
+ax.set_title("Integrated 4-Layer Evidence Network: Compounds, Targets, AOP and Clinical Context", loc="left", pad=6)
 
 # Column headers
-for cx, ch in [(1.8, "1. Compounds"), (6.1, "2. Shared Targets / CYPs"), (10.5, "3. AOP Events"), (14.2, "4. Clinical / PGx")]:
+for cx, ch in [(1.85, "1. Compounds"), (6.25, "2. Shared Targets / CYPs"), (10.75, "3. AOP Events"), (14.85, "4. Clinical / PGx")]:
     ax.text(cx, 9.15, ch, ha="center", va="center", fontsize=8.0, fontweight="bold", color=OI_GRAY)
 
 nodes = {
-    # Col 1 (x=1.8): 7 compounds evenly spaced
-    "Zeta-Cyp":     (1.8, 8.0, OI_GREEN,  "#F3F8F7", "Zeta-Cypermethrin\n(Pyrethroid)"),
-    "Carbamazepine":(1.8, 6.7, OI_BLUE,   "#F4F7FB", "Carbamazepine\n(Psych/Anticonv.)"),
-    "Phenobarbital":(1.8, 5.4, OI_BLUE,   "#F4F7FB", "Phenobarbital\n(INCB Green)"),
-    "Diazepam":     (1.8, 4.0, OI_BLUE,   "#F4F7FB", "Diazepam\n(INCB Green)"),
-    "Flumazenil":   (1.8, 2.7, OI_ORANGE, "#FBF8F1", "Flumazenil\n(Antidote)"),
-    "Deltamethrin": (1.8, 1.4, OI_GREEN,  "#F3F8F7", "Deltamethrin\n(Pyrethroid)"),
-    "Fluoxetine":   (1.8, 0.2, OI_BLUE,   "#F4F7FB", "Fluoxetine\n(SSRI)"),
+    # Col 1 (x=1.85): 7 compounds evenly spaced
+    "Zeta-Cyp":     (1.85, 8.0, OI_GREEN,  "#F3F8F7", "Zeta-Cypermethrin\n(Pyrethroid)"),
+    "Carbamazepine":(1.85, 6.7, OI_BLUE,   "#F4F7FB", "Carbamazepine\n(Anticonvulsant)"),
+    "Phenobarbital":(1.85, 5.4, OI_BLUE,   "#F4F7FB", "Phenobarbital\n(INCB Green)"),
+    "Diazepam":     (1.85, 4.0, OI_BLUE,   "#F4F7FB", "Diazepam\n(INCB Green)"),
+    "Flumazenil":   (1.85, 2.7, OI_ORANGE, "#FBF8F1", "Flumazenil\n(Antidote)"),
+    "Deltamethrin": (1.85, 1.4, OI_GREEN,  "#F3F8F7", "Deltamethrin\n(Pyrethroid)"),
+    "Fluoxetine":   (1.85, 0.2, OI_BLUE,   "#F4F7FB", "Fluoxetine\n(SSRI)"),
 
-    # Col 2 (x=6.1): 4 hub targets aligned with their compounds
-    "SCN1A":        (6.1, 7.6, OI_DARK, "#F8FAFC", "SCN1A\n(VGSC)"),
-    "CYP3A4":       (6.1, 5.9, OI_DARK, "#F8FAFC", "CYP3A4 / POR\n(Phase I)"),
-    "GABRG2":       (6.1, 3.6, OI_DARK, "#F8FAFC", "GABRA1 / GABRG2\n(GABA-A)"),
-    "CYP2D6/2C19":  (6.1, 0.9, OI_DARK, "#F8FAFC", "CYP2D6 / CYP2C19\n(PK Enzymes)"),
+    # Col 2 (x=6.25): 4 hub targets aligned with their compounds
+    "SCN1A":        (6.25, 7.6, OI_DARK, "#F8FAFC", "SCN1A\n(VGSC)"),
+    "CYP3A4":       (6.25, 5.7, OI_DARK, "#F8FAFC", "CYP3A4 - POR\n(STRING / Reactome)"),
+    "GABRG2":       (6.25, 3.4, OI_DARK, "#F8FAFC", "GABRA1 / GABRG2\n(GABA-A)"),
+    "CYP2D6/2C19":  (6.25, 0.9, OI_DARK, "#F8FAFC", "CYP2D6 / CYP2C19\n(PK Enzymes)"),
 
-    # Col 3 (x=10.5): 2 AOP nodes
-    "AOP442":       (10.5, 7.6, OI_PURPLE, "#F8F5F9", "AOP 442 (MIE 1353)\nVGSC Disruption"),
-    "AOP10":        (10.5, 3.6, OI_PURPLE, "#F8F5F9", "AOP 10 (AO 613)\nEpileptic Seizure"),
+    # Col 3 (x=10.75): 2 AOP nodes
+    "AOP442":       (10.75, 7.6, OI_PURPLE, "#F8F5F9", "AOP 442 (MIE 1353)\nVGSC Disruption"),
+    "AOP10":        (10.75, 3.4, OI_PURPLE, "#F8F5F9", "AOP 10 (AO 613)\nEpileptic Seizure"),
 
-    # Col 4 (x=14.2): 2 Extra Credit nodes (Semantic consistency: Psych=Plum, PGx=Ochre)
-    "Psych":        (14.2, 6.2, OI_PURPLE, "#F8F5F9", "Psychiatric Disorders\n(Bipolar/MDD/Epilepsy)"),
-    "PGx":          (14.2, 1.8, OI_ORANGE, "#FBF8F1", "ClinPGx Variants\nHLA-B*15:02, CYP2D6"),
+    # Col 4 (x=14.85): 2 Extra Credit nodes (Semantically consistent: Psych=Plum, PGx=Ochre)
+    "Psych":        (14.85, 6.2, OI_PURPLE, "#F8F5F9", "CTD Condition Context\nSeizures / Neurodev.\n(see Figure 3)"),
+    "PGx":          (14.85, 1.6, OI_ORANGE, "#FBF8F1", "ClinPGx Variants\nHLA-B*15:02 (L1A)\nCYP2D6 / 2C19 (L3)"),
 }
 
+BOX_W = 2.85
 for k, (x, y, ec, fc, lbl) in nodes.items():
-    w, h = 2.6, 0.92
-    ax.add_patch(FancyBboxPatch((x - w/2, y - h/2), w, h, boxstyle="round,pad=0.03,rounding_size=0.12",
+    h = 1.08 if lbl.count("\n") >= 2 else 0.92
+    ax.add_patch(FancyBboxPatch((x - BOX_W/2, y - h/2), BOX_W, h, boxstyle="round,pad=0.03,rounding_size=0.12",
                                 fc=fc, ec=ec, lw=1.2, zorder=3))
-    ax.text(x, y, lbl, ha="center", va="center", fontsize=7.0, fontweight="bold", color=OI_DARK, zorder=4)
+    ax.text(x, y, lbl, ha="center", va="center", fontsize=6.6, fontweight="bold", color=OI_DARK, zorder=4)
 
-def clean_edge(n1, n2, dashed=False, color=OI_GRAY):
-    x1, y1 = nodes[n1][0] + 1.3, nodes[n1][1]
-    x2, y2 = nodes[n2][0] - 1.3, nodes[n2][1]
-    if abs(nodes[n1][0] - nodes[n2][0]) < 0.5:
-        x1, y1 = nodes[n1][0], nodes[n1][1] - 0.46
-        x2, y2 = nodes[n2][0], nodes[n2][1] + 0.46
-    ax.plot([x1, x2], [y1, y2], ls=(0, (4, 3)) if dashed else "-", color=color, lw=1.25, alpha=0.88, zorder=1)
+def clean_edge(n1, n2, dashed=False, color=OI_GRAY, rad=0.0):
+    x1, y1 = nodes[n1][0] + BOX_W/2, nodes[n1][1]
+    x2, y2 = nodes[n2][0] - BOX_W/2, nodes[n2][1]
+    ax.annotate("", xy=(x2, y2), xytext=(x1, y1), zorder=1,
+                arrowprops=dict(arrowstyle="-", connectionstyle=f"arc3,rad={rad}",
+                               color=color, lw=1.25, alpha=0.88,
+                               ls=(0, (4, 3)) if dashed else "-"))
 
-# Solid DB-observed edges
+# Solid DB-observed Compound -> Target / Enzyme edges (CTD / ChEMBL)
 clean_edge("Zeta-Cyp", "SCN1A", False, OI_GREEN)
 clean_edge("Zeta-Cyp", "CYP3A4", False, OI_GREEN)
 clean_edge("Carbamazepine", "SCN1A", False, OI_BLUE)
 clean_edge("Carbamazepine", "CYP3A4", False, OI_BLUE)
 clean_edge("Phenobarbital", "CYP3A4", False, OI_BLUE)
-clean_edge("Phenobarbital", "GABRG2", False, OI_BLUE)
 clean_edge("Diazepam", "GABRG2", False, OI_BLUE)
 clean_edge("Flumazenil", "GABRG2", False, OI_ORANGE)
 clean_edge("Deltamethrin", "CYP2D6/2C19", False, OI_GREEN)
 clean_edge("Fluoxetine", "CYP2D6/2C19", False, OI_BLUE)
 
-# Target -> Clinical/PGx solid edges (Semantic consistency: Psych=Plum, PGx=Ochre)
-clean_edge("SCN1A", "Psych", False, OI_PURPLE)
-clean_edge("GABRG2", "Psych", False, OI_PURPLE)
-clean_edge("CYP3A4", "PGx", False, OI_ORANGE)
-clean_edge("CYP2D6/2C19", "PGx", False, OI_ORANGE)
+# Solid DB-observed Target/Enzyme -> CTD Condition & ClinPGx edges
+clean_edge("SCN1A", "Psych", False, OI_PURPLE, rad=-0.06)
+clean_edge("GABRG2", "Psych", False, OI_PURPLE, rad=0.08)
+clean_edge("CYP3A4", "PGx", False, OI_ORANGE, rad=-0.08)
+clean_edge("CYP2D6/2C19", "PGx", False, OI_ORANGE, rad=0.04)
 
-# Dashed analyst-inferred edges (Target -> AOP)
+# Dashed inferred links to AOP outcomes (E03, E04, GABA-A -> AOP 10)
 clean_edge("SCN1A", "AOP442", True, OI_GRAY)
+clean_edge("Phenobarbital", "AOP10", True, OI_GRAY, rad=-0.10)
 clean_edge("GABRG2", "AOP10", True, OI_GRAY)
-# No causal edge is asserted between AOP 442 and AOP 10: no shared-event/KER evidence is archived.
+# Phenobarbital is shown as a pharmacological counter-action to the AOP 10 seizure outcome; this is not a mixture assay.
 
 ax.legend(handles=[
-    Line2D([0], [0], color=OI_BLUE, lw=1.5, label="Solid: DB-observed interaction"),
-    Line2D([0], [0], color=OI_GRAY, lw=1.5, ls="--", label="Dashed: Inferred AOP link"),
-    Patch(fc="#F8F5F9", ec=OI_PURPLE, label="Psychiatric Disease Hub"),
-    Patch(fc="#FBF8F1", ec=OI_ORANGE, label="ClinPGx / Antidote Hub"),
-], loc="lower center", bbox_to_anchor=(0.5, -0.05), ncol=4, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=7.0)
+    Line2D([0], [0], color=OI_BLUE, lw=1.5, label="Solid: DB-recorded / curated evidence"),
+    Line2D([0], [0], color=OI_GRAY, lw=1.5, ls="--", label="Dashed: Interpreted AOP link"),
+    Patch(fc="#F8F5F9", ec=OI_PURPLE, label="CTD condition context (Figure 3)"),
+    Patch(fc="#FBF8F1", ec=OI_ORANGE, label="ClinPGx context"),
+], loc="lower center", bbox_to_anchor=(0.5, -0.13), ncol=4, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=7.0)
 fig.savefig(OUT / "fig3_integrated_network.png", dpi=300)
 plt.close(fig)
 
@@ -801,7 +810,7 @@ fig.savefig(OUT / "fig4_string_and_expression.png", dpi=300)
 plt.close(fig)
 
 # ---------------------------------------------------------------------------
-# Figure 5: Extra Credit — ClinPGx Variants & ClinicalTrials.gov Audit
+# Figure 5: Individual drug-response annotations & ClinicalTrials.gov coverage audit
 # ---------------------------------------------------------------------------
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.6), layout="constrained")
 

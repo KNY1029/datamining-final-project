@@ -1,4 +1,4 @@
-"""Collect CTD (curated + psychiatric disease genes), Expression Atlas (E-MTAB-513) + GEO (GSE251778 MDD),
+"""Collect CTD (curated chemical-gene records + neuro/psychiatric condition-gene records), Expression Atlas (E-MTAB-513) + GEO (GSE251778 MDD),
 iLINCS (L1000), ClinPGx, and ClinicalTrials.gov v2 evidence for the 7 target compounds.
 Run from repository root: python data/collect_2_omics_clinical.py
 """
@@ -31,7 +31,7 @@ def write_csv(filename, fieldnames, rows):
     print(f"Saved {filename}: {len(rows)} rows")
 
 # ---------------------------------------------------------------------------
-# 1. CTD Chemical-Gene Interactions & Psychiatric Disease Genes
+# 1. CTD Chemical-Gene Interactions & Neuro/Psychiatric Condition Genes
 # ---------------------------------------------------------------------------
 ctd_rows = []
 ctd_xlsx = ROOT / "CTD_All_Ingredients_Human_Interactions.xlsx"
@@ -131,7 +131,7 @@ for comp, cid, tot_genes, kegg_hits in [
 
 write_csv("ctd_chemical_genes.csv", list(ctd_rows[0].keys()), ctd_rows)
 
-# CTD Psychiatric & Neurotoxicity Disease Genes
+# CTD Neuro/Psychiatric and Neurotoxicity Condition-Gene Links
 psych_rows = []
 ctd_dis_path = REF_SCRIPTS / "ctd_neuro_disease_genes.json"
 if ctd_dis_path.exists():
@@ -141,9 +141,12 @@ if ctd_dis_path.exists():
         "SCN1A", "SCN2A", "CACNA1A", "GABRA1", "GABRB2", "GABRG2", "SLC6A3", "SLC6A4",
         "DRD2", "HTR2A", "BDNF", "AKT1", "CASP3", "BCL2", "CYP3A4", "CYP2C19", "CYP2D6", "CYP2B6", "ABCB1", "POR"
     }
-    for g, diseases in dis_map.items():
+    for g, disease_info in dis_map.items():
         if g in key_genes:
-            for dis in diseases:
+            # The cache stores a mapping with `axes`, `count`, and `diseases`.
+            # Iterate only the disease names; iterating the mapping itself emits
+            # those three field names as if they were disease terms.
+            for dis in disease_info.get("diseases", []):
                 psych_rows.append({
                     "db_name": "CTD_DISEASE",
                     "record_id": f"CTD_DIS:{g}|{dis}",
