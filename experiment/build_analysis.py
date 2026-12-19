@@ -256,7 +256,7 @@ plt.close(fig)
 db_specs = [
     ("PubChem + INCB", "Standard chemical IDs (CID/InChIKey/SMILES) & INCB control schedule", ident, "REST API + INCB schedule", "data/compounds_identity.csv"),
     ("ChEMBL", "Quantitative human target bioactivity (IC50/Ki/EC50; AC50 separate)", chembl, "REST API (Homo sapiens)", "data/chembl_bioactivity.csv"),
-    ("CTD (Chemical-Gene)", "Curated human chemical-gene interactions (120-pair screen)", ctd_chem, "2026-09-21 / 2026-12-19", "data/ctd_chemical_genes.csv"),
+    ("CTD (Chemical-Gene)", "Curated human chemical-gene links (7 retained compounds; 120-pair screen separate)", ctd_chem, "2026-09-21 / 2026-12-19", "data/ctd_chemical_genes.csv"),
     ("CTD (Neuro/Psychiatric Conditions)", "Curated human gene links for the CTD neuro/psychiatric condition panel", ctd_psych, "Curated human disease", "data/ctd_psychiatric_genes.csv"),
     ("AOP-Wiki", "Causal MIE -> KE -> AO chains (AOP 10 seizure; AOP 442 VGSC)", aop, "HTML parse (Human/Mammal)", "data/aopwiki_pathways.csv"),
     ("Expression Atlas + GEO", "Adult brain/liver baseline TPM (E-MTAB-513) & MDD DEGs (GSE251778)", expr, "Human RNA-seq (Adult/Blood)", "data/expression_context.csv"),
