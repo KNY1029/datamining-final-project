@@ -151,11 +151,17 @@ ins_order = sorted(ins_totals.keys(), key=lambda x: ins_totals[x], reverse=True)
 drg_order = sorted(drg_totals.keys(), key=lambda x: drg_totals[x], reverse=True)
 mat = np.array([[pair_val.get((ins, drg), 0) for drg in drg_order] for ins in ins_order])
 
-from matplotlib.colors import ListedColormap
-pubu_base = plt.get_cmap("PuBu")
-hm_colors = ["#FFFFFF"] + [pubu_base(x) for x in np.linspace(0.14, 0.95, 19)]
-cmap_hm = ListedColormap(hm_colors)
-im = ax_hm.imshow(mat, cmap=cmap_hm, aspect="auto", vmin=-0.5, vmax=19.5)
+from matplotlib.colors import LinearSegmentedColormap
+cmap_hm = LinearSegmentedColormap.from_list(
+    "muted_navy",
+    ["#F5F7FA", "#E6EDF5", "#C4D6E8", "#7EA4C9", "#3B6E9C", "#1B3D63"],
+    N=256,
+)
+im = ax_hm.imshow(mat, cmap=cmap_hm, aspect="auto", vmin=0, vmax=19)
+ax_hm.set_xticks(np.arange(-0.5, len(drg_order), 1), minor=True)
+ax_hm.set_yticks(np.arange(-0.5, len(ins_order), 1), minor=True)
+ax_hm.grid(which="minor", color="white", linestyle="-", linewidth=0.7)
+ax_hm.tick_params(which="minor", bottom=False, left=False)
 ax_hm.spines["top"].set_visible(True); ax_hm.spines["right"].set_visible(True)
 ins_short = [x.replace("Zeta-Cypermethrin", "Zeta-Cyp.").replace("Lambda-cyhalothrin", "Lambda-Cyh.").replace("Piperonyl butoxide (PBO)", "PBO") for x in ins_order]
 drg_short = [x.replace("Carbamazepine", "Carbamaz.").replace("Phenobarbital", "Phenobarb.").replace("Amitriptyline", "Amitript.").replace("Fluoxetine", "Fluoxet.") for x in drg_order]
