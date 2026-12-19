@@ -257,7 +257,7 @@ Follow this exact ordered sequence (`Brief framing -> Visual/Table -> Interpreta
 # 7. Output, Mandatory Review-Fix-Reverify Loop & Completion Checklist
 
 ## 7.1. Core Execution & Omx Comparison Protocol
-1. Before the Omx evaluation run, preserve a read-only copy of the completed submitted report outside the output path. Inspect this skill's YAML and use its specified model/reasoning settings; set context to maximum. If model/reasoning settings are absent, use Solar Pro 4 with `max` reasoning.
+1. Before the Omx evaluation run, preserve a read-only copy of the completed submitted report outside the output path, and do **not** read that preserved reference report or copy saved prose from `report/build_report.py` until the fresh report draft is complete. Inspect this skill's YAML and use its specified model/reasoning settings; set context to maximum. If model/reasoning settings are absent, use Solar Pro 4 with `max` reasoning.
 2. Run `python experiment/build_analysis.py` and evidence audits, then have the selected Solar model author a fresh report from the regenerated evidence. Save executable DOCX-generation code as `report/build_report.py`, run it to create `report/report.docx`, and export `report/report.pdf` when a local renderer is available. Do not claim Solar authorship if the existing saved prose is merely rerun unchanged.
 3. Before grading, compare the new report with the preserved submitted report and prepare a concise difference summary (section order and coverage, candidate conclusions, key numbers and evidence, tables/figures, limitations and approximate length). Classify material items as retained, changed, omitted or added; do not score by sentence-level similarity.
 
