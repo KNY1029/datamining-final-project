@@ -525,10 +525,46 @@ def main():
     pair_map = {r["pair_id"]: r for r in pair_conv}
     p1, p2, p3, p4 = pair_map["Pair 1"], pair_map["Pair 2"], pair_map["Pair 3"], pair_map["Pair 4"]
 
-    add_pair_card(doc, 'Pair 1 \u2014 Zeta-Cypermethrin + Phenobarbital (INCB Green x Pyrethroid; KEGG Rank #1):', f'The pair shares {p1["ctd_human_shared"]} CTD human genes ({p1["kegg_metab_shared"]} metabolism, {p1["kegg_neuro_shared"]} synaptic, {p1["psychiatric_nodes"]} condition-panel: {p1["shared_condition_terms"]}), converging on hepatic CYP2B6/CYP3A4/CYP2C19/CYP2D6 and synaptic CASP3/ITPR1/MAPK8 (Figure 5a). Mechanistic hypothesis: co-exposure creates competing PK and PD effects—Phenobarbital-induced CYP metabolism may accelerate pyrethroid clearance while GABA-A enhancement counteracts pyrethroid-driven neuronal hyperexcitability (a protective/antagonistic direction), though altered metabolite timing could shift toxicity with dose. Supporting literature confirms human PXR/CYP induction (Li et al., 2019; DailyMed phenobarbital label) and GABAergic seizure suppression (Loscher & Rogawski, 2012), and two generic-cypermethrin studies reported protective effects of Phenobarbital pretreatment or post-poisoning therapy (El-Tawil & Abdel-Rahman, 2001; Salawu et al., 2000), while exact Zeta-Cypermethrin co-exposure remains untested.')
-    add_pair_card(doc, 'Pair 2 \u2014 Zeta-Cypermethrin + Carbamazepine (Mood Stabilizer/Anticonvulsant x Pyrethroid; KEGG Rank #3 / CTD #1):', f'This pair shares {p2["ctd_human_shared"]} CTD human genes ({p2["kegg_metab_shared"]} metabolism, {p2["kegg_neuro_shared"]} synaptic, {p2["psychiatric_nodes"]} condition-panel: {p2["shared_condition_terms"]}), anchored on the sodium channel SCN1A and hepatic CYP3A4/CYP2B6/CYP2C19/CYP2D6 (Figure 5b). Mechanistic hypothesis: direct PD channel opposition paired with time-dependent PK shifts—Zeta-Cypermethrin prolongs VGSC opening whereas Carbamazepine stabilizes inactivated VGSCs to suppress repetitive firing (Soderlund, 2012), while Carbamazepine CYP3A4 auto-induction (DailyMed carbamazepine label, 2026) progressively alters clearance, making the net interaction dependent on dose ratio and exposure duration. Carbamazepine also carries ClinPGx markers HLA-B*15:02 (Level 1A) and SCN1A rs3812718 (Level 2B).')
-    add_pair_card(doc, 'Pair 3 \u2014 Deltamethrin + Fluoxetine (SSRI x Pyrethroid; KEGG Rank #5):', f'The pair shares {p3["ctd_human_shared"]} CTD human genes ({p3["kegg_metab_shared"]} metabolism, {p3["kegg_neuro_shared"]} synaptic, {p3["psychiatric_nodes"]} condition-panel: {p3["shared_condition_terms"]}), centered on hepatic CYP2D6/CYP2C19/CYP3A4 and synaptic SLC6A3/CASP3/BCL2 (Figure 5c). Mechanistic hypothesis: conditional PK inhibition—because Fluoxetine (an SSRI antidepressant) inhibits CYP2D6 and CYP2C19 (DailyMed fluoxetine label, 2026; Harvey & Preskorn, 2001), co-exposure could slow Deltamethrin clearance and elevate internal exposure if those enzymes substantially clear Deltamethrin; meanwhile, SLC6A3 links to curated ADHD and Parkinson terms in CTD as a database association rather than proof of causation. Enzyme-specific Deltamethrin clearance share and human ChEMBL IC50 remain unavailable, and CPIC 2023 recommends no genotype-only dosing change for Fluoxetine monotherapy (PMID:37032427).')
-    add_pair_card(doc, 'Pair 4 \u2014 Diazepam + Flumazenil (INCB Antidote Control; Competitive Antagonism):', f'The control shares {p4["ctd_human_shared"]} CTD human genes ({p4["kegg_neuro_shared"]} synaptic: GABRB3 and GABRG2; {p4["psychiatric_nodes"]} condition-panel; Figure 5d), backed by nanomolar GABA-A binding (Ki 6.60 nM vs 0.60 nM). Established mechanism: direct competitive PD antagonism at the benzodiazepine site, where Flumazenil reverses Diazepam sedation (Skielboe et al., 1989). At high micromolar concentrations, however, Diazepam can engage low-affinity sites insensitive to Flumazenil (Wang et al., 2021, PMID:35008465), making reversal concentration-dependent.')
+    add_pair_card(
+        doc,
+        'Pair 1 \u2014 Zeta-Cypermethrin + Phenobarbital (INCB Green x Pyrethroid; KEGG Rank #1):',
+        f'The pair shares {p1["ctd_human_shared"]} CTD human genes ({p1["kegg_metab_shared"]} metabolism, {p1["kegg_neuro_shared"]} synaptic, {p1["psychiatric_nodes"]} condition-panel: {p1["shared_condition_terms"]}), converging on hepatic CYP2B6/CYP3A4/CYP2C19/CYP2D6 and synaptic CASP3/ITPR1/MAPK8 (Figure 5a). Mechanistic hypothesis: co-exposure creates competing PK and PD effects—Phenobarbital-induced CYP metabolism may accelerate pyrethroid clearance while GABA-A enhancement counteracts pyrethroid-driven neuronal hyperexcitability (a protective/antagonistic direction), though altered metabolite timing could shift toxicity with dose.',
+    )
+    add_pair_card(
+        doc,
+        'Supporting evidence & caveat:',
+        'Human PXR/CYP induction (Li et al., 2019; DailyMed phenobarbital label) and GABAergic seizure suppression (Loscher & Rogawski, 2012) support this mechanism. Two generic-cypermethrin studies reported protective effects of Phenobarbital pretreatment or post-poisoning therapy (El-Tawil & Abdel-Rahman, 2001; Salawu et al., 2000), while exact Zeta-Cypermethrin co-exposure remains untested.',
+    )
+    add_pair_card(
+        doc,
+        'Pair 2 \u2014 Zeta-Cypermethrin + Carbamazepine (Mood Stabilizer/Anticonvulsant x Pyrethroid; KEGG Rank #3 / CTD #1):',
+        f'This pair shares {p2["ctd_human_shared"]} CTD human genes ({p2["kegg_metab_shared"]} metabolism, {p2["kegg_neuro_shared"]} synaptic, {p2["psychiatric_nodes"]} condition-panel: {p2["shared_condition_terms"]}), anchored on the sodium channel SCN1A and hepatic CYP3A4/CYP2B6/CYP2C19/CYP2D6 (Figure 5b). Mechanistic hypothesis: direct PD channel opposition paired with time-dependent PK shifts—Zeta-Cypermethrin prolongs VGSC opening whereas Carbamazepine stabilizes inactivated VGSCs to suppress repetitive firing (Soderlund, 2012).',
+    )
+    add_pair_card(
+        doc,
+        'Supporting evidence & caveat:',
+        'Carbamazepine induces CYP3A4 and its own metabolism over time (auto-induction; DailyMed carbamazepine label, 2026), making the net interaction dependent on dose ratio and exposure duration. Carbamazepine also carries ClinPGx markers HLA-B*15:02 (Level 1A) and SCN1A rs3812718 (Level 2B).',
+    )
+    add_pair_card(
+        doc,
+        'Pair 3 \u2014 Deltamethrin + Fluoxetine (SSRI x Pyrethroid; KEGG Rank #5):',
+        f'The pair shares {p3["ctd_human_shared"]} CTD human genes ({p3["kegg_metab_shared"]} metabolism, {p3["kegg_neuro_shared"]} synaptic, {p3["psychiatric_nodes"]} condition-panel: {p3["shared_condition_terms"]}), centered on hepatic CYP2D6/CYP2C19/CYP3A4 and synaptic SLC6A3/CASP3/BCL2 (Figure 5c). Mechanistic hypothesis: conditional PK inhibition—because Fluoxetine (an SSRI antidepressant) inhibits CYP2D6 and CYP2C19 (DailyMed fluoxetine label, 2026; Harvey & Preskorn, 2001), co-exposure could slow Deltamethrin clearance and elevate internal exposure if those enzymes substantially clear Deltamethrin.',
+    )
+    add_pair_card(
+        doc,
+        'Supporting evidence & caveat:',
+        'SLC6A3 links to curated ADHD and Parkinson terms in CTD as a database association rather than proof of causation. Enzyme-specific Deltamethrin clearance share and human ChEMBL IC50 remain unavailable, and CPIC 2023 recommends no genotype-only dosing change for Fluoxetine monotherapy (PMID:37032427).',
+    )
+    add_pair_card(
+        doc,
+        'Pair 4 \u2014 Diazepam + Flumazenil (INCB Antidote Control; Competitive Antagonism):',
+        f'The control shares {p4["ctd_human_shared"]} CTD human genes ({p4["kegg_neuro_shared"]} synaptic: GABRB3 and GABRG2; {p4["psychiatric_nodes"]} condition-panel; Figure 5d), backed by nanomolar GABA-A binding (Ki 6.60 nM vs 0.60 nM). Established mechanism: direct competitive PD antagonism at the benzodiazepine site, where Flumazenil reverses Diazepam sedation (Skielboe et al., 1989).',
+    )
+    add_pair_card(
+        doc,
+        'Supporting evidence & caveat:',
+        'At high micromolar concentrations, Diazepam can engage low-affinity sites insensitive to Flumazenil (Wang et al., 2021, PMID:35008465), making reversal concentration-dependent.',
+    )
 
     # ===================== Section 4 =====================
     heading(doc, '4. Protein relationships, tissue expression and individual differences', 1)
