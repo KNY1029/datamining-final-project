@@ -187,7 +187,9 @@ for i, ins in enumerate(ins_order):
         else:
             ax_hm.text(j, i, "0", ha="center", va="center", fontsize=6.0, color="#9CA3AF")
         if is_sel:
-            ax_hm.add_patch(Rectangle((j - 0.48, i - 0.48), 0.96, 0.96, fill=False, ec=OI_GREEN, lw=2.0, zorder=5))
+            # High-contrast white halo + vivid amber border so selected dark-navy cells pop clearly
+            ax_hm.add_patch(Rectangle((j - 0.47, i - 0.47), 0.94, 0.94, fill=False, ec="#FFFFFF", lw=3.6, zorder=5))
+            ax_hm.add_patch(Rectangle((j - 0.47, i - 0.47), 0.94, 0.94, fill=False, ec="#F59E0B", lw=2.2, zorder=6))
 
 cbar = fig.colorbar(im, ax=ax_hm, fraction=0.036, pad=0.02, ticks=[0, 5, 10, 15, 19])
 cbar.ax.tick_params(labelsize=6.6)
