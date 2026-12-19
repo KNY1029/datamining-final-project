@@ -1083,12 +1083,12 @@ for cx, title, col in [
 
 comp_specs_exp = [
     ("Zeta-Cypermethrin", 10.2, OI_GREEN, "Pyrethroid (P1, P2)"),
-    ("Deltamethrin", 8.6, OI_GREEN, "Pyrethroid (P3)"),
-    ("Phenobarbital", 6.8, OI_BLUE, "INCB Sch. IV (P1)"),
-    ("Carbamazepine", 5.2, OI_BLUE, "Anticonvulsant (P2)"),
-    ("Fluoxetine", 3.6, OI_BLUE, "SSRI (P3)"),
-    ("Diazepam", 2.0, OI_BLUE, "INCB Sch. IV (P4)"),
-    ("Flumazenil", 0.5, OI_ORANGE, "Antidote (P4)"),
+    ("Carbamazepine", 8.6, OI_BLUE, "Anticonvulsant (P2)"),
+    ("Phenobarbital", 7.0, OI_BLUE, "INCB Sch. IV (P1)"),
+    ("Diazepam", 5.4, OI_BLUE, "INCB Sch. IV (P4)"),
+    ("Flumazenil", 3.8, OI_ORANGE, "Antidote (P4)"),
+    ("Deltamethrin", 2.2, OI_GREEN, "Pyrethroid (P3)"),
+    ("Fluoxetine", 0.6, OI_BLUE, "SSRI (P3)"),
 ]
 comp_pos_exp = {}
 for name, y, col, sub in comp_specs_exp:
