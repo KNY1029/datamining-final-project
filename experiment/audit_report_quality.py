@@ -54,12 +54,12 @@ def main():
         "table_compound_summary.csv", "table_pgx_trials_summary.csv",
     ]
     req_figs = [
-        "fig0_kegg_screening.png", "fig1_db_linkage_map.png", "fig2_pair_shared_nodes.png",
-        "fig3_integrated_network.png", "fig3b_expanded_network.png", "fig4_string_and_expression.png",
-        "fig5_pgx_and_trials_audit.png", "fig6_pair_gene_membership.png",
+        "fig1_kegg_screening.png", "fig2_db_linkage_map.png", "fig3_pair_shared_nodes.png",
+        "fig4_core_network.png", "fig5_expanded_network.png", "fig6_pair_gene_membership.png",
+        "fig7_string_and_expression.png", "fig8_pgx_and_trials_audit.png",
     ]
     missing_assets = [f for f in req_csvs + req_figs if not (EXP_DIR / f).exists()]
-    gate(2, "All 7 summary CSVs and 8 PNG figures exist", not missing_assets, f"missing={missing_assets}")
+    gate(2, "All 7 summary CSVs and 8 1:1-named PNG figures exist", not missing_assets, f"missing={missing_assets}")
 
     # Gate 03: Consolidated external literature CSV exists
     ext_lit = DATA_DIR / "external_literature_evidence.csv"
@@ -95,9 +95,9 @@ def main():
     found_banned = [b for b in banned if b.lower() in all_text.lower()]
     gate(7, "Zero prohibited terms or uncited help URLs", not found_banned, f"found={found_banned}")
 
-    # Gate 08: Zero ASCII arrow chains (->) inside body prose
-    arrows = [p.text[:50] for p in paras if "->" in p.text and not re.match(r"^(Table|Figure)\s+\d+", p.text)]
-    gate(8, "Zero inline ASCII '->' chains in narrative prose", not arrows, f"found={arrows[:3]}")
+    # Gate 08: Zero ASCII arrow chains (->) or unspaced CSV semicolons (;A-Z) inside narrative prose
+    arrows = [p.text[:50] for p in paras if ("->" in p.text or re.search(r";[A-Za-z]", p.text)) and not re.match(r"^(Table|Figure)\s+\d+", p.text)]
+    gate(8, "Zero inline ASCII '->' chains or unspaced CSV semicolons in prose", not arrows, f"found={arrows[:3]}")
 
     # Gate 09: All H1/H2 headings are concise noun phrases (no How/Why/What clauses)
     headings = [p.text.strip() for p in paras if re.match(r"^[1-6](\.\d+)?\.\s+[A-Z]", p.text.strip())]

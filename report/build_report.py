@@ -118,6 +118,10 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
+def fmt_list(csv_semi):
+    return ", ".join(x.strip() for x in str(csv_semi).split(";") if x.strip())
+
+
 def display_text(value):
     return (str(value).replace(" uM", " µM")
             .replace("a2/b3/g2", "α2/β3/γ2").replace("a5/b3/g2", "α5/β3/γ2")
@@ -370,7 +374,7 @@ def main():
     srun.font.color.rgb = H2_COLOR
 
     body(doc, f'We compared {n_pairs} chemical pairs using public biomedical and toxicological database extracts. The {n_comps} compounds include two pyrethroid insecticides, four medicines acting on the central nervous system (CNS) or listed by the International Narcotics Control Board (INCB), and one medicine that reverses benzodiazepine sedation. We asked whether each pair affects some of the same genes, proteins or biological pathways, which could make the effects of combined exposure different from those of either substance alone.')
-    body(doc, f'Screening 120 insecticide-drug pairs with official KEGG gene sets selected three candidate pairs (Zeta-Cypermethrin + Phenobarbital, Zeta-Cypermethrin + Carbamazepine, and Deltamethrin + Fluoxetine), alongside Diazepam + Flumazenil as an established antagonism control. Across these pairs, shared genes concentrate in hepatic cytochrome P450 metabolism and synaptic/sodium-channel pathways, with distinct pharmacogenomic risk markers such as Carbamazepine HLA-B*15:02. Because no direct human co-exposure experiments were found for Pairs 1-3 in the collected databases or our targeted PubMed search (which retrieved only generic cypermethrin-Phenobarbital pretreatment/treatment studies), these findings define mechanistic interaction hypotheses for follow-up testing.')
+    body(doc, f'Screening 120 insecticide-drug pairs with official KEGG gene sets selected three candidate pairs (Zeta-Cypermethrin + Phenobarbital, Zeta-Cypermethrin + Carbamazepine, and Deltamethrin + Fluoxetine), alongside Diazepam + Flumazenil as an established antagonism control. Across these pairs, shared genes concentrate in hepatic cytochrome P450 metabolism and synaptic/sodium-channel pathways, with distinct pharmacogenomic risk markers such as Carbamazepine HLA-B*15:02. Because no direct human co-exposure experiments were found for Pairs 1-3 in the collected databases or our targeted PubMed search (which retrieved only generic cypermethrin-Phenobarbital pretreatment/treatment studies), these findings define mechanistic hypotheses for follow-up testing, with Pair 3 (Deltamethrin + Fluoxetine) emerging as the clearest priority for mixture-exposure testing due to CYP2D6/CYP2C19 inhibition.')
 
     # ===================== Section 1 =====================
     heading(doc, '1. Data sources, compounds and candidate screening', 1)
@@ -397,7 +401,7 @@ def main():
 
     add_figure(
         doc,
-        os.path.join(EXPERIMENT, "fig0_kegg_screening.png"),
+        os.path.join(EXPERIMENT, "fig1_kegg_screening.png"),
         "Figure 1. Step 1 candidate screening. (a) Full 8 x 14 official KEGG pathway score matrix (Drug Metabolism 126 + "
         "Synaptic 330; amber-bordered boxes mark the 3 selected insecticide–drug pairs). (b) Top 10 pairs ranked by official "
         "KEGG sum and CTD tie-breaker, selecting three pairs with distinct drugs (solid bars = selected Pairs 1–3; faded bars = skipped with reason).",
@@ -437,7 +441,7 @@ def main():
 
     add_figure(
         doc,
-        os.path.join(EXPERIMENT, "fig1_db_linkage_map.png"),
+        os.path.join(EXPERIMENT, "fig2_db_linkage_map.png"),
         "Figure 2. Four-stage database workflow and a Carbamazepine example. The example distinguishes CTD's SCN1A association from the extracted ChEMBL assay on SCN9A.",
         width=Inches(6.20),
     )
@@ -478,7 +482,7 @@ def main():
 
     add_figure(
         doc,
-        os.path.join(EXPERIMENT, "fig2_pair_shared_nodes.png"),
+        os.path.join(EXPERIMENT, "fig3_pair_shared_nodes.png"),
         'Figure 3. (a) Gene counts within separate evidence groups. Condition-associated genes must be shared by both compounds; PGx genes may belong to either compound. Overlapping groups are not added. (b) Extracted records for each compound and database; gray cells show 0 matching records.',
         width=Inches(6.30),
     )
@@ -487,7 +491,7 @@ def main():
 
     add_figure(
         doc,
-        os.path.join(EXPERIMENT, "fig3_integrated_network.png"),
+        os.path.join(EXPERIMENT, "fig4_core_network.png"),
         "Figure 4. Core four-layer evidence network showing only the ten representative links selected from Table 3 (non-core links omitted for clarity). Solid lines show recorded or curated database evidence; dashed lines show inferred links to AOP events.",
         width=Inches(6.25),
     )
@@ -496,7 +500,7 @@ def main():
 
     add_figure(
         doc,
-        os.path.join(EXPERIMENT, "fig3b_expanded_network.png"),
+        os.path.join(EXPERIMENT, "fig5_expanded_network.png"),
         "Figure 5. Expanded four-layer network displaying all 23 pathway, condition-panel, and ClinPGx genes (77 CTD edges; only the 57 non-pathway CTD shared genes are omitted for legibility). Solid lines show DB-recorded links; dashed lines show inferred links to AOP 10 and AOP 442.",
         width=Inches(6.45),
     )
@@ -506,7 +510,7 @@ def main():
         [
             f"{r['pair_id']}: {r['compound_a']} + {r['compound_b']}",
             f"KEGG {r['kegg_metab_shared']}M / {r['kegg_neuro_shared']}N; CTD {r['ctd_human_shared']}",
-            f"Shared condition genes {r['psychiatric_nodes']}; PGx context {r['pgx_gene_count']} ({r['pgx_variant_genes']})",
+            f"Shared condition genes {r['psychiatric_nodes']}; PGx context {r['pgx_gene_count']} ({fmt_list(r['pgx_variant_genes'])})",
             r["aop_pathway_link"],
             r["interaction_class"],
             r["counter_evidence_and_gap"],
@@ -550,7 +554,7 @@ def main():
     add_pair_card(
         doc,
         'Pair 1 \u2014 Zeta-Cypermethrin + Phenobarbital (INCB Green x Pyrethroid; KEGG Rank #1):',
-        f'The pair shares {p1["ctd_human_shared"]} CTD human genes ({p1["kegg_metab_shared"]} KEGG metabolism, {p1["kegg_neuro_shared"]} KEGG synaptic, {p1["psychiatric_nodes"]} condition-panel: {p1["shared_condition_terms"]}), converging on hepatic CYP2B6/CYP3A4/CYP2C19/CYP2D6 and synaptic CASP3/ITPR1/MAPK8 (Figure 6a).',
+        f'The pair shares {p1["ctd_human_shared"]} CTD human genes ({p1["kegg_metab_shared"]} KEGG metabolism, {p1["kegg_neuro_shared"]} KEGG synaptic, {p1["psychiatric_nodes"]} condition-panel: {fmt_list(p1["shared_condition_terms"])}), converging on hepatic CYP2B6/CYP3A4/CYP2C19/CYP2D6 and synaptic CASP3/ITPR1/MAPK8 (Figure 6a).',
     )
     add_pair_sub(
         'As a working hypothesis, co-exposure could produce competing PK and PD effects in which Phenobarbital-induced CYP metabolism accelerates pyrethroid clearance while GABA-A enhancement counteracts pyrethroid-driven neuronal hyperexcitability (a protective or antagonistic direction).',
@@ -564,7 +568,7 @@ def main():
     add_pair_card(
         doc,
         'Pair 2 \u2014 Zeta-Cypermethrin + Carbamazepine (Mood Stabilizer/Anticonvulsant x Pyrethroid; KEGG Rank #3 / CTD #1):',
-        f'This pair shares {p2["ctd_human_shared"]} CTD human genes ({p2["kegg_metab_shared"]} KEGG metabolism, {p2["kegg_neuro_shared"]} KEGG synaptic, {p2["psychiatric_nodes"]} condition-panel: {p2["shared_condition_terms"]}), anchored on the sodium channel SCN1A and hepatic CYP3A4/CYP2B6/CYP2C19/CYP2D6 (Figure 6b).',
+        f'This pair shares {p2["ctd_human_shared"]} CTD human genes ({p2["kegg_metab_shared"]} KEGG metabolism, {p2["kegg_neuro_shared"]} KEGG synaptic, {p2["psychiatric_nodes"]} condition-panel: {fmt_list(p2["shared_condition_terms"])}), anchored on the sodium channel SCN1A and hepatic CYP3A4/CYP2B6/CYP2C19/CYP2D6 (Figure 6b).',
     )
     add_pair_sub(
         'As a working hypothesis, co-exposure may combine direct PD channel opposition with time-dependent PK shifts, because Zeta-Cypermethrin prolongs VGSC opening whereas Carbamazepine stabilizes inactivated VGSCs to suppress repetitive firing (Soderlund, 2012).',
@@ -578,7 +582,7 @@ def main():
     add_pair_card(
         doc,
         'Pair 3 \u2014 Deltamethrin + Fluoxetine (SSRI x Pyrethroid; KEGG Rank #5):',
-        f'The pair shares {p3["ctd_human_shared"]} CTD human genes ({p3["kegg_metab_shared"]} KEGG metabolism, {p3["kegg_neuro_shared"]} KEGG synaptic, {p3["psychiatric_nodes"]} condition-panel: {p3["shared_condition_terms"]}), centered on hepatic CYP2D6/CYP2C19/CYP3A4 and synaptic SLC6A3/CASP3/BCL2 (Figure 6c).',
+        f'The pair shares {p3["ctd_human_shared"]} CTD human genes ({p3["kegg_metab_shared"]} KEGG metabolism, {p3["kegg_neuro_shared"]} KEGG synaptic, {p3["psychiatric_nodes"]} condition-panel: {fmt_list(p3["shared_condition_terms"])}), centered on hepatic CYP2D6/CYP2C19/CYP3A4 and synaptic SLC6A3/CASP3/BCL2 (Figure 6c).',
     )
     add_pair_sub(
         'As a working hypothesis, conditional PK inhibition may occur: because Fluoxetine (an SSRI antidepressant) inhibits CYP2D6 and CYP2C19 (DailyMed fluoxetine label, 2026; Harvey & Preskorn, 2001), co-exposure could slow Deltamethrin clearance and elevate internal exposure if those enzymes substantially clear Deltamethrin.',
@@ -612,7 +616,7 @@ def main():
 
     add_figure(
         doc,
-        os.path.join(EXPERIMENT, "fig4_string_and_expression.png"),
+        os.path.join(EXPERIMENT, "fig7_string_and_expression.png"),
         'Figure 7. (a) STRING functional and physical scores. A connecting line is drawn only when both scores are available; missing physical scores are labelled without a point. CYP3A4-POR falls from 0.979 to 0.597. (b) Adult brain and liver RNA expression in E-MTAB-513. The log10(TPM + 1) transformation compresses large values and retains zero; bar heights are transformed values, not raw TPM.',
         width=Inches(6.35),
     )
@@ -626,7 +630,7 @@ def main():
 
     add_figure(
         doc,
-        os.path.join(EXPERIMENT, "fig5_pgx_and_trials_audit.png"),
+        os.path.join(EXPERIMENT, "fig8_pgx_and_trials_audit.png"),
         'Figure 8. (a) ClinPGx annotation counts and evidence levels. (b) Registered study counts on a logarithmic axis: equal distances represent equal ratios. Zero studies are labelled without a point because zero cannot be placed on a log axis. Counts include search hits; verified interventions and exclusions are distinguished in Table 5.',
         width=Inches(6.35),
     )
@@ -742,7 +746,7 @@ def main():
     )
 
     heading(doc, "5.1. Significance and limitations", 2)
-    add_pair_card(doc, 'Significance and candidate prioritization.', f'Screening 120 insecticide-drug pairs with official KEGG drug-metabolism (126 genes) and synaptic (330 genes) sets prioritized three mechanistically interpretable candidate pairs alongside a calibrated antagonism benchmark (Pair 4), identified exact multi-layer hub genes (CYP2D6, CYP3A4, SCN1A, SLC6A3), and verified adult brain/liver tissue context and drug-level PGx risk markers (such as Carbamazepine HLA-B*15:02). Because the same CTD and KEGG overlaps guided pair selection, these shared-gene counts represent prioritization evidence rather than independent post-hoc validation.')
+    add_pair_card(doc, 'Significance and candidate prioritization.', f'Screening 120 insecticide-drug pairs with official KEGG drug-metabolism (126 genes) and synaptic (330 genes) sets prioritized three mechanistically interpretable candidate pairs alongside a calibrated antagonism benchmark (Pair 4), identified exact multi-layer hub genes (CYP2D6, CYP3A4, SCN1A, SLC6A3), and verified adult brain/liver tissue context and drug-level PGx risk markers (such as Carbamazepine HLA-B*15:02). Among the three candidates, Pair 3 (Deltamethrin + Fluoxetine) stands out as the highest priority for mixture-exposure testing because CYP2D6/CYP2C19 inhibition could raise pyrethroid exposure, whereas Pairs 1 and 2 involve competing or dose-dependent PK/PD directions. Because the same CTD and KEGG overlaps guided pair selection, these shared-gene counts represent prioritization evidence rather than independent post-hoc validation.')
     add_pair_card(doc, 'Absence of direct mixture assays and human pyrethroid data.', f'Although this workflow integrated 12 public databases and 13 verified external papers and FDA labels, no direct co-exposure dose-response experiment was found for Pairs 1-3 (only generic cypermethrin-Phenobarbital pretreatment and treatment studies were retrieved), and human quantitative ChEMBL IC50/Ki, iLINCS LIB_5, ClinPGx, and mixture clinical-trial records remain unavailable for both pyrethroids. Confirming synergy or estimating clinical risk requires comparing measured mixture responses against single-compound baselines.')
     add_pair_card(doc, 'Biological context boundaries.', f"AOP 10 provides adult seizure context without establishing picrotoxin-site binding for benzodiazepine-site drugs. AOP 442's developmental cognitive outcome (AO 402), whole-blood MDD expression (GSE251778), and human cell-line iLINCS signatures offer contextual support rather than direct adult brain mixture toxicity, and baseline RNA abundance does not directly measure enzyme activity.")
 

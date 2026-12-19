@@ -6,10 +6,10 @@ Reproducible final project repository for Data Mining (2026-2). This project int
 
 | Folder | Role | Key Files |
 |---|---|---|
-| `data/` | Standardized DB extracts (CSV with `db_name`, `record_id`, `source_url`, `retrieved`, `species`, `evidence_status`) & collection scripts | `collect_1_chem_pathway.py`, `collect_2_omics_clinical.py`, 13 curated CSVs |
-| `experiment/` | Cross-DB network integration, shared-node metrics, `matplotlib` figures, and audit log | `build_analysis.py`, `7 table_*.csv files`, `6 fig*.png files`, `attempt_log.md` |
-| `skill/` | Instructions and audit gates for `Solar Pro 4` / coding agents | `skill/evidence-report/SKILL.md` |
-| `report/` | Reproducible English final report (`<= 20 pages`) & build script | `build_report.py`, `report.docx`, `report.pdf` |
+| `data/` | Standardized DB extracts (CSV with `db_name`, `record_id`, `source_url`, `retrieved`, `species`, `evidence_status`), consolidated literature/FDA label table, & collection scripts | `collect_1_chem_pathway.py`, `collect_2_omics_clinical.py`, `collect_ilincs_live.py`, 15 curated CSVs (including `external_literature_evidence.csv`) |
+| `experiment/` | Cross-DB network integration, shared-node metrics, `matplotlib` figures (`fig1_`–`fig8_`), automated 20-point audit gate, and attempt log | `build_analysis.py`, `audit_report_quality.py`, `verify_evidence.py`, `check_numbers.py`, `7 table_*.csv` + `expanded_network_stats.csv`, `8 fig1_*.png–fig8_*.png`, `attempt_log.md` |
+| `skill/` | Primary reproduction skill and 4 bundled companion skills for `Solar Pro 4` / coding agents | `skill/evidence-report/SKILL.md` + bundled `scientific-visualization`, `scientific-writing`, `humanizer`, `docx` |
+| `report/` | Reproducible English final report (`13 pages`, `<= 20 pages`, `11pt` body) & build script | `build_report.py`, `report.docx`, `report.pdf` |
 
 ## Candidate Pairs Evaluated
 1. **Zeta-Cypermethrin + Phenobarbital** (INCB Green List x Type II Pyrethroid; Official KEGG Rank #1)
@@ -22,8 +22,9 @@ Reproducible final project repository for Data Mining (2026-2). This project int
 python -m pip install -r requirements.txt
 python data/collect_1_chem_pathway.py     # Optional: re-fetch PubChem, ChEMBL, AOP-Wiki, KEGG, Reactome, STRING
 python data/collect_2_omics_clinical.py   # Optional: re-fetch iLINCS, ClinPGx, ClinicalTrials + local/archived CTD & Atlas/GEO
-python experiment/build_analysis.py       # Generates experiment/table_*.csv and 6 fig*.png files
+python experiment/build_analysis.py       # Generates experiment/table_*.csv, expanded_network_stats.csv, and 8 fig1_*.png-fig8_*.png files
 python report/build_report.py             # Generates report/report.docx; export PDF separately using Word/LibreOffice
+python experiment/audit_report_quality.py # Runs all 20 automated quality, formatting, evidence & number-check gates
 ```
 
 ## Reproducibility Settings & Agent Instructions (for Omx / Solar Pro 4)

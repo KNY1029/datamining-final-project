@@ -24,6 +24,7 @@ E-MTAB-513.sdrf.txt
 번역본/
 *.pptx
 *.pdf
+!report/report.pdf
 w12-1-*.html
 translate_*.py
 

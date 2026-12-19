@@ -247,7 +247,7 @@ ax0.legend(handles=[
     Patch(fc=OI_VERM, label="KEGG Synaptic (330)"),
     Patch(fc="#D1D5DB", alpha=0.6, label="Faded = Skipped (tie/dup/rank)"),
 ], loc="upper center", bbox_to_anchor=(0.45, -0.15), ncol=3, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=6.7)
-fig.savefig(OUT / "fig0_kegg_screening.png", dpi=300)
+fig.savefig(OUT / "fig1_kegg_screening.png", dpi=300)
 plt.close(fig)
 
 # ---------------------------------------------------------------------------
@@ -618,7 +618,7 @@ ax.legend(handles=[
     Line2D([0], [0], color=OI_GREEN, lw=1.6, label="Solid: DB-recorded identifier join"),
     Line2D([0], [0], color=OI_GRAY, lw=1.6, ls="--", label="Dashed: Inferred / interpretive AOP link")
 ], loc="lower center", bbox_to_anchor=(0.5, -0.07), ncol=2, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=7.3)
-fig.savefig(OUT / "fig1_db_linkage_map.png", dpi=300)
+fig.savefig(OUT / "fig2_db_linkage_map.png", dpi=300)
 plt.close(fig)
 
 # ---------------------------------------------------------------------------
@@ -675,7 +675,7 @@ for i in range(len(comps_7)):
                  fontweight="bold" if val > 0 else "normal",
                  color="#1E3A5F" if val > 0 else "#9CA3AF")
 
-fig.savefig(OUT / "fig2_pair_shared_nodes.png", dpi=300)
+fig.savefig(OUT / "fig3_pair_shared_nodes.png", dpi=300)
 plt.close(fig)
 
 # ---------------------------------------------------------------------------
@@ -758,7 +758,7 @@ ax.legend(handles=[
     Patch(fc="#F8F5F9", ec=OI_PURPLE, label="CTD condition context (Figure 3)"),
     Patch(fc="#FBF8F1", ec=OI_ORANGE, label="ClinPGx context"),
 ], loc="lower center", bbox_to_anchor=(0.5, -0.13), ncol=4, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=7.0)
-fig.savefig(OUT / "fig3_integrated_network.png", dpi=300)
+fig.savefig(OUT / "fig4_core_network.png", dpi=300)
 plt.close(fig)
 
 # ---------------------------------------------------------------------------
@@ -823,7 +823,7 @@ ax2.set_title("(b) Adult Human Tissue Context (Brain vs Liver)", loc="left", fon
 ax2.legend(loc="lower right", fontsize=7.0, frameon=True, facecolor="white", edgecolor="#D1D5DB")
 ax2.grid(axis="x", linestyle=":", color="#CCCCCC", alpha=0.8); ax2.set_axisbelow(True)
 
-fig.savefig(OUT / "fig4_string_and_expression.png", dpi=300)
+fig.savefig(OUT / "fig7_string_and_expression.png", dpi=300)
 plt.close(fig)
 
 # ---------------------------------------------------------------------------
@@ -872,7 +872,7 @@ for yi, v in zip(yy1, ct_counts):
     lbl = "0 (Clinical gap)" if v==0 else f"{v:,} studies"
     ax2.text(max(v, 0.8)*1.18, yi, lbl, va="center", fontsize=7.4, color="#991B1B" if v==0 else OI_DARK)
 
-fig.savefig(OUT / "fig5_pgx_and_trials_audit.png", dpi=300)
+fig.savefig(OUT / "fig8_pgx_and_trials_audit.png", dpi=300)
 plt.close(fig)
 
 # ---------------------------------------------------------------------------
@@ -1184,7 +1184,7 @@ ax.legend(handles=[
     FancyBboxPatch((0, 0), 1, 1, fc="white", ec=OI_PURPLE, lw=1.7, label="Plum border = CTD Condition / AOP  |  * = ClinPGx gene"),
 ], loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=2, frameon=True, facecolor="white", edgecolor="#D1D5DB", fontsize=6.8)
 
-fig.savefig(OUT / "fig3b_expanded_network.png", dpi=300)
+fig.savefig(OUT / "fig5_expanded_network.png", dpi=300)
 plt.close(fig)
 
 write_csv(
