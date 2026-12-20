@@ -47,7 +47,7 @@ python experiment/audit_report_quality.py # Runs all 20 automated quality, forma
 >
 > Do not fabricate numbers, citations or PMIDs, and do not mention discontinued chemical-protein databases. The 20-page cap applies to the submitted report; a reproduction is not penalized solely for exceeding it."
 
-**Two things that cost a reproduction the most time, and how to avoid them.** Both are documented in Section 7.2 of the skill. First, `experiment/verify_evidence.py` (Gate 18) asserts a few **literal** label strings, so Table 4's Pair 2 row must contain `KEGG Rank #3 / CTD #1`, its Pair 3 row must contain `SSRI x Pyrethroid; KEGG Rank #5`, and the `NCT07838701` discussion must contain both `indoor residual spraying` and `vector-control`. Second, `report/build_report.py` is about 1,100 lines, so read a wide window and copy a match string verbatim before editing it rather than reconstructing one from memory.
+The two failure modes that cost past reproductions the most time, the literal label strings Gate 18 asserts and edit thrash on the 1,100-line generator, are documented where the agent needs them: `SKILL.md` Section 7.2 and Section 8.1.
 
 ## Evidence validation
 
