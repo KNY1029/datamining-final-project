@@ -246,7 +246,10 @@ def main():
                 with open(t2_csv, encoding="utf-8-sig") as _f:
                     _conv = list(_csv.DictReader(_f))
                 for _i, _row in enumerate(_conv[:3]):
-                    _dis = [d.strip() for d in _row.get("shared_psych_diseases", "").split(";") if d.strip() and d.strip().lower() != "none"]
+                    # Column is shared_condition_terms and is comma-separated (build_analysis.py).
+                    # This read used to say shared_psych_diseases/";", so .get() returned "" and the
+                    # check below silently never ran, letting a wrong CTD term count reach the report.
+                    _dis = [d.strip() for d in _row.get("shared_condition_terms", "").split(",") if d.strip() and d.strip().lower() != "none"]
                     if _dis and f"{len(_dis)} CTD terms" not in t4_col2_rows[_i]:
                         schema_issues.append(f"T4(Pair {_i+1} Col 2 missing exact '{len(_dis)} CTD terms')")
         if not (any("clinpgx" in h or "pgx" in h for h in t_hdrs[4]) and any("nct" in h or "trial" in h for h in t_hdrs[4]) and t_rows[4] == 7):

@@ -52,15 +52,25 @@ def main():
         assert int(pair['kegg_neuro_shared']) == int(screened['kegg_neuro'])
     report = Document(ROOT / 'report/report.docx')
     text = '\n'.join([p.text for p in report.paragraphs] + [c.text for t in report.tables for r in t.rows for c in r.cells])
-    assert len(report.tables) == 6 and all(len(t.columns) <= 6 for t in report.tables)
-    assert len(report.inline_shapes) == 8
-    assert not re.search(r'[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]', text)
-    assert not any(s in text.lower() for s in ('stitch', 'figure 0', 'analyst-inferred', '100%', 'composite nodes'))
-    assert 'KEGG Rank #3 / CTD #1' in text and (
-        'SSRI x Pyrethroid; KEGG Rank #5' in text
-        or 'SSRI × Pyrethroid; KEGG Rank #5' in text
-    )
-    assert 'indoor residual spraying' in text and 'vector-control' in text
+    assert len(report.tables) == 6 and all(len(t.columns) <= 6 for t in report.tables), (
+        f'report must have exactly 6 tables of <= 6 columns, found {len(report.tables)} '
+        f'with column counts {[len(t.columns) for t in report.tables]}')
+    assert len(report.inline_shapes) == 8, (
+        f'report must embed exactly 8 figures, found {len(report.inline_shapes)}')
+    _ko = re.search(r'[ᄀ-ᇿ㄰-㆏가-힯]', text)
+    assert not _ko, f'English report contains Korean text near: {text[max(0, _ko.start()-40):_ko.start()+40]!r}'
+    _banned = [s for s in ('stitch', 'figure 0', 'analyst-inferred', '100%', 'composite nodes') if s in text.lower()]
+    assert not _banned, f'prohibited wording present in report: {_banned}'
+    assert 'KEGG Rank #3 / CTD #1' in text, (
+        "Table 4 Pair 2 row must contain the literal label 'KEGG Rank #3 / CTD #1' "
+        '(SKILL.md Section 7.2, "Literal strings verify_evidence.py asserts")')
+    assert ('SSRI x Pyrethroid; KEGG Rank #5' in text
+            or 'SSRI × Pyrethroid; KEGG Rank #5' in text), (
+        "Table 4 Pair 3 row must contain the literal label 'SSRI x Pyrethroid; KEGG Rank #5' "
+        "(the multiplication sign is also accepted)")
+    _missing = [s for s in ('indoor residual spraying', 'vector-control') if s not in text]
+    assert not _missing, (
+        f'the NCT07838701 discussion must frame it as public-health vector control; missing: {_missing}')
     print('PASS: provenance, CTD intersections, shared psychiatric genes, PGx context, candidate selection, report structure and wording')
 
 

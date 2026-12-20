@@ -268,11 +268,20 @@ db_specs = [
     ("ClinicalTrials.gov", "Human trial conditions, active-arm audit & results-posted status", trials, "API v2 (Active-arm audit)", "data/clinicaltrials_studies.csv"),
 ]
 
+# Retrieval dates are derived from each extract's own `retrieved` column, but the
+# "PubChem + INCB" row covers two sources: the PubChem pull recorded in
+# data/compounds_identity.csv and the INCB 2026 Green List, which is a PDF (Ref #25,
+# accessed 2026-12-20) and therefore has no CSV row to derive a date from. Its access
+# date is added here so Table 1 matches Reference #25 instead of being patched later
+# in report/build_report.py.
+EXTRA_RETRIEVED = {"PubChem + INCB": ["2026-12-20"]}
+
 t1_rows = []
 for db_n, q, rows, scope, fpath in db_specs:
     obs = sum(1 for r in rows if r.get("evidence_status", "").startswith("OBSERVED"))
     gap = len(rows) - obs
-    ret_dates = sorted({r.get("retrieved", "").strip() for r in rows if r.get("retrieved", "").strip()})
+    ret_dates = sorted({r.get("retrieved", "").strip() for r in rows if r.get("retrieved", "").strip()}
+                       | set(EXTRA_RETRIEVED.get(db_n, [])))
     t1_rows.append({
         "database": db_n,
         "question_answered": q,

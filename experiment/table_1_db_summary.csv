@@ -1,5 +1,5 @@
 ﻿database,question_answered,observed_rows,gap_or_excluded_rows,retrieved,data_scope,total_rows,file_path
-PubChem + INCB,Standard chemical IDs (CID/InChIKey/SMILES) & INCB control schedule,7,0,2026-12-17,REST API + INCB schedule,7,data/compounds_identity.csv
+PubChem + INCB,Standard chemical IDs (CID/InChIKey/SMILES) & INCB control schedule,7,0,"2026-12-17, 2026-12-20",REST API + INCB schedule,7,data/compounds_identity.csv
 ChEMBL,Quantitative human target bioactivity (IC50/Ki/EC50; AC50 separate),41,2,2026-12-17,REST API (Homo sapiens),43,data/chembl_bioactivity.csv
 CTD (Chemical-Gene),Curated human chemical-gene links (7 retained compounds; 120-pair screen separate),3650,0,"2026-09-21, 2026-12-19",2026-09-21 / 2026-12-19,3650,data/ctd_chemical_genes.csv
 CTD (Neuro/Psychiatric Conditions),Curated human gene links for the CTD neuro/psychiatric condition panel,20,0,2026-11-13,Curated human disease,20,data/ctd_psychiatric_genes.csv

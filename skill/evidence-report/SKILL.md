@@ -48,7 +48,7 @@ Four companion skills are bundled directly inside this repository under `skill/`
 3. **Species, tissue & unit discipline**:
    - Preserve `Homo sapiens` vs. mammalian/cell-line context and exact units (`IC50`, `Ki`, `EC50`, `AC50`, `TPM`, `log2FC`, `padj`).
    - Keep Flumazenil's functional CYP `AC50` records separate from its nanomolar GABA-A `Ki` values.
-   - `GEO GSE251778` is whole-blood Major Depressive Disorder (MDD) transcriptomics (`30` DEGs, top `GPR18`) with **zero gene overlap** against the `10`-gene CTD condition panel (`data/ctd_psychiatric_genes.csv`). Present it strictly as peripheral psychiatric context, separate from adult CNS tissue and CTD condition-panel genes.
+   - `GEO GSE251778` is whole-blood Major Depressive Disorder (MDD) transcriptomics (`30` DEGs) with **zero gene overlap** against the `10`-gene CTD condition panel (`data/ctd_psychiatric_genes.csv`). **`GPR18` is not the single top DEG**: three of the `30` rows share the same lowest adjusted p-value (`padj = 3.73e-07`), and `GPR18` is merely the first of them in extract order, with another tied gene carrying a larger absolute `log2FC`. Report it as one of the genes tied at the lowest adjusted p-value (`log2FC = -0.493`, downregulated in MDD), never as "the top DEG" or "the top hit". Present it strictly as peripheral psychiatric context, separate from adult CNS tissue and CTD condition-panel genes.
    - `iLINCS L1000` signatures represent human cell-line/precursor-cell transcriptional coverage context, not adult CNS observations; use exact compound-name matching (excluding the `Primidone` synonym match returned under `Phenobarbital`).
    - `AOP 442`'s downstream adverse outcome (`AO 402`, decreased cognitive function) is developmental; use `AOP 442` only for `MIE 1353` and early electrophysiology key events (`KE 1977`, `KE 1983`) as VGSC target context.
 4. **Status & zero-hit discipline**: Strictly distinguish `OBSERVED`, `0 (No DB entry)` (pyrethroids in ClinPGx/iLINCS), `0 (No PGx annotations)` (Flumazenil in ClinPGx), `0 (No exact match)` (Phenobarbital in iLINCS), `EXCLUDED_TEXT_MATCH` (ClinicalTrials.gov hits lacking a verified intervention arm), and `EXCLUDED_DO_NOT_CITE` (`AOP 646` is draft/under development and excluded from mechanistic citation). Zero-record findings are bounded to the queried databases and filters.
@@ -259,6 +259,12 @@ Follow this exact ordered sequence (`Brief framing -> Visual/Table -> Interpreta
 6. Reorder the work: fix the remaining defects first, then return to the stubborn one with the rest of the document settled.
 
 Never relax, delete or rewrite a gate to end the loop, and never report a pass that the audit did not print. Abandoning the loop is governed by Section 8.4 and is a genuine last resort, not an alternative to the ladder above.
+
+**Literal strings `verify_evidence.py` asserts (write these exactly, or Gate 18 fails with a bare `AssertionError`).** Gate 18 runs `experiment/verify_evidence.py`, whose string checks raise with **no message**, so a run that words these differently sees only a traceback and cannot tell what is wrong. A measured reproduction lost **8 of its 13 repair cycles** to exactly this. Put these verbatim in Table 4's `Pair & Compounds` column and in the Section 4.2 Deltamethrin sentence:
+- Pair 2 row must contain `KEGG Rank #3 / CTD #1`.
+- Pair 3 row must contain `SSRI x Pyrethroid; KEGG Rank #5` (the `×` multiplication sign is also accepted).
+- The `NCT07838701` discussion must contain both `indoor residual spraying` and `vector-control`.
+Gate 18 also re-derives every count in `experiment/table_2_pair_convergence.csv` from `data/*.csv`, so a mismatch there is a real data error, not a wording problem. **Read `experiment/verify_evidence.py` before writing Table 4** rather than guessing from the traceback.
 
 1. **Round 1 — Automated 20-Point Hard Gate (`python experiment/audit_report_quality.py`)**:
    - Run `python experiment/audit_report_quality.py` (which internally executes `verify_evidence.py`, `check_numbers.py --ignore-small-ints`, and 18 structural/typography/prose/fact/caption/page-count gates).
