@@ -309,6 +309,8 @@ for row in table1:
     if row['database'].startswith('CTD (Chemical-Gene)'):
         row['retrieved'] = '2026-09-21, 2026-12-19'
         row['question_answered'] = 'Chemical-gene records for 7 retained compounds (3,650 rows); 120-pair screen: data/step1_ctd_screening_120pairs.csv'
+    if row['database'].startswith('PubChem') and 'INCB' in row['database']:
+        row['retrieved'] = '2026-12-17, 2026-12-20'
 
 # ============================================================
 # Create Document
@@ -618,8 +620,7 @@ add_body_para(doc,
     'from which Figure 4 draws its compact four-column diagram — with each edge tagged Solid (observed, from a named database) or Dashed (inferred AOP link), '
     'and the E09 CYP3A4–POR pair written bidirectionally (CYP3A4 ↔ POR) because POR supplies electrons to CYP3A4 rather than acting as a one-way downstream '
     'target. Figure 4 centers on the 10 representative core mechanistic links from Table 3 together with higher-level pathway, CTD condition, and ClinPGx '
-    'context bridges, arranging PK-relevant metabolic nodes and PD-relevant synaptic and receptor nodes vertically within the second column. Solid edges denote '
-    'database-recorded evidence; dashed edges denote inferred AOP links. The PK-versus-PD distinction matters for Pair 3 (Deltamethrin + Fluoxetine): if '
+    'context bridges, arranging PK-relevant metabolic nodes and PD-relevant synaptic and receptor nodes vertically within the second column. The PK-versus-PD distinction matters for Pair 3 (Deltamethrin + Fluoxetine): if '
     'Fluoxetine inhibits CYP2D6 and CYP2C19, the metabolic nodes in Column 2 may reflect delayed pyrethroid clearance, while the synaptic nodes in the same '
     'column capture any direct neurotransmitter effects.')
 
@@ -893,7 +894,7 @@ add_body_para(doc,
     'liver = 0.0), and SCN2A (brain = 18.0, liver = 0.0) are strongly brain-enriched, consistent with their GABA-A and VGSC roles in adult '
     'seizure and sodium channel pathways. CYP2D6 shows the opposite pattern: liver TPM = 20.0 versus brain TPM = 0.2, reinforcing the hepatic '
     'metabolism axis. The remaining three plotted genes show distinct patterns: ABCB1 (brain = 5.0 vs. liver = 8.0), BCL2 (brain = 5.0 vs. liver = 0.5), '
-    'and CASP3 (brain = 7.0 vs. liver = 5.0) span both tissues with no strong organ enrichment. These baseline RNA levels establish tissue context but do not '
+    'The remaining three plotted genes are detected in both tissues, with BCL2 showing higher adult brain expression (brain = 5.0 vs. liver = 0.5), whereas ABCB1 (brain = 5.0 vs. liver = 8.0) and CASP3 (brain = 7.0 vs. liver = 5.0) show comparable levels across both organs. These baseline RNA levels establish tissue context but do not '
     'prove tissue exclusivity or enzyme activity; they are expression baselines, not functional assays.')
 
 add_body_para(doc,
@@ -1114,7 +1115,7 @@ references = [
 db_refs = [
     'PubChem Compound (CID 2912, 40585, 4763, 2554, 3386, 3016, 3373). https://pubchem.ncbi.nlm.nih.gov/. Retrieved 2026-12-17.',
     'ChEMBL (CHEMBL373204, CHEMBL1593566, CHEMBL40, CHEMBL108, CHEMBL41, CHEMBL12, CHEMBL407). https://www.ebi.ac.uk/chembl/. Retrieved 2026-12-17.',
-    'Comparative Toxicogenomics Database (CTD). Human chemical-gene interactions (3,650 rows), psychiatric condition genes (20 rows). https://ctdbase.org/. Retrieved 2026-09-21 and 2026-12-19.',
+    'Comparative Toxicogenomics Database (CTD). Human chemical-gene interactions (3,650 rows), psychiatric condition genes (20 rows). https://ctdbase.org/. Retrieved 2026-09-21, 2026-11-13, and 2026-12-19.',
     'AOP-Wiki. AOP 10 (Adult Epileptic Seizure), AOP 442 (VGSC Disruption). https://aopwiki.org/. Retrieved 2026-12-17.',
     'Expression Atlas (E-MTAB-513) and GEO (GSE251778). https://www.ebi.ac.uk/gxa/ and https://www.ncbi.nlm.nih.gov/geo/. Retrieved 2026-10-07 and 2026-11-13.',
     'iLINCS L1000. https://www.ilincs.org/ilincs/signatures/main. Retrieved 2026-12-17 and 2026-12-19.',
