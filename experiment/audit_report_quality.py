@@ -116,6 +116,33 @@ def main():
         found_banned.append("Unrounded scientific float (format padj as %.2e)")
     if full_prose.count("—") > 12:
         found_banned.append(f"excessive em-dashes ({full_prose.count('—')} > 12)")
+    # Generator artifacts must never surface in reader-facing text (SKILL Section 3).
+    # Table 1's File column is the ONLY place file names may appear, so path checks are
+    # scoped to paragraphs (prose + figure captions) plus Table 6's narrative cells.
+    if "NO_MATCH" in all_text:
+        found_banned.append("raw NO_MATCH (use '0 (No human assay)'/'No DB entry'/'no exact compound match')")
+    t6_text = ""
+    if len(doc.tables) >= 6:
+        t6_text = "\n".join(c.text for r in doc.tables[5].rows for c in r.cells)
+    reader_text = full_prose + "\n" + t6_text
+    for pat, label in (
+        (r"\b(?:data|experiment)/", "repository path in prose/caption/Table 6"),
+        (r"\.csv\b", "'.csv' in prose/caption/Table 6"),
+        (r"\.py\b", "'.py' in prose/caption/Table 6"),
+        (r"\bSource:\s", "'Source:' trailer in caption/prose"),
+        (r"legend box|lower area|panel \(d\) lower", "author-facing production note"),
+    ):
+        if re.search(pat, reader_text, re.I):
+            found_banned.append(label)
+    # A panel letter may introduce its panel only once per caption.
+    for p in paras:
+        txt = p.text.strip()
+        if re.match(r"^Figure\s+\d+\.", txt):
+            for letter in "abcd":
+                if len(re.findall(rf"\({letter}\)", txt)) > 1:
+                    found_banned.append(f"{txt[:9]} repeats panel label ({letter})")
+    if re.search(r"\bPMID\s+\d", all_text):
+        found_banned.append("PMID without colon (use 'PMID:<id>')")
     gate(7, "Zero prohibited terms, prompt leaks, wrong DB counts, or prose tells", not found_banned, f"found={found_banned}")
 
     # Gate 08: Zero ASCII arrow chains (->), unspaced CSV semicolons, or table cross-reference / factual consistency slips
@@ -151,6 +178,17 @@ def main():
             arrows.append("Table3-E09-must-use-bidirectional-CYP3A4↔POR")
     if re.search(r"(?:AKT1[–-]BCL2|CYP2C19[–-]CYP3A4)[^.\n]{0,70}physical[^.\n]{0,25}\b0\.\d{2,3}\b", full_prose, re.I):
         arrows.append("Hallucination:numeric-physical-score-for-unreturned-STRING-edge")
+    # GABRA1-GABRB2 and GABRA1-GABRG2 both score 0.999 physical (joint highest); GABRB2-GABRG2 is 0.974.
+    if re.search(r"both exceed 0\.97", full_prose, re.I):
+        arrows.append("Understated-GABA-A-physical:GABRA1-GABRB2-is-0.999-not-'exceeds-0.97'")
+    if re.search(r"GABRB2[–-]GABRA1", all_text):
+        arrows.append("Edge-order:write-GABRA1-GABRB2-consistently")
+    # The Figure 4 <-> Table 3 relationship is stated once in body prose (its caption may restate it).
+    body_fig4 = [p.text for p in paras
+                 if not re.match(r"^(Table|Figure)\s+\d+\.", p.text.strip())
+                 and re.search(r"Figure 4[^.\n]{0,160}(?:core (?:mechanistic )?links|centers on)", p.text, re.I)]
+    if len(body_fig4) > 1:
+        arrows.append(f"Repeated-Fig4/Table3-explanation({len(body_fig4)}x-in-body-prose)")
     if len(doc.tables) >= 5:
         t5_rows = [[c.text.strip() for c in r.cells] for r in doc.tables[4].rows[1:]]
         t5_hits = {r[0]: r[1] for r in t5_rows if len(r) >= 2}

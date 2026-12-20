@@ -362,7 +362,7 @@ PAIRS = [
         "aop_link": "AOP 10 (iGABAR) + KEGG hsa04727 (GABRG2)",
         "interaction_class": "Antagonism (Competitive Reversal)",
         "classification_basis": "Flumazenil competitively displaces Diazepam at the GABA-A benzodiazepine site (GABRG2 shared in CTD + ChEMBL GABA-A targets).",
-        "counter_evidence": "High micromolar Diazepam can bypass Flumazenil via non-classical low-affinity sites (Wang et al., 2021, PMID 35008465).",
+        "counter_evidence": "High micromolar Diazepam can bypass Flumazenil via non-classical low-affinity sites (Wang et al., 2021, PMID:35008465).",
     },
 ]
 
