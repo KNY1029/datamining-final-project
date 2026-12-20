@@ -131,6 +131,12 @@ def main():
         (r"\.py\b", "'.py' in prose/caption/Table 6"),
         (r"\bSource:\s", "'Source:' trailer in caption/prose"),
         (r"legend box|lower area|panel \(d\) lower", "author-facing production note"),
+        # Instructions to the report's author are not information for its reader. A reproduction
+        # wrote "...are 15, so each should be named explicitly to keep them distinguishable",
+        # which is the skill talking, not the analysis.
+        (r"\bshould be (?:named|stated|written|reported|mentioned)\b", "authoring directive in reader-facing text"),
+        (r"\bto keep (?:them|these|it) distinguishable\b", "authoring directive in reader-facing text"),
+        (r"\bas (?:required|instructed) (?:by|in) (?:the )?(?:skill|spec)", "authoring directive in reader-facing text"),
     ):
         if re.search(pat, reader_text, re.I):
             found_banned.append(label)
@@ -158,6 +164,48 @@ def main():
         arrows.append("Table4-misnamed-as-Table5")
     if re.search(r"10 core links from Table 4", full_prose, re.I):
         arrows.append("Table3-misnamed-as-Table4")
+    # A run-on splice: a sentence ended without its period and the next one began anyway.
+    # Restricted to sentence-opening function words, which are not sentence-internal nouns.
+    # Scope to 11pt body prose: the title and subtitle carry no terminal period by design,
+    # and captions are 9pt and already covered by Gate 14.
+    _seen_heading = False
+    for p in paras:
+        t = p.text.strip()
+        if p.style.name.startswith("Heading"):
+            _seen_heading = True
+            continue
+        if not _seen_heading or re.match(r"^(Table|Figure)\s+\d+", t):
+            continue
+        _sz = p.runs[0].font.size.pt if (p.runs and p.runs[0].font.size) else None
+        if _sz != 11.0:
+            continue
+        for m in re.finditer(r"[a-z]{3}\s+(The|This|These|Those|Its|Their|It)\s+[a-z]", t):
+            arrows.append(f"missing sentence period near '...{t[max(0, m.start()-18):m.end()+8]}...'")
+        if t and len(t.split()) > 12 and t[-1] not in ".?!:”)":
+            arrows.append(f"paragraph ends without terminal punctuation: '...{t[-40:]}'")
+    # A takeaway paragraph must name the section it closes, not a neighbouring one.
+    _sec_now = None
+    for p in paras:
+        t = p.text.strip()
+        hm = re.match(r"^(\d+)(?:\.\d+)?\.\s", t)
+        if hm and p.style.name.startswith("Heading"):
+            _sec_now = hm.group(1)
+        tm = re.match(r"^Section\s+(\d+)\s+takeaway", t, re.I)
+        if tm and _sec_now and tm.group(1) != _sec_now:
+            arrows.append(f"'Section {tm.group(1)} takeaway' sits inside Section {_sec_now}")
+    # Never claim physical binding for an edge whose physical score the data does not return.
+    _ppi = DATA_DIR / "string_ppi_network.csv"
+    if _ppi.exists():
+        import csv as _csv2
+        with open(_ppi, encoding="utf-8-sig") as _f:
+            _rows = list(_csv2.DictReader(_f))
+        _phys = {frozenset((r["protein_a"], r["protein_b"])) for r in _rows if r["network_type"] == "physical"}
+        _func = {frozenset((r["protein_a"], r["protein_b"])) for r in _rows if r["network_type"] == "functional"}
+        for _pair in _func - _phys:
+            _a, _b = sorted(_pair)
+            for _lbl in (f"{_a}–{_b}", f"{_b}–{_a}", f"{_a}-{_b}", f"{_b}-{_a}"):
+                if re.search(r"physical binding[^.]{0,120}" + re.escape(_lbl), full_prose, re.I):
+                    arrows.append(f"claims physical binding for {_lbl}, which returns no physical edge")
     if "GABRB3" not in full_prose or "GABRG2" not in full_prose:
         arrows.append("Pair4-missing-GABRB3-or-GABRG2")
     if re.search(r"only one with a verified ClinicalTrials", full_prose, re.I):
@@ -252,6 +300,16 @@ def main():
                     _dis = [d.strip() for d in _row.get("shared_condition_terms", "").split(",") if d.strip() and d.strip().lower() != "none"]
                     if _dis and f"{len(_dis)} CTD terms" not in t4_col2_rows[_i]:
                         schema_issues.append(f"T4(Pair {_i+1} Col 2 missing exact '{len(_dis)} CTD terms')")
+                    # The gene count must equal the genes actually listed beside it. Requiring only
+                    # the "N genes: ..." shape lets the term count be copied into the gene slot, which
+                    # a reproduction did for all three pairs ("4 genes: CASP3, CYP2D6").
+                    _m = re.search(r"\((\d+)\s+genes?:\s*([^)]*)\)", t4_col2_rows[_i])
+                    if _m:
+                        _listed = [g.strip() for g in _m.group(1 + 1).split(",") if g.strip()]
+                        if int(_m.group(1)) != len(_listed):
+                            schema_issues.append(
+                                f"T4(Pair {_i+1} Col 2 claims {_m.group(1)} genes but lists "
+                                f"{len(_listed)}: {_listed})")
         if not (any("clinpgx" in h or "pgx" in h for h in t_hdrs[4]) and any("nct" in h or "trial" in h for h in t_hdrs[4]) and t_rows[4] == 7):
             schema_issues.append(f"T5(needs PGx+Trials & 7 rows, got {t_hdrs[4]}, rows={t_rows[4]})")
         if not (any("lesson" in h for h in t_hdrs[5]) and len(t_hdrs[5]) >= 5 and t_rows[5] == 9):
@@ -341,7 +399,27 @@ def main():
     # Gate 16: Key technical terms & Schedule IV defined
     req_defs = ["Schedule IV", "Adverse Outcome Pathway", "molecular initiating event", "Pharmacokinetics", "Pharmacogenomics", "TPM", "differentially expressed gene"]
     missing_defs = [d for d in req_defs if d.lower() not in full_prose.lower()]
-    gate(16, "Key technical terms & Schedule IV defined on first use", not missing_defs, f"missing={missing_defs}")
+    # "Defined on FIRST use" cuts both ways: a term defined a second time is redundancy, not
+    # safety. Checking only for presence rewards defensive re-definition, which is how one
+    # reproduction came to gloss "differentially expressed gene" twice in adjacent sections.
+    # A gloss is an expansion that actually explains, so match the definitional phrasing
+    # rather than every mention of the term.
+    gloss_rx = {
+        "Adverse Outcome Pathway": r"adverse outcome pathway \(AOP\) is\b",
+        "molecular initiating event": r"molecular initiating event \(MIE\) is\b",
+        "Pharmacokinetics": r"pharmacokinetics \(PK\) describes\b",
+        "Pharmacogenomics": r"pharmacogenomics \(PGx\) is\b",
+        "differentially expressed gene": r"differentially expressed gene \(DEG\) is\b",
+        "TPM": r"TPM is a\b",
+    }
+    redefined = []
+    for term, rx in gloss_rx.items():
+        n = len(re.findall(rx, full_prose, re.I))
+        if n > 1:
+            redefined.append(f"{term} glossed {n}x (define once, at first use)")
+    defs_ok = not missing_defs and not redefined
+    gate(16, "Key technical terms & Schedule IV defined on first use", defs_ok,
+         f"missing={missing_defs}, redefined={redefined}")
 
     # Gate 17: All 4 Pair cards (3 short paragraphs each, bold lead-in ONLY) & 5.1 cards (bold lead-in ONLY)
     pair_card_idxs = [i for i, p in enumerate(paras) if re.match(r"^Pair\s+[1-4]\b", p.text.strip()) and p.runs and p.runs[0].bold]
