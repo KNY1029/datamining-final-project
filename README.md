@@ -9,7 +9,7 @@ Reproducible final project repository for Data Mining (2026-2). This project int
 | `data/` | Standardized DB extracts (CSV with `db_name`, `record_id`, `source_url`, `retrieved`, `species`, `evidence_status`), consolidated literature/FDA label table, & collection scripts | `collect_1_chem_pathway.py`, `collect_2_omics_clinical.py`, `collect_ilincs_live.py`, 15 curated CSVs (including `external_literature_evidence.csv`) |
 | `experiment/` | Cross-DB network integration, shared-node metrics, `matplotlib` figures (`fig1_`–`fig8_`), automated 20-point audit gate, and attempt log | `build_analysis.py`, `audit_report_quality.py`, `verify_evidence.py`, `check_numbers.py`, `7 table_*.csv` + `expanded_network_stats.csv`, `8 fig1_*.png–fig8_*.png`, `attempt_log.md` |
 | `skill/` | Primary reproduction skill and 4 bundled companion skills for `Solar Pro 4` / coding agents | `skill/evidence-report/SKILL.md` + bundled `scientific-visualization`, `scientific-writing`, `humanizer`, `docx` |
-| `report/` | Reproducible English final report (`16 pages`, `<= 20 pages`, `11pt` body) & build script | `build_report.py`, `report.docx`, `report.pdf` |
+| `report/` | Reproducible English final report (`15 pages`, `<= 20 pages`, `11pt` body) & build script | `build_report.py`, `report.docx`, `report.pdf` |
 
 ## Candidate Pairs Evaluated
 1. **Zeta-Cypermethrin + Phenobarbital** (INCB Green List x Type II Pyrethroid; Official KEGG Rank #1)
@@ -32,8 +32,22 @@ python experiment/audit_report_quality.py # Runs all 20 automated quality, forma
 - **Required Reasoning Effort for the planned Omx run**: `high`
 - **Context Window**: `max`
 
-> **Grader Reproducibility Prompt**:
-> "Read `README.md` and `skill/evidence-report/SKILL.md` in this repository. Verify `data/` and `experiment/` (run `python experiment/build_analysis.py` if needed), and generate a fresh English evaluation report from the repository, following `SKILL.md` and keeping scope, conclusions and approximate length comparable to the submitted report. The 20-page cap applies to the submitted report; an evaluation reproduction is not penalized solely for exceeding it. Do not fabricate numbers or mention discontinued chemical-protein databases."
+**What a reproduction re-does.** `data/*.csv` are fixed, provenance-bearing snapshots and are **not** re-collected: the live-fetch scripts in `data/` are optional and exist only to document how the extracts were made. Everything downstream is rebuilt from them, namely the 7 summary CSVs and 8 figures from `experiment/build_analysis.py`, and the report narrative and `report/build_report.py`, which are written fresh rather than re-run.
+
+> **Grader Reproducibility Prompt** (paste as-is; this is the prompt used for our own clean-room runs):
+>
+> "You are running a clean, independent reproducibility test inside this repository (`report/` is empty except `.gitkeep`). Read `README.md` and `skill/evidence-report/SKILL.md` carefully, along with the bundled companion skills under `skill/` (`scientific-visualization`, `scientific-writing`, `humanizer`, `docx`) as needed.
+>
+> Follow `skill/evidence-report/SKILL.md` end-to-end:
+> 1. Run `python experiment/build_analysis.py` to regenerate all summary CSVs and the 8 figures from `data/*.csv`.
+> 2. Inspect `data/*.csv`, `experiment/table_*.csv`, `experiment/expanded_network_stats.csv`, and `experiment/attempt_log.md`.
+> 3. Author a fresh, complete, publication-ready US-English report from scratch in `report/build_report.py` (do NOT regex-strip Korean text from `attempt_log.md` — translate all 9 attempts into clean English sentences).
+> 4. Execute `python report/build_report.py` to create `report/report.docx`.
+> 5. Run all three mandatory verification-and-repair rounds from Section 7.2 of the skill: the 20-gate audit until `SUMMARY: 20/20 PASSED, 0 FAILED`, the page-count and layout check, and the 18-item reviewer pass.
+>
+> Do not fabricate numbers, citations or PMIDs, and do not mention discontinued chemical-protein databases. The 20-page cap applies to the submitted report; a reproduction is not penalized solely for exceeding it."
+
+**Two things that cost a reproduction the most time, and how to avoid them.** Both are documented in Section 7.2 of the skill. First, `experiment/verify_evidence.py` (Gate 18) asserts a few **literal** label strings, so Table 4's Pair 2 row must contain `KEGG Rank #3 / CTD #1`, its Pair 3 row must contain `SSRI x Pyrethroid; KEGG Rank #5`, and the `NCT07838701` discussion must contain both `indoor residual spraying` and `vector-control`. Second, `report/build_report.py` is about 1,100 lines, so read a wide window and copy a match string verbatim before editing it rather than reconstructing one from memory.
 
 ## Evidence validation
 
