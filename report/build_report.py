@@ -807,11 +807,14 @@ add_body_para(doc,
 
 # Pair 3 card
 add_topic_card(doc, 'Pair 3, Deltamethrin + Fluoxetine: ',
-    'This pair shares 15 KEGG genes (6 metabolism + 9 synaptic) and has 15 raw CTD human shared genes — the lowest CTD overlap of the three selected insecticide-plus-drug pairs. The shared gene set includes CYP2C19 and CYP2D6, the two shared CYP hub genes, placing hepatic drug metabolism at the center of the hypothesized interaction. Among the three selected pairs, Pair 3 is the clearest priority for mixture-exposure follow-up because Fluoxetine and its metabolite norfluoxetine inhibit CYP2D6 and CYP2C19, potentially delaying pyrethroid clearance; the psychiatric condition panel includes an ADHD association via SLC6A3, a curated gene-to-condition link rather than evidence of chemical causation.')
+    'This pair shares 15 KEGG genes (6 metabolism + 9 synaptic) and 15 raw CTD human shared genes, the lowest CTD overlap among the three selected '
+    'insecticide-plus-drug pairs. The shared gene set includes CYP2C19 and CYP2D6, the two shared CYP hub genes, placing hepatic drug metabolism at '
+    'the center of the hypothesized interaction.')
 
 add_body_para(doc,
     'As a working hypothesis, Fluoxetine-mediated CYP2D6/CYP2C19 inhibition could delay Deltamethrin clearance, potentially prolonging '
-    'pyrethroid exposure.')
+    'pyrethroid exposure. Among the three selected pairs, Pair 3 is therefore the clearest priority for mixture-exposure follow-up, because that '
+    'inhibitory mechanism most directly implicates hepatic metabolic overlap in the shared gene set.')
 
 add_body_para(doc,
     'Fluoxetine and its active metabolite norfluoxetine are known inhibitors of CYP2D6 and CYP2C19 (CPIC guideline Bousman et al., 2023, '
@@ -822,7 +825,8 @@ add_body_para(doc,
     'the CYP2D6/CYP2C19 inhibition evidence comes from the FDA DailyMed label and the Harvey and Preskorn clinical probe study, not from a '
     'genotype-based dosing recommendation. No human co-exposure study for Deltamethrin plus Fluoxetine was retrieved; the PK inhibition hypothesis '
     'is mechanistic and requires direct testing. Deltamethrin also lacks human ChEMBL IC50 data and has zero ClinPGx annotations; the pair\'s '
-    'psychiatric condition associations (Alzheimer disease, ADHD, neurotoxicity syndromes, Parkinson disease, tremor) are curated CTD gene-to-condition links. '
+    'psychiatric condition associations (Alzheimer disease, ADHD via SLC6A3, neurotoxicity syndromes, Parkinson disease, tremor) are curated CTD '
+    'gene-to-condition links rather than evidence of chemical causation. '
     'Fluoxetine has 1 ClinPGx annotation (CYP2D6, Level 3) and 388 registered ClinicalTrials.gov studies with verified active-arm record NCT07424781 (MDD).')
 
 # Pair 4 card
