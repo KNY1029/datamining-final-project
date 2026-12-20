@@ -1076,7 +1076,7 @@ add_topic_card(doc, 'Biological context boundaries. ',
     'Three context boundaries constrain interpretation. First, AOP 442\'s downstream adverse outcome AO 402 (decreased cognitive function) is '
     'developmental; this study uses AOP 442 only for its MIE 1353 (VGSC disruption) and early electrophysiology key events (KE 1977, KE 1983) '
     'in the context of adult pyrethroid target identification, and draft AOP 646 is excluded entirely. Second, GEO GSE251778 is whole-blood MDD '
-    'transcriptomics, strictly peripheral psychiatric context, and its top DEG (GPR18, log2FC = −0.493, padj = 3.73e-07) does not speak to '
+    'transcriptomics, strictly peripheral psychiatric context, and its DEG GPR18 (log2FC = −0.493, padj = 3.73e-07) does not speak to '
     'adult brain neurotoxicity. Third, STRING v12.5 default combined scores integrate seven association channels and are not direct physical '
     'binding probabilities; the functional-to-physical drop for CYP3A4–POR (0.979 → 0.597) illustrates why physical subnetwork scores must be '
     'checked. These boundaries do not invalidate the analysis but define its scope: the report generates testable hypotheses for follow-up '
