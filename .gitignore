@@ -44,8 +44,3 @@ test_*.py
 ~$*.docx
 ~$*.xlsx
 ~$*.pptx
-
-# Local Claude Code skill registration: directory junctions pointing at skill/.
-# The graded copies live in skill/, which README.md and the reproduction prompt
-# reference; these are only so /evidence-report resolves in this working copy.
-.claude/
