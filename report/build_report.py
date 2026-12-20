@@ -889,8 +889,9 @@ add_body_para(doc,
 
 add_body_para(doc,
     'The GEO dataset GSE251778 provides a separate expression context: whole-blood transcriptomics from major depressive disorder (MDD) patients '
-    'versus controls. The top differentially expressed gene is GPR18 (log2FC = −0.493, padj = 3.73e-07, downregulated in MDD), representing one of '
-    '30 whole-blood MDD DEGs. This is strictly peripheral psychiatric context, whole blood, not adult brain, and the 30 MDD DEGs share zero genes '
+    'versus controls. GPR18 is one of three genes sharing the lowest adjusted p-value (padj = 3.73e-07) among the 30 differentially expressed '
+    'genes (DEGs) identified in whole-blood MDD samples, with log2FC = −0.493 and downregulated in MDD. '
+    'This is strictly peripheral psychiatric context, whole blood, not adult brain, and the 30 MDD DEGs share zero genes '
     'with the 10-gene CTD psychiatric condition panel. It does not speak to CNS drug or pyrethroid neurotoxicity directly and serves only as separate '
     'peripheral psychiatric context, not as confirmation of the CTD panel genes.')
 
