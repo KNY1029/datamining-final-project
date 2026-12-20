@@ -91,13 +91,15 @@ def main():
     ko = re.findall(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]", all_text)
     gate(6, "Zero Korean characters in English report", not ko, f"count={len(ko)}")
 
-    # Gate 07: Zero prohibited strings, course meta-commentary, raw ASCII units, hallucinated URLs/attributions, or sloppy prose tells
+    # Gate 07: Zero prohibited strings, prompt leaks, internal IDs, wrong DB counts, unrounded floats, or prose tells
     banned = [
         "stitch", "figure 0", "analyst-inferred", "100%", "composite nodes", "archived",
         "evidence ledger", "strict endpoint", "search-for-signature",
         "class ppt", "from class slides", "assignment rubric", "a2/b3/g2", "a5/b3/g2",
         "clinicalpgx.org", "top 12 genes", "per-pair roles:",
         "six core edges", "not arbitrary", "same column 1 compound order",
+        "without repeating that statement", "reserved for pair",
+        "this report does not claim", "reported as two genes, not one",
     ]
     found_banned = [b for b in banned if b.lower() in all_text.lower()]
     if re.search(r"\b\d+(?:\.\d+)?\s*uM\b", all_text):
@@ -106,9 +108,15 @@ def main():
         found_banned.append("SCN9A Ki (ChEMBL assay is IC50)")
     if " IS returned" in full_prose:
         found_banned.append("ALL-CAPS 'IS returned'")
-    if full_prose.count("—") > 14:
-        found_banned.append(f"excessive em-dashes ({full_prose.count('—')} > 14)")
-    gate(7, "Zero prohibited terms, hallucinated URLs/counts, or prose tells", not found_banned, f"found={found_banned}")
+    if re.search(r"\bseven\s+(?:complementary\s+)?(?:public\s+)?(?:biomedical\s+)?database", all_text, re.I):
+        found_banned.append("Wrong DB count: 'seven ... database(s)' (always 12 public databases)")
+    if re.search(r"\b(?:LIT|DB)-\d+\b", all_text):
+        found_banned.append("Internal reference key (LIT-xx/DB-xx)")
+    if re.search(r"\d\.\d{5,}e[+-]?\d+", all_text, re.I):
+        found_banned.append("Unrounded scientific float (format padj as %.2e)")
+    if full_prose.count("—") > 12:
+        found_banned.append(f"excessive em-dashes ({full_prose.count('—')} > 12)")
+    gate(7, "Zero prohibited terms, prompt leaks, wrong DB counts, or prose tells", not found_banned, f"found={found_banned}")
 
     # Gate 08: Zero ASCII arrow chains (->), unspaced CSV semicolons, or table cross-reference / factual consistency slips
     arrows = [p.text[:50] for p in paras if ("->" in p.text or re.search(r";[A-Za-z]", p.text)) and not re.match(r"^(Table|Figure)\s+\d+", p.text)]
@@ -139,8 +147,20 @@ def main():
         arrows.append("Missing-SCN1A-SCN2A-in-Sec4.1-Fig7a-discussion")
     if len(doc.tables) >= 3:
         t3_txt = " ".join(c.text for r in doc.tables[2].rows[1:] for c in r.cells)
-        if "CYP3A4 → POR" in t3_txt or "CYP3A4 -> POR" in t3_txt:
-            arrows.append("Table3-E09-use-bidirectional-CYP3A4↔POR")
+        if "CYP3A4 ↔ POR" not in t3_txt:
+            arrows.append("Table3-E09-must-use-bidirectional-CYP3A4↔POR")
+    if re.search(r"(?:AKT1[–-]BCL2|CYP2C19[–-]CYP3A4)[^.\n]{0,70}physical[^.\n]{0,25}\b0\.\d{2,3}\b", full_prose, re.I):
+        arrows.append("Hallucination:numeric-physical-score-for-unreturned-STRING-edge")
+    if len(doc.tables) >= 5:
+        t5_rows = [[c.text.strip() for c in r.cells] for r in doc.tables[4].rows[1:]]
+        t5_hits = {r[0]: r[1] for r in t5_rows if len(r) >= 2}
+        if any("NO_MATCH" in v for v in t5_hits.values()):
+            arrows.append("Table5-ClinPGx-avoid-raw-NO_MATCH(use-No-DB-entry/No-PGx-annotations)")
+        for pyr in ("Zeta-Cypermethrin", "Deltamethrin"):
+            if pyr in t5_hits and "No DB entry" not in t5_hits[pyr]:
+                arrows.append(f"Table5-{pyr}-needs-'0 (No DB entry)'")
+        if "Flumazenil" in t5_hits and "No PGx annotations" not in t5_hits["Flumazenil"]:
+            arrows.append("Table5-Flumazenil-needs-'0 (No PGx annotations)'")
     gate(8, "Zero inline '->', unspaced ';', or table cross-reference / fact slips", not arrows, f"found={arrows[:5]}")
 
     # Gate 09: All H1/H2 headings are concise noun phrases (no How/Why/What clauses)
@@ -177,13 +197,34 @@ def main():
         if not (any("counter" in h or "gap" in h for h in t_hdrs[3]) and t_rows[3] == 4):
             schema_issues.append(f"T4(needs Counter-Evidence/Gap & 4 pair rows, got {t_hdrs[3]}, rows={t_rows[3]})")
         else:
-            t4_col2 = " ".join(r.cells[2].text for r in doc.tables[3].rows[1:])
+            t4_col2_rows = [r.cells[2].text for r in doc.tables[3].rows[1:]]
+            t4_col2 = " ".join(t4_col2_rows)
             if not ("terms" in t4_col2.lower() and "genes:" in t4_col2.lower()):
                 schema_issues.append("T4(Col 2 must distinguish CTD term count vs gene count, e.g. '4 CTD terms (2 genes: ...)')")
+            # Cross-check Table 4 CTD term counts dynamically against experiment/table_2_pair_convergence.csv
+            import csv as _csv
+            t2_csv = EXP_DIR / "table_2_pair_convergence.csv"
+            if t2_csv.exists():
+                with open(t2_csv, encoding="utf-8-sig") as _f:
+                    _conv = list(_csv.DictReader(_f))
+                for _i, _row in enumerate(_conv[:3]):
+                    _dis = [d.strip() for d in _row.get("shared_psych_diseases", "").split(";") if d.strip() and d.strip().lower() != "none"]
+                    if _dis and f"{len(_dis)} CTD terms" not in t4_col2_rows[_i]:
+                        schema_issues.append(f"T4(Pair {_i+1} Col 2 missing exact '{len(_dis)} CTD terms')")
         if not (any("clinpgx" in h or "pgx" in h for h in t_hdrs[4]) and any("nct" in h or "trial" in h for h in t_hdrs[4]) and t_rows[4] == 7):
             schema_issues.append(f"T5(needs PGx+Trials & 7 rows, got {t_hdrs[4]}, rows={t_rows[4]})")
-        if not (any("lesson" in h for h in t_hdrs[5]) and len(t_hdrs[5]) >= 5 and t_rows[5] >= 9):
-            schema_issues.append(f"T6(needs 5 cols incl. Lesson Learned & >=9 rows, got {t_hdrs[5]}, rows={t_rows[5]})")
+        if not (any("lesson" in h for h in t_hdrs[5]) and len(t_hdrs[5]) >= 5 and t_rows[5] == 9):
+            schema_issues.append(f"T6(needs 5 cols incl. Lesson Learned & exact 9 rows, got {t_hdrs[5]}, rows={t_rows[5]})")
+        else:
+            t6_bad = []
+            for _ri, _r in enumerate(doc.tables[5].rows[1:], 1):
+                _cells = [c.text.strip() for c in _r.cells]
+                if _cells[1] == "#" or any("`" in c for c in _cells):
+                    t6_bad.append(f"row{_ri}(header/backtick)")
+                if any(len(re.findall(r"[A-Za-z]", c)) < 15 for c in _cells[1:5]):
+                    t6_bad.append(f"row{_ri}(garbled/non-English)")
+            if t6_bad:
+                schema_issues.append(f"T6(corrupted English cells: {t6_bad[:3]})")
     gate(11, "Exactly 6 tables (<=6 cols) matching required structural schema", len(doc.tables) == 6 and all(c <= 6 for c in col_counts) and not schema_issues, f"tables={len(doc.tables)}, cols={col_counts}, schema_issues={schema_issues}")
 
     # Gate 12: Clean academic table styling (#E8EAED header, #FFFFFF body, tblHeader, explicit cell padding, <=8.5pt body, Col 0 bold)

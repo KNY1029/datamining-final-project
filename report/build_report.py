@@ -307,7 +307,7 @@ print(f"Loaded {len(attempt_rows)} attempt log entries")
 # Fix CTD retrieval date in Table 1 to match INCB Ref #25 (Accessed 2026-12-20)
 for row in table1:
     if row['database'].startswith('CTD (Chemical-Gene)'):
-        row['retrieved'] = '2026-09-21 and 2026-12-20'
+        row['retrieved'] = '2026-09-21, 2026-12-19'
         row['question_answered'] = 'Chemical-gene records for 7 retained compounds (3,650 rows); 120-pair screen: data/step1_ctd_screening_120pairs.csv'
 
 # ============================================================
@@ -614,18 +614,14 @@ add_figure(doc,
 
 add_body_para(doc,
     'The pair-level visualizations that follow translate these database links into testable interaction hypotheses. Figure 3 quantifies shared evidence '
-    'layers per pair without summing across non-additive channels; Figure 4 extracts the 10 core mechanistic edges from Table 3 into a four-column network '
-    '(Compounds, Shared Targets/CYPs, AOP Events, Clinical/PGx Context) that arranges PK-relevant metabolic nodes and PD-relevant synaptic and receptor nodes '
-    'vertically within the second column. Solid edges denote database-recorded evidence; dashed edges denote inferred AOP links. The PK-versus-PD distinction '
-    'matters for Pair 3 (Deltamethrin + Fluoxetine): if Fluoxetine inhibits CYP2D6 and CYP2C19, the metabolic nodes in Column 2 may reflect delayed pyrethroid '
-    'clearance, while the synaptic nodes in the same column capture any direct neurotransmitter effects.')
-
-add_body_para(doc,
-    'Table 3 lists the 10 representative core mechanistic links — the complete 10-edge list from which Figure 4 draws its compact four-column diagram. '
-    'Each edge is tagged Solid (observed, from a named database) or Dashed (inferred AOP link), and the E09 CYP3A4–POR pair is written bidirectionally '
-    '(CYP3A4 ↔ POR) because POR supplies electrons to CYP3A4 rather than acting as a one-way downstream target. This table and Figure 4 should be read '
-    'together: Table 3 gives the complete 10-edge list with database provenance, and Figure 4 renders those same 10 edges as the readability-focused core '
-    'network.')
+    'layers per pair without summing across non-additive channels. Table 3 lists the 10 representative core mechanistic links — the complete 10-edge list '
+    'from which Figure 4 draws its compact four-column diagram — with each edge tagged Solid (observed, from a named database) or Dashed (inferred AOP link), '
+    'and the E09 CYP3A4–POR pair written bidirectionally (CYP3A4 ↔ POR) because POR supplies electrons to CYP3A4 rather than acting as a one-way downstream '
+    'target. Figure 4 centers on the 10 representative core mechanistic links from Table 3 together with higher-level pathway, CTD condition, and ClinPGx '
+    'context bridges, arranging PK-relevant metabolic nodes and PD-relevant synaptic and receptor nodes vertically within the second column. Solid edges denote '
+    'database-recorded evidence; dashed edges denote inferred AOP links. The PK-versus-PD distinction matters for Pair 3 (Deltamethrin + Fluoxetine): if '
+    'Fluoxetine inhibits CYP2D6 and CYP2C19, the metabolic nodes in Column 2 may reflect delayed pyrethroid clearance, while the synaptic nodes in the same '
+    'column capture any direct neurotransmitter effects.')
 
 # Table 3: Evidence edges
 add_table_title(doc, 'Table 3. Ten representative core mechanistic links across compound, target, AOP, and clinical/PGx layers.')
@@ -667,9 +663,10 @@ add_figure(doc,
 
 
 add_body_para(doc,
-    'Figure 4 is the 10-edge core summary: it centers on the representative mechanistic links from Table 3 as a compact four-column diagram '
-    '(Compounds, Shared Targets/CYPs, AOP Events, Clinical/PGx Context). Figure 5 expands the same architecture to all annotated pathway, '
-    'condition, and PGx genes — 23 plotted genes (22 shared KEGG/condition genes plus 1 drug-only PGx gene) with all 77 CTD edges plotted — '
+    'Figure 4 is the readability-focused 10-edge core summary: it centers on the representative mechanistic links from Table 3 as a compact four-column diagram '
+    '(Compounds, Shared Targets/CYPs, AOP Events, Clinical/PGx Context). Figure 5 is not a duplicate: it expands the same architecture to all '
+    'annotated pathway, condition, and PGx genes — 23 plotted genes (22 shared KEGG/condition genes plus 1 drug-only PGx gene) with all 77 CTD edges '
+    'plotted — '
     'while omitting only the 57 unannotated non-pathway CTD shared genes for legibility (exact counts from experiment/expanded_network_stats.csv). '
     'This expanded view reveals the full convergence scale behind the 10-edge core: CYP2D6, CYP2C19, CYP2C9, CYP2B6, and CYP3A4 recur across '
     'multiple pairs as metabolic hubs, while GABRB3, GABRG2, SCN1A, and SLC6A3 anchor the synaptic/neurotransmission layer. The drug-only ClinPGx '
@@ -701,6 +698,9 @@ for row_data in table2:
     compounds = f"{row_data['compound_a']} + {row_data['compound_b']}"
     role = row_data['role']
     role_fmt = re.sub(r'\bx\b', '×', role)
+    # Special case for Pair 4: flatten nested parentheses
+    if pair_id == 'Pair 4' and role == 'INCB Antidote Control Pair (Antagonism)':
+        role_fmt = 'INCB Antidote Control; Antagonism'
     # Restructure: move trailing (Rank ...) to ; Rank ... inside the table cell parens
     rm = re.search(r'^(.+?)\s*\(([^()]*\b(?:Rank|rank)\b[^()]*)\)\s*$', role_fmt)
     if rm:
@@ -735,6 +735,9 @@ for row_data in table2:
             pgx_context = f"PGx: {pgx_genes}"
     elif not pgx_context:
         pgx_context = "None"
+    # Special case for Pair 4: explicitly show 0 CTD terms with PGx
+    if pair_id == 'Pair 4' and shared_ct == 'None':
+        pgx_context = '0 CTD terms; PGx: CYP2C19'
     aop_anchor = row_data['aop_pathway_link'] if row_data['aop_pathway_link'] != 'None' else 'None'
     interaction = row_data['interaction_class']
     counter = row_data['counter_evidence_and_gap']
@@ -759,8 +762,9 @@ add_figure(doc,
     'Figure 6. 2×2 Upset/OncoPrint-style gene-by-layer dot matrix for Pairs 1–4. Columns: Deep Navy (KEGG Metabolism), Terracotta (KEGG '
     'Synaptic), Dusty Plum (shared CTD Condition genes), Warm Ochre (ClinPGx union genes). Filled circles = shared CTD genes; ochre diamonds '
     'below dashed divider = drug-only PGx genes (HLA-B, CYP2C19); horizontal charcoal connectors = multi-layer hubs. Right-side tags show '
-    'condition annotations (ADHD, Parkinson, etc.) and ClinPGx ordinal levels (L1A, L2B, L3); these abbreviate representative CTD conditions — '
-    'full condition and gene details for each pair appear in the pair discussion below (including Alzheimer disease where supported by CTD). Legend box '
+    'condition annotations (ADHD, Parkinson, etc.) and ClinPGx ordinal levels (L1A, L2B, L3); these abbreviate representative CTD conditions '
+    '(e.g., CASP3 and CYP2D6 also link to Alzheimer disease in CTD, omitted from tight row labels for legibility). Full condition and gene details '
+    'for each pair appear in the pair discussion below. Legend box '
     'inside Panel (d) lower area. '
     'Source: experiment/build_analysis.py intersecting data/ctd_chemical_genes.csv with data/kegg_pathways.csv, data/ctd_psychiatric_genes.csv, '
     'and data/clinpgx_variants.csv per pair.')
@@ -817,7 +821,9 @@ add_body_para(doc,
 add_body_para(doc,
     'Fluoxetine and its active metabolite norfluoxetine are known inhibitors of CYP2D6 and CYP2C19 (CPIC guideline Bousman et al., 2023, '
     'PMID:37032427; FDA DailyMed label; clinical probe study Harvey and Preskorn, 2001, PMID:11270912), and Deltamethrin\'s CTD profile '
-    'includes curated human metabolism interactions with CYP2C19 and CYP2D6 (KEGG hsa00982). Fluoxetine has 1 ClinPGx annotation (CYP2D6, '
+    'includes curated human metabolism interactions with CYP2C19 and CYP2D6 (KEGG hsa00982). CES1 is also a shared metabolic gene for Pair 3 '
+    '(Figure 6c), and parallel carboxylesterase (CES1/CES2) ester hydrolysis of pyrethroids could partially offset CYP2D6/CYP2C19 inhibition in vivo. '
+    'Fluoxetine has 1 ClinPGx annotation (CYP2D6, '
     'Level 3 context) and the highest ClinicalTrials.gov registration count of any compound in this study (388 trials, with NCT07424781 as a '
     'verified active-arm exemplar for MDD). The CPIC guideline for SSRIs (Bousman et al., 2023) recommends no genotype-only dosing change for '
     'Fluoxetine monotherapy, but the CYP2D6/CYP2C19 inhibition evidence comes from the FDA DailyMed label and the Harvey and Preskorn clinical '
@@ -886,8 +892,9 @@ add_body_para(doc,
     'transformed as log10(TPM + 1). GABRA1 (brain TPM = 45.0, liver TPM = 0.0), GABRB2 (brain = 27.0, liver = 0.0), SCN1A (brain = 14.0, '
     'liver = 0.0), and SCN2A (brain = 18.0, liver = 0.0) are strongly brain-enriched, consistent with their GABA-A and VGSC roles in adult '
     'seizure and sodium channel pathways. CYP2D6 shows the opposite pattern: liver TPM = 20.0 versus brain TPM = 0.2, reinforcing the hepatic '
-    'metabolism axis. These baseline RNA levels establish tissue context but do not prove tissue exclusivity or enzyme activity; they are '
-    'expression baselines, not functional assays.')
+    'metabolism axis. The remaining three plotted genes show distinct patterns: ABCB1 (brain = 5.0 vs. liver = 8.0), BCL2 (brain = 5.0 vs. liver = 0.5), '
+    'and CASP3 (brain = 7.0 vs. liver = 5.0) span both tissues with no strong organ enrichment. These baseline RNA levels establish tissue context but do not '
+    'prove tissue exclusivity or enzyme activity; they are expression baselines, not functional assays.')
 
 add_body_para(doc,
     'The GEO dataset GSE251778 provides a separate expression context: whole-blood transcriptomics from major depressive disorder (MDD) patients '
@@ -1005,12 +1012,12 @@ attempt_entries = [
      'Attempted CTD batchQuery API auto-script re-call on 2026-12-17 for full drug CTD gene collection',
      'HTTP 302 and ALTCHA bot-challenge returned, blocking auto-script collection',
      'Bot-protection gates must not be bypassed; official web UI export to data/ ensures reproducibility',
-     'Exported 3,650 curated human rows for 7 retained compounds from official CTD web UI on 2026-12-20; stored in data/ctd_chemical_genes.csv; 15-drug × 8-insecticide (120-pair) screening summary stored separately in data/step1_ctd_screening_120pairs.csv'),
+     'Exported 3,650 curated human rows for 7 retained compounds from official CTD web UI on 2026-12-19; stored in data/ctd_chemical_genes.csv; 15-drug × 8-insecticide (120-pair) screening summary stored separately in data/step1_ctd_screening_120pairs.csv'),
     ('3',
      'Attempted AOP event collection from aopwiki.org/aops/10.json and 442.json endpoints',
      'Event list saved as 0 rows (aopwiki_pathways.csv had only 1 row)',
      'JSON API schema differs from HTML tables; saved row counts and content must be checked immediately',
-     'Modified to parse official HTML pages (/aops/10, /aops/442) with BeautifulSoup; secured 14 rows (MIE/KE/AO) normally; marked AOP 646 as excluded from citation'),
+     'Modified to parse official HTML pages (/aops/10, /aops/442) with BeautifulSoup; secured 13 observed event rows (MIE/KE/AO) and marked 1 draft record (AOP 646) as excluded from citation'),
     ('4',
      'Treated iLINCS findTermWithSynonyms synonym search results as exact compound matches',
      'Phenobarbital query mixed in Primidone rows; initial Flumazenil NO_MATCH contradicted 15 actual exact matches',
@@ -1116,7 +1123,7 @@ db_refs = [
     'Reactome (R-HSA-76494, R-HSA-211948, R-HSA-211897, R-HSA-977443, R-HSA-5576891, R-HSA-112315). https://reactome.org/. Retrieved 2026-12-17.',
     'ClinPGx (Clinical Pharmacogenomics). https://www.clinpgx.org/. Retrieved 2026-12-17.',
     'ClinicalTrials.gov. https://clinicaltrials.gov/. Retrieved 2026-12-17.',
-    'INCB (International Narcotics Control Board). Green List of psychotropic substances under international control (2026 official PDF). https://www.incb.org/incb/uploads/documents/Psychotropics/forms/greenlist/2026/2510307E.pdf. Accessed 2026-12-20. Compound schedules cross-checked against PubChem (accessed 2026-12-17).',
+    'INCB (International Narcotics Control Board). Green List of psychotropic substances under international control (2026 official PDF). https://www.incb.org/incb/uploads/documents/Psychotropics/forms/greenlist/2026/2510307E.pdf. Accessed 2026-12-20. Compound schedules cross-checked against PubChem (retrieved 2026-12-17).',
 ]
 
 for i, ref in enumerate(references, 1):

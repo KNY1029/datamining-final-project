@@ -1155,7 +1155,7 @@ for cname, (cx, cy) in comp_pos_exp.items():
 ax.plot([8.35, 9.85], [9.8, 9.2], color=OI_BLUE, lw=1.6, zorder=2)
 ax.plot([8.35, 9.85], [7.6, 9.2], color=OI_BLUE, lw=1.4, zorder=2)
 ax.plot([gene_pos_exp["SCN1A"][0] + 0.52, 9.85], [gene_pos_exp["SCN1A"][1], 5.5], color="#6B7280", lw=1.4, ls="--", zorder=2)
-ax.plot([gene_pos_exp["CACNA1A"][0] + 0.52, 9.85], [gene_pos_exp["CACNA1A"][1], 5.5], color="#6B7280", lw=1.1, ls="--", alpha=0.7, zorder=2)
+# Note: CACNA1A encodes Cav2.1 (voltage-gated calcium channel), not a VGSC, so do not link it to AOP 442 (VGSC MIE 1353).
 ax.plot([gene_pos_exp["GABRB3"][0] + 0.52, 9.85], [gene_pos_exp["GABRB3"][1], 2.0], color="#6B7280", lw=1.3, ls="--", zorder=2)
 ax.plot([gene_pos_exp["GABRG2"][0] + 0.52, 9.85], [gene_pos_exp["GABRG2"][1], 2.0], color="#6B7280", lw=1.4, ls="--", zorder=2)
 
