@@ -436,7 +436,7 @@ add_body_para(doc,
 # Figure 1
 add_figure(doc,
     os.path.join(EXPERIMENT_DIR, 'fig1_kegg_screening.png'),
-    6.55,
+    6.22,
     'Figure 1. (a) KEGG screening heatmap for the 8 × 14 active insecticide × CNS drug matrix; amber-bordered cells mark the three selected '
     'pairs (Pair 1: Zeta-Cypermethrin + Phenobarbital; Pair 2: Zeta-Cypermethrin + Carbamazepine; Pair 3: Deltamethrin + Fluoxetine). '
     '(b) Top 10 pairs ranked by official KEGG score (Deep Navy = KEGG Metabolism, Terracotta = KEGG Synaptic); full opacity for selected '
@@ -544,7 +544,7 @@ add_body_para(doc,
 # Figure 2
 add_figure(doc,
     os.path.join(EXPERIMENT_DIR, 'fig2_db_linkage_map.png'),
-    6.20,
+    5.89,
     'Figure 2. Multi-database pipeline flowchart linking compound input (Sage Teal) through chemical lookup, pathway/PPI integration (Deep Navy), '
     'and outcome/context branches (Dusty Plum for CTD Condition/Expression, Warm Ochre for ClinPGx/Trials). Solid arrows denote database identifier '
     'joins; dashed gray arrows denote inferred AOP links. The bottom banner contrasts Carbamazepine CTD/ClinPGx SCN1A association with extracted '
@@ -611,7 +611,7 @@ add_body_para(doc,
 # Figure 3
 add_figure(doc,
     os.path.join(EXPERIMENT_DIR, 'fig3_pair_shared_nodes.png'),
-    6.30,
+    5.98,
     'Figure 3. (a) Grouped horizontal bars per pair showing shared evidence layers: Deep Navy (KEGG Metabolism), Terracotta (KEGG Synaptic), '
     'Dusty Plum (shared CTD condition genes), Warm Ochre (ClinPGx union genes). Bars are grouped, never stacked or summed. (b) Seven-compound '
     '× six-database coverage matrix: pale teal for >0 counts, neutral gray labeled "0" for gaps. The Trials column shows audited representative '
@@ -661,7 +661,7 @@ add_body_para(doc, '')  # spacer
 # Figure 4
 add_figure(doc,
     os.path.join(EXPERIMENT_DIR, 'fig4_core_network.png'),
-    6.25,
+    5.94,
     'Figure 4. Four-column core mechanistic network (Compounds → Shared Targets/CYPs → AOP Events → Clinical/PGx Context). Sage Teal nodes = '
     'pyrethroids; Deep Navy = CNS drugs; Warm Ochre = Flumazenil and ClinPGx context; Dusty Plum = AOP and CTD condition nodes. Solid lines = '
     'database-recorded evidence; dashed lines = inferred AOP links. This core diagram centers on the 10 representative core mechanistic links from '
@@ -680,7 +680,7 @@ add_body_para(doc,
 # Figure 5
 add_figure(doc,
     os.path.join(EXPERIMENT_DIR, 'fig5_expanded_network.png'),
-    6.45,
+    6.13,
     'Figure 5. Expanded four-column network showing all annotated pathway, condition, and PGx genes (23 plotted genes: 22 shared KEGG/condition '
     'genes plus 1 drug-only PGx gene) with 77 CTD edges plotted — the full expanded view behind the 10-edge core network in Figure 4, not a duplicate. '
     'The 57 non-pathway CTD shared genes are omitted for legibility only. Color cues: Deep Navy '
@@ -758,7 +758,7 @@ add_body_para(doc,
 # Figure 6
 add_figure(doc,
     os.path.join(EXPERIMENT_DIR, 'fig6_pair_gene_membership.png'),
-    6.55,
+    6.22,
     'Figure 6. 2×2 Upset/OncoPrint-style gene-by-layer dot matrix for Pairs 1–4. Columns: Deep Navy (KEGG Metabolism), Terracotta (KEGG '
     'Synaptic), Dusty Plum (shared CTD Condition genes), Warm Ochre (ClinPGx union genes). Filled circles = shared CTD genes; ochre diamonds '
     'below dashed divider = drug-only PGx genes (HLA-B, CYP2C19); horizontal charcoal connectors = multi-layer hubs. Right-side tags show '
@@ -798,9 +798,7 @@ add_body_para(doc,
     'potentially affecting pyrethroid metabolism.')
 
 add_body_para(doc,
-    'This pair includes a verified ClinicalTrials.gov active-arm exemplar for the CNS drug: NCT02707965 (Carbamazepine, Epilepsy). The ClinPGx '
-    'profile is the richest of any compound in this study: Carbamazepine has 11 ClinPGx annotations including HLA-B*15:02 (Level 1A, SJS/TEN risk, '
-    'CPIC guideline Phillips et al., 2018, PMID:29392710) and SCN1A rs3812718 (Level 2B). Carbamazepine\'s stored ChEMBL assay targets SCN9A '
+    'Carbamazepine has the richest ClinPGx profile in this study with 11 annotations. Its stored ChEMBL assay targets SCN9A '
     '(IC50 = 22.0 µM), not SCN1A, and the two sodium channel subunits must not be conflated. The psychiatric condition associations (Alzheimer '
     'disease, neurodevelopmental disorders, neurotoxicity syndromes, Parkinson disease, tremor) are curated CTD gene-to-condition links, not '
     'evidence of chemical causation.')
@@ -821,13 +819,11 @@ add_body_para(doc,
     'PMID:37032427; FDA DailyMed label; clinical probe study Harvey and Preskorn, 2001, PMID:11270912), and Deltamethrin\'s CTD profile '
     'includes curated human metabolism interactions with CYP2C19 and CYP2D6 (KEGG hsa00982). CES1 is also a shared metabolic gene for Pair 3 '
     '(Figure 6c), and parallel carboxylesterase (CES1/CES2) ester hydrolysis of pyrethroids could partially offset CYP2D6/CYP2C19 inhibition in vivo. '
-    'The CPIC guideline for SSRIs (Bousman et al., 2023, PMID:37032427) recommends no genotype-only dosing change for Fluoxetine monotherapy: '
-    'the CYP2D6/CYP2C19 inhibition evidence comes from the FDA DailyMed label and the Harvey and Preskorn clinical probe study, not from a '
-    'genotype-based dosing recommendation. No human co-exposure study for Deltamethrin plus Fluoxetine was retrieved; the PK inhibition hypothesis '
+    'The CPIC SSRI guideline recommends no genotype-only dosing change for Fluoxetine monotherapy because the inhibition evidence is label and '
+    'probe-study based rather than genotype based. No human co-exposure study for Deltamethrin plus Fluoxetine was retrieved; the PK inhibition hypothesis '
     'is mechanistic and requires direct testing. Deltamethrin also lacks human ChEMBL IC50 data and has zero ClinPGx annotations; the pair\'s '
     'psychiatric condition associations (Alzheimer disease, ADHD via SLC6A3, neurotoxicity syndromes, Parkinson disease, tremor) are curated CTD '
-    'gene-to-condition links rather than evidence of chemical causation. '
-    'Fluoxetine has 1 ClinPGx annotation (CYP2D6, Level 3) and 388 registered ClinicalTrials.gov studies with verified active-arm record NCT07424781 (MDD).')
+    'gene-to-condition links rather than evidence of chemical causation.')
 
 # Pair 4 card
 add_topic_card(doc, 'Pair 4, Diazepam + Flumazenil (Control): ',
@@ -877,7 +873,7 @@ add_body_para(doc,
 # Figure 7
 add_figure(doc,
     os.path.join(EXPERIMENT_DIR, 'fig7_string_and_expression.png'),
-    6.35,
+    6.03,
     'Figure 7. (a) Dumbbell plot comparing STRING v12.5 functional (Deep Navy circles) versus physical (Sage Teal diamonds) combined scores for '
     'seven core edges, with Terracotta dashed cutoff at 0.700; the CYP3A4–POR functional-to-physical drop (0.979 → 0.597) is highlighted by a '
     'Terracotta connector; missing physical edges are labeled text-only ("Physical: not returned") with no dot. (b) Grouped horizontal bars of '
@@ -913,7 +909,7 @@ add_body_para(doc,
 # Figure 8
 add_figure(doc,
     os.path.join(EXPERIMENT_DIR, 'fig8_pgx_and_trials_audit.png'),
-    6.35,
+    6.03,
     'Figure 8. (a) Horizontal bar chart of ClinPGx OBSERVED annotation counts per compound in unified Ochre hue: solid #C99738 with charcoal edge '
     'for Level 1A–2B present (Carbamazepine, 11 annotations), soft #E5C98B for Level 3 only (Phenobarbital, Fluoxetine, Diazepam, 1 each), '
     'crimson text-only "0" for no annotations (Zeta-Cypermethrin, Deltamethrin, Flumazenil). (b) Log-scale dot plot of ClinicalTrials.gov total '
@@ -932,10 +928,9 @@ add_body_para(doc,
 
 add_body_para(doc,
     'ClinicalTrials.gov registration counts are high for the CNS drugs: Carbamazepine (233), Fluoxetine (388), Diazepam (152), Phenobarbital '
-    '(69), and Flumazenil (60). However, registration does not establish efficacy, safety, or posted results. The active-arm audit verifies '
-    'that these trials include actual intervention arms — for example, NCT02707965 (Carbamazepine, Epilepsy), NCT07424781 (Fluoxetine, MDD), '
-    'NCT06103188 and NCT04885075 (Diazepam, Anxiety and Seizures), NCT06081283 and NCT03107507 (Phenobarbital, Brain Injuries and Neonatal '
-    'Seizures), and NCT00695630 and NCT00681746 (Flumazenil, Dental and General Anxiety). The Deltamethrin case is different: 13 ClinicalTrials.gov '
+    '(69), and Flumazenil (60). However, registration does not establish efficacy, safety, or posted results. The active-arm audit confirmed an '
+    'intervention arm for each of these five CNS and antidote drugs; the per-compound verified exemplars appear in Table 5. '
+    'The Deltamethrin case differs: its 13 ClinicalTrials.gov '
     'hits include two text-match exclusions (NCT07004257, ureterolithiasis; NCT04230161, chlorfenapyr mosquito net) that lack a verified '
     'intervention arm, and one dengue vector-control spraying trial (NCT07838701) that is properly framed as a public-health intervention '
     '(indoor residual spraying for dengue vector control), not a therapeutic dosing or mixture neurotoxicity study. The absence of human '
