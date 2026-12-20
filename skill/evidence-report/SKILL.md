@@ -1,6 +1,6 @@
 ---
 name: evidence-report
-description: Audit multi-database extracts in data/ and experiment/, enforce strict provenance, controlled terminology, and analytical decision rules, and synthesize an English submission report of 20 pages or fewer plus a reproducible Solar evaluation report in report/.
+description: Audit multi-database extracts in data/ and experiment/, enforce strict provenance, controlled terminology, and analytical decision rules, and synthesize an English submission report of 20 pages or fewer plus a reproducible Solar evaluation report in report/. Use when writing, rebuilding, verifying or reproducing this project's report, when running the 20-gate audit in experiment/, or when a reproducibility test asks for a fresh report from data/ and experiment/.
 recommended_model: solar-pro4
 reasoning_effort: high
 context_window: max
