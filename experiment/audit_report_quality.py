@@ -362,17 +362,28 @@ def main():
             j += 1
         if follow < 2:
             bad_pair_split.append(f"Pair {k+1}(paras={1+follow})")
-    sec51_cards = [
-        p for p in paras
-        if any(p.text.strip().startswith(pfx) for pfx in ("Significance and candidate", "Absence of direct mixture", "Biological context boundaries"))
-    ]
+    # Section 5.1 cards are located structurally -- the body paragraphs between the "5.1." heading
+    # and the next heading -- never by their opening words. Pinning a gate to report wording both
+    # freezes the prose and lets a correctly written reproduction fail for rephrasing a lead-in.
+    _h51 = next((i for i, p in enumerate(paras)
+                 if p.style.name.startswith("Heading") and re.match(r"^5\.1\.", p.text.strip())), None)
+    sec51_cards = []
+    if _h51 is not None:
+        for p in paras[_h51 + 1:]:
+            if p.style.name.startswith("Heading"):
+                break
+            if p.text.strip():
+                sec51_cards.append(p)
     bad_51_bold = [
         p.text[:35] for p in sec51_cards
         if not (p.runs and p.runs[0].bold and any((not r.bold) and r.text.strip() for r in p.runs[1:]))
     ]
+    if len(sec51_cards) != 3:
+        bad_51_bold.append(f"5.1-card-count={len(sec51_cards)} (expected 3)")
     uniform_bold = len(pair_card_idxs) == 4 and not bad_pair_bold and not bad_pair_split and not bad_51_bold
     gate(17, "All 4 Pair cards (3 paras each, bold lead-in ONLY) & 5.1 cards", uniform_bold,
-         f"cards={len(pair_card_idxs)}, bad_pair={bad_pair_bold}, bad_split={bad_pair_split}, bad_51={bad_51_bold}")
+         f"cards={len(pair_card_idxs)}, 5.1_cards={len(sec51_cards)}, bad_pair={bad_pair_bold}, "
+         f"bad_split={bad_pair_split}, bad_51={bad_51_bold}")
 
     # Gate 18: verify_evidence.py PASS
     r18 = subprocess.run([sys.executable, str(EXP_DIR / "verify_evidence.py")], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
