@@ -893,7 +893,6 @@ add_body_para(doc,
     'transformed as log10(TPM + 1). GABRA1 (brain TPM = 45.0, liver TPM = 0.0), GABRB2 (brain = 27.0, liver = 0.0), SCN1A (brain = 14.0, '
     'liver = 0.0), and SCN2A (brain = 18.0, liver = 0.0) are strongly brain-enriched, consistent with their GABA-A and VGSC roles in adult '
     'seizure and sodium channel pathways. CYP2D6 shows the opposite pattern: liver TPM = 20.0 versus brain TPM = 0.2, reinforcing the hepatic '
-    'metabolism axis. The remaining three plotted genes show distinct patterns: ABCB1 (brain = 5.0 vs. liver = 8.0), BCL2 (brain = 5.0 vs. liver = 0.5), '
     'The remaining three plotted genes are detected in both tissues, with BCL2 showing higher adult brain expression (brain = 5.0 vs. liver = 0.5), whereas ABCB1 (brain = 5.0 vs. liver = 8.0) and CASP3 (brain = 7.0 vs. liver = 5.0) show comparable levels across both organs. These baseline RNA levels establish tissue context but do not '
     'prove tissue exclusivity or enzyme activity; they are expression baselines, not functional assays.')
 
