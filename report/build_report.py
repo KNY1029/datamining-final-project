@@ -163,14 +163,20 @@ def add_heading(doc, text, level=1):
         run.font.color.rgb = DARK_BLUE
     return p
 
-def add_body_para(doc, text, first_line_indent=0, space_after=4):
-    """Add formatted body paragraph."""
+def add_body_para(doc, text, first_line_indent=0, space_after=4, left_indent=0):
+    """Add formatted body paragraph.
+
+    left_indent is used for the continuation paragraphs of a Topic/Pair card so
+    that all three paragraphs of one card share the card's 0.12" indent.
+    """
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(1)
     p.paragraph_format.space_after = Pt(space_after)
     p.paragraph_format.line_spacing = 1.12
     if first_line_indent:
         p.paragraph_format.first_line_indent = Inches(first_line_indent)
+    if left_indent:
+        p.paragraph_format.left_indent = Inches(left_indent)
     run = p.add_run(text)
     run.font.name = 'Calibri'
     run.font.size = Pt(11.0)
@@ -184,7 +190,7 @@ def add_topic_card(doc, bold_prefix, body_text):
     p.paragraph_format.space_before = Pt(2)
     p.paragraph_format.space_after = Pt(4)
     p.paragraph_format.line_spacing = 1.10
-    p.paragraph_format.left_indent = Inches(0.12)
+    p.paragraph_format.left_indent = Inches(0)
     p.paragraph_format.keep_together = True
     run_bold = p.add_run(bold_prefix)
     run_bold.font.name = 'Calibri'
@@ -440,7 +446,7 @@ add_figure(doc,
     'Figure 1. (a) KEGG screening heatmap for the 8 × 14 active insecticide × CNS drug matrix; amber-bordered cells mark the three selected '
     'pairs (Pair 1: Zeta-Cypermethrin + Phenobarbital; Pair 2: Zeta-Cypermethrin + Carbamazepine; Pair 3: Deltamethrin + Fluoxetine). '
     '(b) Top 10 pairs ranked by official KEGG score (Deep Navy = KEGG Metabolism, Terracotta = KEGG Synaptic); full opacity for selected '
-    'Pairs 1–3, faded (alpha = 0.38) for skipped rows with rank-reason tags.')
+    'Pairs 1–3, faded for skipped rows with rank-reason tags.')
 
 add_body_para(doc,
     'The three-step ranking rule yields the following selections. Pair 1 (Zeta-Cypermethrin + Phenobarbital) ranks #1 with KEGG score 17 '
@@ -763,8 +769,7 @@ add_figure(doc,
     'Synaptic), Dusty Plum (shared CTD Condition genes), Warm Ochre (ClinPGx union genes). Filled circles = shared CTD genes; ochre diamonds '
     'below dashed divider = drug-only PGx genes (HLA-B, CYP2C19); horizontal charcoal connectors = multi-layer hubs. Right-side tags show '
     'condition annotations (ADHD, Parkinson, etc.) and ClinPGx ordinal levels (L1A, L2B, L3); these abbreviate representative CTD conditions '
-    '(e.g., CASP3 and CYP2D6 also link to Alzheimer disease in CTD, omitted from tight row labels for legibility). Full condition and gene details '
-    'for each pair appear in the pair discussion below.')
+    '(e.g., CASP3 and CYP2D6 also link to Alzheimer disease in CTD).')
 
 # Pair 1 card
 add_topic_card(doc, 'Pair 1, Zeta-Cypermethrin + Phenobarbital: ',
@@ -775,7 +780,7 @@ add_topic_card(doc, 'Pair 1, Zeta-Cypermethrin + Phenobarbital: ',
 add_body_para(doc,
     'As a working hypothesis, Phenobarbital induction of CYP2B6 and CYP3A4 via human PXR activation (Li et al., 2019, PMID:31436536; FDA '
     'DailyMed label) could theoretically accelerate pyrethroid clearance, while its GABA-A positive allosteric modulation (Loscher and Rogawski, '
-    '2012, DOI:10.1111/epi.12025) suppresses seizures, the opposite of pyrethroid neurotoxicity.')
+    '2012, DOI:10.1111/epi.12025) suppresses seizures, the opposite of pyrethroid neurotoxicity.', left_indent=0)
 
 add_body_para(doc,
     'The net effect on seizure risk would depend on the relative timing and doses of induction versus receptor modulation. In an in vitro study, '
@@ -784,7 +789,7 @@ add_body_para(doc,
     'PMID:11003126). These are pretreatment and post-exposure designs with the racemic generic form, not co-exposure synergy studies with '
     'Zeta-Cypermethrin. Zeta-Cypermethrin lacks ClinPGx, iLINCS, and ClinicalTrials human data entirely; the pair\'s psychiatric condition '
     'associations (Alzheimer disease, Parkinson disease, neurotoxicity syndromes, tremor) are curated CTD gene-to-condition links, not evidence '
-    'of chemical causation.')
+    'of chemical causation.', left_indent=0)
 
 # Pair 2 card
 add_topic_card(doc, 'Pair 2, Zeta-Cypermethrin + Carbamazepine: ',
@@ -795,13 +800,13 @@ add_topic_card(doc, 'Pair 2, Zeta-Cypermethrin + Carbamazepine: ',
 add_body_para(doc,
     'As a working hypothesis, the opposing gating effects (Carbamazepine blocks VGSC as an anticonvulsant, while pyrethroids prolong channel '
     'opening) mean the net direction depends on dose and induction state. Carbamazepine induces CYP3A4 with auto-induction (FDA DailyMed label), '
-    'potentially affecting pyrethroid metabolism.')
+    'potentially affecting pyrethroid metabolism.', left_indent=0)
 
 add_body_para(doc,
     'Carbamazepine has the richest ClinPGx profile in this study with 11 annotations. Its stored ChEMBL assay targets SCN9A '
     '(IC50 = 22.0 µM), not SCN1A, and the two sodium channel subunits must not be conflated. The psychiatric condition associations (Alzheimer '
     'disease, neurodevelopmental disorders, neurotoxicity syndromes, Parkinson disease, tremor) are curated CTD gene-to-condition links, not '
-    'evidence of chemical causation.')
+    'evidence of chemical causation.', left_indent=0)
 
 # Pair 3 card
 add_topic_card(doc, 'Pair 3, Deltamethrin + Fluoxetine: ',
@@ -812,7 +817,7 @@ add_topic_card(doc, 'Pair 3, Deltamethrin + Fluoxetine: ',
 add_body_para(doc,
     'As a working hypothesis, Fluoxetine-mediated CYP2D6/CYP2C19 inhibition could delay Deltamethrin clearance, potentially prolonging '
     'pyrethroid exposure. Among the three selected pairs, Pair 3 is therefore the clearest priority for mixture-exposure follow-up, because that '
-    'inhibitory mechanism most directly implicates hepatic metabolic overlap in the shared gene set.')
+    'inhibitory mechanism most directly implicates hepatic metabolic overlap in the shared gene set.', left_indent=0)
 
 add_body_para(doc,
     'Fluoxetine and its active metabolite norfluoxetine are known inhibitors of CYP2D6 and CYP2C19 (CPIC guideline Bousman et al., 2023, '
@@ -823,7 +828,7 @@ add_body_para(doc,
     'probe-study based rather than genotype based. No human co-exposure study for Deltamethrin plus Fluoxetine was retrieved; the PK inhibition hypothesis '
     'is mechanistic and requires direct testing. Deltamethrin also lacks human ChEMBL IC50 data and has zero ClinPGx annotations; the pair\'s '
     'psychiatric condition associations (Alzheimer disease, ADHD via SLC6A3, neurotoxicity syndromes, Parkinson disease, tremor) are curated CTD '
-    'gene-to-condition links rather than evidence of chemical causation.')
+    'gene-to-condition links rather than evidence of chemical causation.', left_indent=0)
 
 # Pair 4 card
 add_topic_card(doc, 'Pair 4, Diazepam + Flumazenil (Control): ',
@@ -836,11 +841,11 @@ add_topic_card(doc, 'Pair 4, Diazepam + Flumazenil (Control): ',
 add_body_para(doc,
     'This established antagonism calibrates how a verified receptor-level opposing effect appears across all 12 databases. Diazepam and Flumazenil '
     'both act at the GABA-A benzodiazepine site (GABRG2 subunit, CTD and ChEMBL observed), providing a clean receptor-level benchmark for '
-    'comparing the hypothesized interactions in Pairs 1–3.')
+    'comparing the hypothesized interactions in Pairs 1–3.', left_indent=0)
 
 add_body_para(doc,
     'The counter-evidence is concentration-dependent: high micromolar Diazepam can bypass Flumazenil block via low-affinity sites insensitive to '
-    'competitive antagonism (Wang et al., 2021, PMID:35008465). This pair serves as a calibration benchmark, not as a pesticide mixture candidate.')
+    'competitive antagonism (Wang et al., 2021, PMID:35008465). This pair serves as a calibration benchmark, not as a pesticide mixture candidate.', left_indent=0)
 
 # ============================================================
 # SECTION 4: PROTEIN RELATIONSHIPS, TISSUE EXPRESSION AND INDIVIDUAL DIFFERENCES
@@ -910,8 +915,8 @@ add_body_para(doc,
 add_figure(doc,
     os.path.join(EXPERIMENT_DIR, 'fig8_pgx_and_trials_audit.png'),
     6.03,
-    'Figure 8. (a) Horizontal bar chart of ClinPGx OBSERVED annotation counts per compound in unified Ochre hue: solid #C99738 with charcoal edge '
-    'for Level 1A–2B present (Carbamazepine, 11 annotations), soft #E5C98B for Level 3 only (Phenobarbital, Fluoxetine, Diazepam, 1 each), '
+    'Figure 8. (a) Horizontal bar chart of ClinPGx OBSERVED annotation counts per compound in unified Ochre hue: solid ochre with charcoal edge '
+    'for Level 1A–2B present (Carbamazepine, 11 annotations), soft ochre for Level 3 only (Phenobarbital, Fluoxetine, Diazepam, 1 each), '
     'crimson text-only "0" for no annotations (Zeta-Cypermethrin, Deltamethrin, Flumazenil). (b) Log-scale dot plot of ClinicalTrials.gov total '
     'registered studies per compound: Deep Navy dots for the five CNS/antidote drugs, neutral slate for Deltamethrin\'s 13 raw registered-study hits '
     '(one verified active-arm record, NCT07838701, dengue vector-control spraying), and crimson text-only "0 (Clinical gap)" for Zeta-Cypermethrin '
